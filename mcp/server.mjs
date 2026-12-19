@@ -227,8 +227,8 @@ if (process.argv.includes('--selftest')) {
   try {
     ok(tools.length === 8, 'eight tools');
     const ov = call('najjab_overview').structuredContent;
-    ok(ov.duties === 22 && ov.countries.length === 6 && ov.pending.length === 3, 'overview counts 22 duties, 6 countries, 3 pending');
-    ok(call('najjab_list_obligations', { country: 'SA' }).structuredContent.total === 5, 'five Saudi duties');
+    ok(ov.duties === 23 && ov.countries.length === 6 && ov.pending.length === 3, 'overview counts 23 duties, 6 countries, 3 pending');
+    ok(call('najjab_list_obligations', { country: 'SA' }).structuredContent.total === 6, 'six Saudi duties');
     ok(ov.zones.length === 3 && call('najjab_list_obligations', { zone: 'difc' }).structuredContent.total === 1, 'three zones, one DIFC duty');
     ok(call('najjab_list_obligations', { trigger: 'personal-data-breach' }).structuredContent.total === 11, 'eleven personal data duties');
     const fz = call('najjab_deadlines', { countries: ['AE', 'QA'], zones: ['adgm', 'qfc'], incident_type: 'data-breach', discovered_at: at }).structuredContent;

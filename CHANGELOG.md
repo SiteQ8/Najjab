@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0 (2026-12-19)
+
+- Saudi Arabia: the NCA schedule of cybersecurity violations and penalties, published on 30 October 2026 under the Statutory Enablers of Royal Decree M/117, is now in the register. It makes telling NCA immediately of any risk, threat or breach, actual or potential, through the Haseen portal a duty with a price: a medium violation fined from SAR 10,000 for a micro enterprise to SAR 500,000 for a large one. Not acting on NCA alerts and incident response decisions within the set periods is a high violation fined up to SAR 5 million.
+- The figures were read in the schedule itself, Article 4, violations 25 and 26, and the duty links the published document.
+- The register now holds 23 duties, 18 read in the official text.
+
 ## 0.6.0 (2026-11-06)
 
 - A new visual world, the wall of hours, taken from square Kufic tilework: a cobalt band carrying the name as a square Kufic logotype, a gypsum ground by day and a deep cobalt night with gypsum ink, square corners and flat tiles for every control.

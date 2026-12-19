@@ -201,7 +201,7 @@ try {
   assert.match(await narrow.textContent('#finding .now'), /فوراً/);
   assert.match(await narrow.textContent('#lead-count'), /^\d{2,}:\d{2}:\d{2}$/);
   // Nothing applies at the chosen grade: the finding says so instead of asking for prompt notice.
-  await narrow.goto(`http://localhost:${PORT}/?c=SA&s=banking&t=ransomware&v=low&p=0&lang=en`, { waitUntil: 'networkidle' });
+  await narrow.goto(`http://localhost:${PORT}/?c=QA&s=banking&t=ransomware&v=low&p=0&lang=en`, { waitUntil: 'networkidle' });
   await narrow.waitForSelector('.duty');
   assert.match(await narrow.textContent('#finding'), /None of these duties applies/);
   // With no fixed time anywhere, the duty count still shows above the duties.

@@ -677,6 +677,44 @@
       "verification": "official"
     },
     {
+      "id": "sa-nca-penalties",
+      "country": "SA",
+      "authority": "nca",
+      "trigger": "cyber-incident",
+      "sectors": [
+        "all"
+      ],
+      "applies_to": {
+        "en": "Organizations subject to NCA regulations and decisions",
+        "ar": "الجهات الخاضعة للوائح الهيئة الوطنية للأمن السيبراني وقراراتها"
+      },
+      "deadlines": [
+        {
+          "stage": "initial",
+          "rule": "immediately"
+        }
+      ],
+      "summary": {
+        "en": "Tell NCA immediately and directly of any cybersecurity risk, threat or breach, actual or potential, through the Haseen portal or another channel NCA sets. Since October 2026 failing to do so is a medium violation fined from SAR 10 thousand for a micro enterprise to SAR 500 thousand for a large one, and not acting on NCA alerts and incident response decisions within the periods it sets is a high violation fined up to SAR 5 million.",
+        "ar": "تبلغ الهيئة على الفور ومباشرة بأي خطر أو تهديد أو اختراق للأمن السيبراني واقع أو محتمل عبر البوابة الوطنية لخدمات الأمن السيبراني (حصين) أو أي وسيلة أخرى تحددها الهيئة ومنذ أكتوبر 2026 صار ترك الإبلاغ مخالفة متوسطة الجسامة غرامتها من 10 آلاف ريال للمنشأة متناهية الصغر إلى 500 ألف ريال للمنشأة الكبيرة أما عدم تنفيذ تنبيهات الهيئة وقراراتها في الاستجابة للحوادث خلال المدد التي تحددها فمخالفة عالية الجسامة تصل غرامتها إلى 5 ملايين ريال."
+      },
+      "source": {
+        "title": {
+          "en": "NCA Classification Schedule of Cybersecurity Violations and Corresponding Penalties",
+          "ar": "جدول تصنيف مخالفات الأمن السيبراني وما يقابلها من العقوبات الصادر عن الهيئة الوطنية للأمن السيبراني"
+        },
+        "ref": {
+          "en": "Article 4, violations 25 and 26",
+          "ar": "المادة 4 المخالفتان 25 و26"
+        },
+        "url": "https://cdn.nca.gov.sa/api/public/cms/files/cbd4016d-bb74-45b3-8130-1f049543d1f0_%D8%AC%D8%AF%D9%88%D9%84-%D8%AA%D8%B5%D9%86%D9%8A%D9%81-%D9%85%D8%AE%D8%A7%D9%84%D9%81%D8%A7%D8%AA-%D8%A7%D9%84%D8%A3%D9%85%D9%86-%D8%A7%D9%84%D8%B3%D9%8A%D8%A8%D8%B1%D8%A7%D9%86%D9%8A-%D9%88%D9%85%D8%A7-%D9%8A%D9%82%D8%A7%D8%A8%D9%84%D9%87%D8%A7-%D9%85%D9%86-%D8%A7%D9%84%D8%B9%D9%82%D9%88%D8%A8%D8%A7%D8%AA-.pdf"
+      },
+      "secondary": [
+        "https://nca.gov.sa/ar/news/cybersecurity-violations/"
+      ],
+      "verification": "official"
+    },
+    {
       "id": "ae-pdpl",
       "country": "AE",
       "authority": "uae-data-office",

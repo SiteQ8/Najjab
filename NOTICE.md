@@ -32,6 +32,7 @@ Names of authorities and frameworks belong to their owners and are used only to 
 | sa-sama-itgf | https://www.rulebook.sama.gov.sa/en/node/4199 |
 | sa-sama-payments | https://rulebook.sama.gov.sa/en/node/1574 |
 | sa-nca-ecc | NCA Essential Cybersecurity Controls ECC-2:2024, control 2-13-3 |
+| sa-nca-penalties | https://nca.gov.sa/ar/news/cybersecurity-violations/ |
 | ae-pdpl | https://uaelegislation.gov.ae/en/legislations/1972 |
 | ae-cbuae-oprisk | https://rulebook.centralbank.ae/en/rulebook/operational-risk-management-regulation |
 | ae-difc-dp | https://www.difc.ae/business/laws-regulations/legal-database/data-protection-law-difc-law-no-5-2020/ |

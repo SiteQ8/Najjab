@@ -14,8 +14,8 @@ test('every text exists in both languages and follows the Arabic writing rules',
   }
 });
 
-test('the register holds 22 duties across all six countries and three free zones', () => {
-  assert.equal(b.obligations.length, 22);
+test('the register holds 23 duties across all six countries and three free zones', () => {
+  assert.equal(b.obligations.length, 23);
   for (const z of Object.keys(b.zones)) assert.ok(b.obligations.some((o) => o.zone === z), `${z} has a duty`);
   for (const o of b.obligations.filter((x) => x.zone)) assert.equal(b.zones[o.zone].country, o.country, `${o.id}: zone in its country`);
   assert.deepEqual(Object.keys(b.countries), ['KW', 'SA', 'AE', 'QA', 'BH', 'OM']);
@@ -42,7 +42,7 @@ test('verification is honest: official duties link the text, secondary ones name
     if (o.verification === 'secondary') assert.ok((o.secondary || []).length > 0, `${o.id}: secondary sources listed`);
     for (const u of [o.source.url, ...(o.secondary || [])].filter(Boolean)) assert.match(u, /^https:\/\//, `${o.id}: https link`);
   }
-  assert.equal(b.obligations.filter((o) => o.verification === 'official').length, 17);
+  assert.equal(b.obligations.filter((o) => o.verification === 'official').length, 18);
   assert.equal(b.obligations.filter((o) => o.verification === 'secondary').length, 5);
 });
 
@@ -58,6 +58,7 @@ test('the deadlines encode what the sources say', () => {
   assert.equal(ob('sa-sama-itgf').deadlines.find((d) => d.stage === 'report').days, 5);
   assert.equal(first('ae-pdpl').rule, 'by-regulation');
   assert.equal(first('sa-nca-ecc').rule, 'no-fixed-period');
+  assert.equal(first('sa-nca-penalties').rule, 'immediately');
   assert.equal(first('bh-cbb-banks').hours, 1);
   assert.equal(ob('bh-cbb-banks').deadlines.find((d) => d.stage === 'preliminary').hours, 2);
   assert.equal(ob('bh-cbb-banks').deadlines.find((d) => d.stage === 'report').days, 10);
