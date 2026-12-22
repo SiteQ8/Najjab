@@ -1,109 +1,39 @@
-# Najjab | نجّاب
+<!-- logo -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
+    <img src="docs/about/logo.svg" height="84" alt="Najjab">
+  </picture>
+</p>
+<!-- /logo -->
 
-**دليل الساعات الأولى من الحادثة السيبرانية في دول الخليج يحدد من يجب إبلاغه ومتى ويربط كل مهلة بمصدرها الرسمي ومعه أدلة الاستجابة ومسودة الإشعار وتمرين المحاكاة وخادم MCP لمساعدي الذكاء الاصطناعي.**
+# Najjab | نجاب
 
-**A guide to the first hours of a cyber incident in the Gulf: who to notify, by when, with the official source of every deadline, plus response playbooks, a notice draft, a tabletop exercise and an MCP server for AI assistants.**
+A guide to the first hours of a cyber incident in the Gulf. You say where you operate, what your sector is, what happened and when it was discovered. Najjab lists every authority you must notify, soonest first, with the time left and the source of each deadline. It covers Kuwait, Saudi Arabia, the UAE, Qatar, Bahrain and Oman, in Arabic and English, and comes with an MCP server.
 
-الموقع | Site: **https://najjab.3li.info**
+Open it at **https://najjab.3li.info**
 
-<img src="docs/screens/desk.png" alt="نجّاب على شاشة مكتب في الوضع النهاري مع جدار الساعات وأول إشعار وعدّاده | Najjab on a desk in the day theme, with the wall of hours and the first notice and its countdown" width="100%">
+[بالعربية](#بالعربية)
 
-<img src="docs/screens/phone.png" alt="نجّاب على الهاتف في الوضع الليلي | Najjab on a phone at night" width="300">
+![The page in Arabic: the incident on the right, then the next notice with its countdown, the wall of hours and the duties](docs/screens/desk.png)
 
----
+## How to use it
 
-## بالعربية
+1. **Describe the incident.** Choose the countries and financial free zones you operate in, your sector, the type of incident, its severity, and the time it was discovered.
+2. **See what is due first.** The top of the page names the next notice and counts down to it. The wall of hours shows every fixed deadline, with a row for each day and a tile for each hour.
+3. **Go through the duties.** Each authority has its deadline in your time and in its own country's, the reports that follow, and a link to the text the deadline comes from.
+4. **Follow the playbook.** There is one for ransomware, business email compromise, data breach and exposed cloud access keys. Each goes from the signs and the first hour to containment, eradication, recovery, the evidence to keep and the review.
+5. **Write the notice.** The draft gathers the facts every notice needs, in both languages, and is addressed to the authorities this incident concerns. Where an authority has its own form, use that.
+6. **Share it with the team.** Add the deadlines to a calendar with a reminder 15 minutes before each, print the incident sheet, or send the address of the page.
+7. **Rehearse.** Each type of incident has a tabletop exercise with timed developments and questions for the room.
 
-### لماذا نجّاب
+There is no account and no tracking, and your choices are stored in your browser. The address of the page carries the countries, sector, type, severity and time of the incident so that your team sees the same countdowns. Send it only to people who should know. What you write in the notice draft is not in it.
 
-في الساعة الأولى من الحادثة يسأل الجميع السؤال نفسه وهو من نبلّغ ومتى. والجواب موزع على قوانين حماية البيانات وأطر البنوك المركزية وضوابط الهيئات الوطنية في ست دول وكل منها يحسب المهلة من لحظة مختلفة. لذا يجمع نجّاب هذه الواجبات في سجل واحد ثمّ يحوّل الحادثة إلى قائمة مرتبة بالأقرب موعداً مع عدّاد حي لكل جهة.
+<img src="docs/screens/phone.png" alt="The page on a phone at night, in Arabic" width="300">
 
-### ماذا يقدّم
+## Coverage
 
-- **ساعة الإبلاغ** وفيها تختار الدول التي تعمل فيها والمناطق الحرة المالية والقطاع ونوع الحادثة ودرجة خطورتها ووقت اكتشافها فتظهر كل جهة يجب إبلاغها مع موعدها بتوقيتك وبتوقيت الدولة وعدّاد تنازلي يتغير لونه كلما اقتربت المهلة.
-- **جدار الساعات** ويضع كل مهلة بوقت محدد على جدار من البلاط فلكل يوم صف ولكل ساعة مربع يُلوَّن إذا حلّت فيه مهلة ويمتلئ بالفيروزي ما مضى منذ الاكتشاف ويحيط إطار بالساعة الحالية بينما يتصدر الصفحةَ الإبلاغُ القادم وعدّاده ثمّ تنقلك كل ساعة ملوّنة إلى واجب جهتها.
-- **الوضع النهاري والليلي** ويتبع الموقع إعداد جهازك ما لم تختر أحدهما ولا يضع اللون إلا حيث يعني شيئاً فالأحمر لما بقي عليه أقل من ساعة أو فات موعده والأصفر الترابي لما بقي عليه أقل من ست ساعات والفيروزي للوقت الذي مضى ولكل ما تختاره وعلى الهاتف تُطوى الحادثة في سطر موجز فتأتي المهل أولاً.
-- **أدلة الاستجابة** ولكل من برمجيات الفدية واختراق البريد الإلكتروني للأعمال وتسرّب البيانات وانكشاف مفاتيح الوصول السحابية خطوات تبدأ بالساعة الأولى ثمّ الاحتواء والاستئصال والتعافي والأدلة الواجب حفظها وما بعد الحادثة.
-- **ملف التقويم** ويضيف كل مهلة بوقت محدد إلى Outlook أو تقويم Google أو تقويم Apple مع تنبيه قبلها بربع ساعة.
-- **مسودة الإشعار** وهي نص بالعربية والإنجليزية يجمع الحقائق التي تطلبها كل جهة أولاً ويُوجَّه تلقائياً إلى الجهات التي تستدعيها الحادثة.
-- **تمرين المحاكاة** وفيه سيناريو لكل نوع من الحوادث تُكشف تطوراته بالتتابع مع مؤقت للميسّر وأسئلة للنقاش.
-- **سجل الواجبات** ويعرض كل واجب مع نطاقه ومصدره ومستوى التحقق منه ثمّ الجهات التي ما زالت قيد التحقق.
-- **خادم MCP** ويجيب مساعدي الذكاء الاصطناعي من البيانات نفسها دون اتصال بالإنترنت ودون أي اعتماديات.
-
-### التغطية
-
-| الدولة | الجهة | الواجب | الإبلاغ الأول | التحقق |
-|---|---|---|---|---|
-| الكويت | بنك الكويت المركزي | الحوادث السيبرانية | العالية خلال ساعة والمتوسطة خلال 4 ساعات من الاكتشاف | النص الرسمي |
-| الكويت | بنك الكويت المركزي | خرق البيانات الشخصية | وفق مهل الإبلاغ عن الحوادث | النص الرسمي |
-| الكويت | المركز الوطني للأمن السيبراني | الحوادث السيبرانية | دون تأخير وضمن المهل التي يحددها المركز | النص الرسمي |
-| الكويت | الهيئة العامة للاتصالات وتقنية المعلومات | خرق البيانات الشخصية لدى المرخص لهم | خلال 24 ساعة من العلم | مصدر ثانوي |
-| السعودية | الهيئة السعودية للبيانات والذكاء الاصطناعي | خرق البيانات الشخصية | خلال 72 ساعة من العلم | النص الرسمي |
-| السعودية | البنك المركزي السعودي | الحوادث المتوسطة والعالية | فوراً | النص الرسمي |
-| السعودية | البنك المركزي السعودي | الحوادث التي تمس العملاء | فوراً ثمّ تقرير مفصل خلال 5 أيام | النص الرسمي |
-| السعودية | البنك المركزي السعودي | مقدمو خدمات المدفوعات | فوراً للمتوسطة فأعلى | النص الرسمي |
-| السعودية | الهيئة الوطنية للأمن السيبراني | الجهات الحكومية والبنى التحتية الحساسة | بلا مهلة محددة | النص الرسمي |
-| الإمارات | مصرف الإمارات العربية المتحدة المركزي | الأحداث التي تمس العمليات الحرجة | خلال 4 ساعات ثمّ تقرير موجز خلال 24 ساعة وإشعار بالحوادث عالية الخطورة خلال 72 ساعة | النص الرسمي |
-| الإمارات | مكتب الإمارات للبيانات | خرق البيانات الشخصية | عند العلم والمهلة متروكة للائحة التنفيذية | مصدر ثانوي |
-| الإمارات | مفوض حماية البيانات في مركز دبي المالي العالمي | خرق البيانات الشخصية في المركز | في أقرب وقت ممكن عملياً | النص الرسمي |
-| الإمارات | مكتب حماية البيانات في سوق أبوظبي العالمي | خرق البيانات الشخصية في السوق | خلال 72 ساعة من العلم متى أمكن | النص الرسمي |
-| قطر | الوكالة الوطنية للأمن السيبراني | الحوادث الحرجة | خلال ساعتين من التحديد | النص الرسمي |
-| قطر | الوكالة الوطنية للأمن السيبراني | خرق البيانات الشخصية | خلال 72 ساعة | النص الرسمي |
-| قطر | مصرف قطر المركزي | خروقات البيانات لدى المؤسسات المالية | وفق إرشادات المصرف مع إبلاغ الوكالة ووزارة الداخلية | النص الرسمي |
-| قطر | مكتب حماية البيانات في مركز قطر للمال | خرق البيانات الشخصية لدى الشركات المرخصة في المركز | خلال 72 ساعة من العلم | النص الرسمي |
-| البحرين | مصرف البحرين المركزي | حوادث البنوك التي تمس العملاء أو الخدمات الحرجة | اتصال خلال ساعة ثمّ تقرير أولي خلال ساعتين وتقرير كامل خلال 10 أيام | النص الرسمي |
-| البحرين | المركز الوطني للأمن السيبراني | حوادث الجهات الحكومية والبنى التحتية الحساسة | بلا مهلة محددة في الخطة الوطنية للاستجابة | النص الرسمي |
-| البحرين | هيئة حماية البيانات الشخصية | خرق البيانات الشخصية | خلال 72 ساعة من الاكتشاف | مصدر ثانوي |
-| عُمان | وزارة النقل والاتصالات وتقنية المعلومات | خرق البيانات الشخصية | خلال 72 ساعة من العلم | مصدر ثانوي |
-| عُمان | مركز الدفاع الإلكتروني | حوادث الجهات الحكومية والبنى التحتية الحساسة | بلا مهلة منشورة | مصدر ثانوي |
-
-وما زالت مهلة الإبلاغ عن الحوادث السيبرانية لدى مصرف قطر المركزي وقواعد البنك المركزي العُماني ومجلس الأمن السيبراني لدولة الإمارات قيد التحقق ولن تدخل السجل قبل قراءتها في مصدر رسمي أو موثوق.
-
-### سياسة التحقق
-
-يحمل كل واجب أحد مستويين فإما **النص الرسمي** أي قُرئ في الوثيقة المنشورة لدى الجهة المصدرة ورابطها مرفق وإما **مصدر ثانوي** أي أكّدته مكاتب محاماة ومراجع موثوقة لتعذّر الوصول الآلي إلى النص الرسمي وأسماؤها مرفقة. ولا يدخل السجل رقم لم يُقرأ في أحد المستويين.
-
-### الاستخدام
-
-افتح الموقع مباشرة ولا يحتاج إلى حساب أو تثبيت. وتُحفظ اختياراتك في متصفحك فقط ويحمل الرابط تفاصيل الحادثة لتشاركه مع فريقك فيرى العدّادات نفسها.
-
-ولتشغيل خادم MCP أضف هذا إلى إعدادات مساعدك ثمّ اسأله عن مهل الإبلاغ لأي حادثة.
-
-```json
-{
-  "mcpServers": {
-    "najjab": { "command": "npx", "args": ["-y", "github:SiteQ8/Najjab"] }
-  }
-}
-```
-
-### تنبيه
-
-نجّاب مرجع عملي لا يغني عن الاستشارة القانونية لذا يبقى النص الرسمي هو المعتمد دائماً.
-
----
-
-## English
-
-### Why
-
-In the first hour of an incident everyone asks the same question: who do we notify, and by when? The answer is spread across data protection laws, central bank frameworks and national cybersecurity controls in six countries, each counting from a different moment. Najjab gathers those duties into one register and turns an incident into a list ordered by what is due first, with a live countdown for every authority.
-
-### What it does
-
-- **The notification clock.** Pick the countries and financial free zones you operate in, your sector, the type of incident, its severity and when it was discovered. Every authority you must notify appears with its due time in your time zone and the country's, and a countdown that changes colour as the deadline nears.
-- **The wall of hours.** Every deadline with a fixed time sits on a wall of tiles, a row for each day and a tile for each hour. The hour a notice falls due is glazed in its urgency colour, the time since discovery fills turquoise and the present hour carries a ring. The next notice leads the page with its own countdown, and each glazed tile takes you to its authority's duty.
-- **Day and night.** The site follows your device unless you pick one, and spends colour only where it means something: red inside the last hour and once a deadline passes, ochre inside six hours, turquoise for time gone and for what you choose. On a phone the incident folds into a short summary so the deadlines come first.
-- **Playbooks.** Ransomware, business email compromise, data breach and exposed cloud access keys, each with how it shows up, the first hour, containment, eradication, recovery, the evidence to keep and what to do after.
-- **Calendar file.** Every deadline with a fixed time, as events for Outlook, Google Calendar or Apple Calendar with a reminder 15 minutes before each.
-- **Notice draft.** Arabic and English text that gathers the facts every regulator asks for first, addressed to the authorities the incident triggers.
-- **Tabletop exercise.** A scenario per incident type with developments revealed one at a time, a facilitator timer and questions for the room.
-- **Register.** Every duty with its scope, source and verification level, plus the authorities still being verified.
-- **MCP server.** The same data answers AI assistants offline, with no dependencies.
-
-### Coverage
-
-| Country | Authority | Duty | First notice | Verification |
+| Country | Authority | Duty | First notice | Verified in |
 |---|---|---|---|---|
 | Kuwait | Central Bank of Kuwait | Cyber incidents (CORF control area 8.2.2) | High within 1 hour, medium within 4 hours of discovery | Official text |
 | Kuwait | Central Bank of Kuwait | Personal data breach (CORF control 5.11.2.4) | On the incident reporting timelines | Official text |
@@ -129,19 +59,15 @@ In the first hour of an incident everyone asks the same question: who do we noti
 | Oman | Ministry of Transport, Communications and IT | Personal data breach (Ministerial Decision 34 of 2024, Articles 30 and 32) | Within 72 hours of awareness | Secondary source |
 | Oman | Cyber Defense Centre | Incidents at government entities and critical infrastructure (Royal Decree 64/2020) | No published period | Secondary source |
 
-Still being verified, and kept out of the register until their rules are read in an official or reliable source: the cyber incident timeline of Qatar Central Bank, the Central Bank of Oman and the UAE Cyber Security Council.
+Not in the register yet, because we have not read their rules in an official or reliable source: the cyber incident timeline of Qatar Central Bank, the Central Bank of Oman and the UAE Cyber Security Council.
 
-### Verification policy
+**Official text** means the duty was read in the document the authority published, and the link is there. **Secondary source** means law firms or other named references confirm it, and we have not read the official text. Every duty carries one or the other, and additions are dated in the [changelog](CHANGELOG.md).
 
-Every duty carries one of two levels. **Official text** means it was read in the document published by the issuing authority, and the link is included. **Secondary source** means reputable law firms and references confirmed it because the official text could not be retrieved automatically, and they are named. No number enters the register without one of the two.
+Each authority grades severity in its own way, so choose the grade your own classification gives. A critical incident takes the highest grade an authority defines. A duty that starts only at a higher grade is listed as not triggered, with the reason.
 
-Severity is graded differently by each authority, so pick the grade your own classification gives. A critical incident takes the highest grade an authority defines, and a duty that only starts at a higher grade is listed as not triggered, with the reason.
+## MCP server
 
-### Use it
-
-Open the site. There is no account and nothing to install. Your choices stay in your browser, and the address carries the incident details so your team can open the same link and see the same countdowns.
-
-To run the MCP server, add it to your assistant's configuration:
+A read-only server with no dependencies that works offline from the same data and answers in Arabic or English.
 
 ```json
 {
@@ -151,37 +77,111 @@ To run the MCP server, add it to your assistant's configuration:
 }
 ```
 
+From a clone, run `node mcp/server.mjs`. To try it without a client, run `npm run selftest`.
+
 | Tool | What it answers |
 |---|---|
-| `najjab_overview` | Countries, authorities, verification levels and what is still being verified. Start here. |
-| `najjab_list_obligations` | Duties filtered by country, trigger or sector, paged. |
-| `najjab_get_obligation` | One duty with every deadline row, its source, link and secondary sources. |
-| `najjab_deadlines` | Every duty an incident triggers across the given countries and free zones, soonest first, with due times computed from the discovery time. |
-| `najjab_playbook` | The playbook for an incident type. |
-| `najjab_tabletop` | A tabletop exercise for an incident type. |
-| `najjab_calendar` | An .ics file with one event per timed deadline and a reminder 15 minutes before each. |
-| `najjab_draft_notice` | A notice draft in Arabic or English addressed to the triggered authorities. |
+| `najjab_overview` | Countries, authorities, verification levels and what is still being verified |
+| `najjab_list_obligations` | Duties by country, free zone, trigger or sector |
+| `najjab_get_obligation` | One duty with every deadline, its source and its secondary sources |
+| `najjab_deadlines` | Every duty an incident triggers, soonest first, with due times counted from the discovery time |
+| `najjab_playbook` | The playbook for a type of incident |
+| `najjab_tabletop` | The tabletop exercise for a type of incident |
+| `najjab_calendar` | An .ics file with one event for each timed deadline and a reminder 15 minutes before |
+| `najjab_draft_notice` | A notice draft in Arabic or English, addressed to the authorities concerned |
 
-Every tool is read-only, answers in Arabic or English, and returns Markdown or JSON.
-
-### Develop
+## Work on it
 
 Node 18 or later, no dependencies.
 
 ```sh
-npm run build      # validate data/src and write docs/data/bundle.json
-npm test           # data, engine, MCP and site tests
-npm run preflight  # build, guards, MCP selftest and tests together
-npm run test:ui    # browser check with Playwright, when it is installed
-npm run links      # every source and document link, 404 fails
+npm run build      # check data/src and write docs/data/bundle.json
+npm test           # data, engine, server and page tests
+npm run test:ui    # the page in a real browser, needs Playwright
+npm run links      # ask every source link whether it still answers
+npm run preflight  # build, tests, self test and links together
 ```
 
-The data lives in `data/src`: `obligations.json` for the duties, `playbooks.json`, `tabletop.json` and `ui.json`. The visual system is written down in [DESIGN.md](DESIGN.md) and the product it serves in [PRODUCT.md](PRODUCT.md). The tests hold every Arabic text to the house rules: a sentence ends with a single period, clauses join with connectives rather than commas, and every number survives translation.
+The site is plain HTML, CSS and JavaScript under `docs/`. The data lives in `data/src/`: the duties in `obligations.json`, then `playbooks.json`, `tabletop.json` and the interface texts in `ui.json`. The site and the server read the one `bundle.json` made from them. [DESIGN.md](DESIGN.md) says what to keep when you change the look.
 
-### Not legal advice
+## The name
 
-Najjab is a practical reference and not legal advice, so always act on the official text. See [NOTICE.md](NOTICE.md) for sources and provenance.
+A najjab (نجاب) was the courier who carried messages between towns on a fast camel.
 
-### License
+## بالعربية
 
-MIT, see [LICENSE](LICENSE). Fonts are under the SIL Open Font License, see `docs/fonts/OFL.txt`.
+<div dir="rtl">
+
+نجاب دليل الساعات الأولى من الحادثة السيبرانية في الخليج، تذكر له أين تعمل وما قطاعك وما الذي حدث ومتى اكتشفته، فيعرض كل جهة يجب إبلاغها مرتبة بالأقرب موعدا، ومع كل منها الوقت الباقي ومصدر المهلة، ويغطي الكويت والسعودية والإمارات وقطر والبحرين وعمان.
+
+### كيف تستخدمه
+
+1. صف الحادثة، فاختر الدول والمناطق الحرة المالية والقطاع ونوع الحادثة ودرجة خطورتها ووقت اكتشافها.
+2. انظر إلى الإبلاغ القادم وعداده في أعلى الصفحة، وتحته جدار الساعات وفيه صف لكل يوم ومربع لكل ساعة، والملون منها موعد إبلاغ.
+3. راجع الواجبات، ولكل جهة مهلتها بتوقيتك وبتوقيت دولتها، والتقارير التي تليها، ورابط النص الذي أخذت منه.
+4. اتبع دليل الاستجابة لبرمجيات الفدية أو اختراق البريد التجاري أو تسرب البيانات أو انكشاف مفاتيح الوصول السحابية، من الساعة الأولى إلى ما بعد الحادثة.
+5. اكتب الإشعار من المسودة بالعربية والإنجليزية، وإن كان للجهة نموذجها فاستخدمه.
+6. شارك فريقك بإضافة المواعيد إلى التقويم أو طباعة ورقة الحادثة أو إرسال رابط الصفحة.
+7. تدرب قبل الحادثة بتمرين الطاولة، ففيه سيناريو لكل نوع ومستجدات بأوقاتها وأسئلة للنقاش.
+
+لا حسابات ولا تتبع، واختياراتك محفوظة في متصفحك، أما رابط الصفحة ففيه الدول والقطاع ونوع الحادثة ودرجتها ووقتها حتى يرى فريقك العدادات نفسها، فلا ترسله إلا إلى من يعنيه الأمر، وليس فيه ما تكتبه في مسودة الإشعار.
+
+### السجل
+
+في السجل 23 واجبا، قرأنا 18 منها في النص الرسمي الذي نشرته الجهة، والخمسة الباقية أكدتها مصادر ثانوية مذكورة بأسمائها ولم نقرأ نصها الرسمي.
+
+تجد الواجبات كلها بالعربية في الموقع تحت «سجل الواجبات»، ولم تدخله حتى الآن مهلة الإبلاغ عن الحوادث السيبرانية لدى مصرف قطر المركزي، ولا البنك المركزي العماني، ولا مجلس الأمن السيبراني في الإمارات، لأننا لم نقرأ قواعدها في مصدر رسمي أو موثوق.
+
+### تنبيه
+
+نجاب مرجع عملي ولا يغني عن الاستشارة القانونية، والمعتمد دائما هو النص الرسمي.
+
+</div>
+
+<!-- about -->
+## The author and the book
+
+<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+
+Najjab is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). In September 2026 the UAE central bank gave financial institutions four hours to report a serious event. The rule went into the register with its source, and then into the book's appendix of notification clocks. It adds:
+
+- Who must be told in the six Gulf states and by when, which readers use in Exercise 4.3 (chapter 4, Laws, Regulations, and Standards)
+- The duty to report a personal data breach in each country, and when the people affected must be told (chapter 10, Data Protection and Privacy Engineering)
+- Response playbooks for four kinds of incident, from the first hour to the review (chapter 19, Security Operations, Threat Intelligence and Incident Response)
+- Four tabletop exercises with timed developments and questions for the room (chapter 19, Security Operations, Threat Intelligence and Incident Response)
+
+The [About page](https://najjab.3li.info/about/en/) shows where each of these lands in the book.
+
+<br clear="both">
+
+<div dir="rtl">
+
+## عن الأداة والكتاب
+
+<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+
+نجاب دليل الساعات الأولى من الحادثة السيبرانية في الخليج، تعرف منه من تبلغ ومتى وما الذي تفعله قبل ذلك وبعده.
+
+أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+
+تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+
+في سبتمبر 2026 ألزم المصرف المركزي الإماراتي المؤسسات المالية بالإبلاغ عن الأحداث الجسيمة خلال 4 ساعات، فدخلت المهلة السجل بمصدرها، ثم دخلت ملحق مهل الإبلاغ في الكتاب الإنجليزي.
+
+- واجبات الإبلاغ عن خرق البيانات الشخصية في كل دولة، ومتى يلزم إبلاغ أصحابها (الفصل 11، أمن البيانات والخصوصية)
+- من يجب إبلاغه في دول الخليج الست ومتى، وهو جدول الإبلاغ الذي يبنيه القارئ في تمارين الفصل (الفصل 15، الاستجابة للحوادث والتحقيق الرقمي)
+- أدلة استجابة لأربعة أنواع من الحوادث، من الساعة الأولى إلى ما بعد الحادثة (الفصل 15، الاستجابة للحوادث والتحقيق الرقمي)
+- أربعة تمارين طاولة بمستجداتها وأوقاتها وأسئلة نقاشها (الفصل 15، الاستجابة للحوادث والتحقيق الرقمي)
+
+في [صفحة عن الأداة](https://najjab.3li.info/about/) موضع كل إضافة من فصول الكتاب.
+
+<br clear="both">
+
+</div>
+<!-- /about -->
+
+## License
+
+MIT. Najjab is a practical reference and not legal advice, so always act on the official text. Sources and provenance are in [NOTICE.md](NOTICE.md), and the fonts are under the SIL Open Font License in `docs/fonts/OFL.txt`.

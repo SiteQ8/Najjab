@@ -1,26 +1,28 @@
-# Notice | تنويه
+# Notice
 
-## بالعربية
+Najjab is independent work and does not represent any regulator. It is a practical reference and not legal advice.
 
-النصوص الرسمية ملك للجهات التي أصدرتها وما في نجّاب ملخصات بكلمات المشروع نفسه تشير إلى كل نص برقم البند ورابط الوثيقة ولا تنقل النص حرفياً. ويُعدّ كل واجب في السجل قراءة عملية للنص لذا يبقى النص الرسمي هو المرجع عند أي اختلاف.
+The official texts belong to the authorities that issued them. The register holds summaries written for this guide. Each one points to the provision and the document, and does not copy the official wording. Where the two differ, the official text prevails.
 
-ويحمل كل واجب مستوى التحقق منه فإما النص الرسمي وإما مصدر ثانوي مسمّى. وأي مهلة لم تُقرأ في أحد المستويين لا تدخل السجل بل تبقى في قائمة الجهات قيد التحقق.
+Every duty says how it was verified: in the official text, or in a named secondary source. A deadline that has not been read in either stays out of the register and is listed among the authorities still being verified.
 
-وأدلة الاستجابة وتمارين المحاكاة ومسودة الإشعار من إعداد المشروع ولا تمثل موقف أي جهة رقابية. والسيناريوهات متخيلة ولا تشير إلى أي جهة حقيقية.
+The playbooks, the tabletop exercises and the notice draft were written for this guide. The scenarios are fictional and refer to no real organization. Names of authorities and frameworks belong to their owners and are used only to identify them.
 
-وأسماء الجهات والأطر علامات لأصحابها وذكرها للتعريف فقط.
+<div dir="rtl">
 
-## English
+## تنويه
 
-The official texts belong to the authorities that issued them. Najjab holds its own summaries, each pointing to the provision number and the document link, and does not reproduce the official wording. Every duty in the register is a working reading of its source, so the official text prevails wherever the two differ.
+نجاب عمل مستقل ولا يمثل أي جهة رقابية، وهو مرجع عملي لا يغني عن الاستشارة القانونية.
 
-Every duty carries its verification level: official text, or a named secondary source. A deadline that has not been read at either level stays out of the register and is listed among the authorities still being verified.
+النصوص الرسمية ملك للجهات التي أصدرتها، وفي السجل ملخصات كتبت لهذا الدليل، يشير كل منها إلى رقم البند ورابط الوثيقة ولا ينقل النص حرفيا، والنص الرسمي هو المرجع عند أي اختلاف.
 
-The playbooks, tabletop exercises and notice draft are this project's own work and do not represent the position of any regulator. The scenarios are fictional and refer to no real organization.
+ولكل واجب مستوى تحقق، فإما قرأناه في النص الرسمي وإما أكده مصدر ثانوي مذكور باسمه، أما المهلة التي لم نقرأها في أي منهما فلا تدخل السجل، وتبقى جهتها في قائمة ما هو قيد التحقق.
 
-Names of authorities and frameworks belong to their owners and are used only to identify them.
+وأدلة الاستجابة وتمارين الطاولة ومسودة الإشعار كتبت لهذا الدليل، والسيناريوهات من الخيال ولا تشير إلى جهة حقيقية، وأسماء الجهات والأطر لأصحابها وذكرها للتعريف فقط.
 
-### Sources
+</div>
+
+## Sources
 
 | Duty | Source |
 |---|---|

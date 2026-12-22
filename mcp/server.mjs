@@ -22,23 +22,24 @@ const SECTOR = { type: 'string', enum: Object.keys(bundle.sectors), default: 'ge
 const SEVERITY = { type: 'string', enum: Object.keys(bundle.severities), default: 'high', description: 'The grade your own classification gives: critical, high, medium or low.' };
 const PERSONAL = { type: 'boolean', default: false, description: 'True when personal data was affected. A data-breach always counts as personal data.' };
 const AT = { type: 'string', description: 'When the incident was discovered, ISO 8601 with offset, for example "2026-10-04T08:00:00+03:00".' };
-const ZONES = { type: 'array', items: { type: 'string', enum: Object.keys(bundle.zones) }, description: 'Financial free zones the organization also operates in: difc and adgm (UAE), qfc (Qatar). Their data protection duties are added; federal duties still apply outside the zone.' };
+const ZONES = { type: 'array', items: { type: 'string', enum: Object.keys(bundle.zones) }, description: 'Financial free zones the organization also operates in: difc and adgm (UAE), qfc (Qatar). Their data protection duties are added, and the country\'s own duties still apply outside the zone.' };
 const INCIDENT = { countries: COUNTRY_LIST, zones: ZONES, incident_type: TYPE, discovered_at: AT, sector: SECTOR, severity: SEVERITY, personal_data: PERSONAL };
 const RO = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 
 const tools = [
   { name: 'najjab_overview', title: 'Coverage overview', description: 'What Najjab covers: the six Gulf countries, the authorities and duties in the register, how each duty was verified, and the authorities still being verified. Start here.', inputSchema: { type: 'object', properties: { lang: LANG, response_format: FORMAT }, additionalProperties: false }, annotations: RO },
   { name: 'najjab_list_obligations', title: 'List notification duties', description: 'Notification duties in the register with authority, who they apply to, the deadline in words, the official source and the verification level. Filter by country, financial free zone, trigger (cyber-incident or personal-data-breach) or sector. Paged.', inputSchema: { type: 'object', properties: { country: COUNTRY, zone: { type: 'string', enum: Object.keys(bundle.zones), description: 'difc, adgm or qfc.' }, trigger: { type: 'string', enum: Object.keys(bundle.triggers) }, sector: SECTOR, limit: LIMIT, offset: OFFSET, lang: LANG, response_format: FORMAT }, additionalProperties: false }, annotations: RO },
-  { name: 'najjab_get_obligation', title: 'Get one duty', description: 'One duty by id (for example "kw-cbk-incident" or "sa-sdaia-pdb") with every deadline row, the summary, the official source with its reference and link, and the secondary sources when the official text could not be read automatically.', inputSchema: { type: 'object', properties: { id: { type: 'string', description: 'Duty id such as "qa-ncsa-nia".' }, lang: LANG, response_format: FORMAT }, required: ['id'], additionalProperties: false }, annotations: RO },
-  { name: 'najjab_deadlines', title: 'Deadlines for an incident', description: 'Every notification duty an incident triggers across the given countries, soonest first, with the due time computed from the discovery time, follow up updates and closure reports, and notes when the severity grade changes the answer.', inputSchema: { type: 'object', properties: { ...INCIDENT, lang: LANG, response_format: FORMAT }, required: ['countries', 'incident_type', 'discovered_at'], additionalProperties: false }, annotations: RO },
-  { name: 'najjab_playbook', title: 'Response playbook', description: 'The playbook for an incident type: how it shows up, the first hour, containment, eradication, recovery, the evidence to keep and what to do after.', inputSchema: { type: 'object', properties: { incident_type: TYPE, lang: LANG, response_format: FORMAT }, required: ['incident_type'], additionalProperties: false }, annotations: RO },
-  { name: 'najjab_tabletop', title: 'Tabletop exercise', description: 'A ready tabletop exercise for an incident type: the scenario, the developments with the minute each is revealed, and the questions for the room.', inputSchema: { type: 'object', properties: { incident_type: TYPE, lang: LANG, response_format: FORMAT }, required: ['incident_type'], additionalProperties: false }, annotations: RO },
-  { name: 'najjab_calendar', title: 'Calendar of deadlines', description: 'An iCalendar (.ics) file with one event per timed deadline the incident triggers and a reminder 15 minutes before each, ready to import into Outlook, Google Calendar or Apple Calendar.', inputSchema: { type: 'object', properties: { ...INCIDENT, lang: LANG }, required: ['countries', 'incident_type', 'discovered_at'], additionalProperties: false }, annotations: RO },
+  { name: 'najjab_get_obligation', title: 'Get one duty', description: 'One duty by id (for example "kw-cbk-incident" or "sa-sdaia-pdb") with every deadline row, the summary, the official source with its reference and link, and any secondary sources.', inputSchema: { type: 'object', properties: { id: { type: 'string', description: 'Duty id such as "qa-ncsa-nia".' }, lang: LANG, response_format: FORMAT }, required: ['id'], additionalProperties: false }, annotations: RO },
+  { name: 'najjab_deadlines', title: 'Deadlines for an incident', description: 'Every notification duty an incident triggers across the given countries, soonest first, with the due time computed from the discovery time, follow-up updates and closure reports, and notes when the severity grade changes the answer.', inputSchema: { type: 'object', properties: { ...INCIDENT, lang: LANG, response_format: FORMAT }, required: ['countries', 'incident_type', 'discovered_at'], additionalProperties: false }, annotations: RO },
+  { name: 'najjab_playbook', title: 'Response playbook', description: 'The playbook for an incident type: its signs, the first hour, containment, eradication, recovery, the evidence to keep and what to do after.', inputSchema: { type: 'object', properties: { incident_type: TYPE, lang: LANG, response_format: FORMAT }, required: ['incident_type'], additionalProperties: false }, annotations: RO },
+  { name: 'najjab_tabletop', title: 'Tabletop exercise', description: 'A tabletop exercise for an incident type: the scenario, the developments with the minute each is revealed, and the questions for the room.', inputSchema: { type: 'object', properties: { incident_type: TYPE, lang: LANG, response_format: FORMAT }, required: ['incident_type'], additionalProperties: false }, annotations: RO },
+  { name: 'najjab_calendar', title: 'Calendar of deadlines', description: 'An iCalendar (.ics) file with one event per timed deadline the incident triggers and a reminder 15 minutes before each, for Outlook, Google Calendar or Apple Calendar.', inputSchema: { type: 'object', properties: { ...INCIDENT, lang: LANG }, required: ['countries', 'incident_type', 'discovered_at'], additionalProperties: false }, annotations: RO },
   { name: 'najjab_draft_notice', title: 'Draft a notice', description: 'A plain notice in Arabic or English that gathers the facts every regulator asks for first, addressed to the authorities the incident triggers. Use the authority\'s own form and channel where one exists.', inputSchema: { type: 'object', properties: { ...INCIDENT, organization: { type: 'string' }, contact: { type: 'string' }, summary: { type: 'string' }, systems: { type: 'string' }, records: { type: 'string' }, actions: { type: 'string' }, next_update: { type: 'string' }, lang: LANG }, required: ['countries', 'incident_type', 'discovered_at'], additionalProperties: false }, annotations: RO },
 ];
 
 class ToolError extends Error {}
 const pickLang = (a) => (a && a.lang === 'ar' ? 'ar' : 'en');
+const say = (lang, en, ar) => (lang === 'ar' ? ar : en);
 const tr = core.tr;
 
 function result(obj, markdown, args) {
@@ -90,11 +91,11 @@ const handlers = {
     const out = { name: tr({ en: bundle.project.name_en, ar: bundle.project.name_ar }, lang), about: tr(bundle.project.about, lang), updated: bundle.project.updated, duties: bundle.obligations.length, authorities: Object.keys(bundle.authorities).length, countries, zones, verification: levels, pending, incident_types: TYPES.map((t) => ({ id: t, name: tr(bundle.incident_types[t], lang) })), disclaimer: core.ui(bundle, 'disclaimer', lang) };
     const md = [
       `# ${out.name}`, '', out.about, '',
-      `Duties: ${out.duties}. Authorities: ${out.authorities}. Data checked on ${out.updated}.`, '',
-      '## Countries', ...countries.map((c) => `- ${c.code} ${c.name}: ${c.duties}`), '',
-      '## Financial free zones', ...zones.map((z) => `- ${z.id} ${z.name} (${z.country}): ${z.duties}`), '',
-      '## Verification', ...levels.map((l) => `- ${l.name} (${l.duties}): ${l.meaning}`), '',
-      '## Still being verified', ...pending.map((p) => `- ${p.country} ${p.name}`), '',
+      say(lang, `Duties: ${out.duties}. Authorities: ${out.authorities}.`, `عدد الواجبات ${out.duties} وعدد الجهات ${out.authorities}.`), core.ui(bundle, 'updated', lang, { date: out.updated }), '',
+      say(lang, '## Countries', '## الدول'), ...countries.map((c) => `- ${c.code} ${c.name}: ${c.duties}`), '',
+      say(lang, '## Financial free zones', '## المناطق الحرة المالية'), ...zones.map((z) => `- ${z.id} ${z.name} (${z.country}): ${z.duties}`), '',
+      say(lang, '## Verification', '## التحقق'), ...levels.map((l) => `- ${l.name} (${l.duties}): ${l.meaning}`), '',
+      `## ${core.ui(bundle, 'pending_title', lang)}`, ...pending.map((p) => `- ${p.country} ${p.name}`), '',
       out.disclaimer,
     ].join('\n');
     return result(out, md, args);
@@ -107,7 +108,7 @@ const handlers = {
     if (args.trigger) list = list.filter((o) => o.trigger === args.trigger);
     if (args.sector && args.sector !== 'general') list = list.filter((o) => o.sectors.includes('all') || o.sectors.includes(args.sector));
     const page = paged(list.map((o) => dutyRow(o, lang)), args);
-    const md = [`# Notification duties (${page.total})`, '', ...page.items.map((d) => `- **${d.id}** ${d.country} ${d.authority}: ${d.summary} ${core.ui(bundle, 'reg_source', lang)}: ${d.source}. ${badge(d.verification, lang)}.`)].join('\n');
+    const md = [`# ${say(lang, 'Notification duties', 'واجبات الإبلاغ')} (${page.total})`, '', ...page.items.map((d) => `- **${d.id}** ${d.country} ${d.authority}: ${d.summary} ${core.ui(bundle, 'reg_source', lang)}: ${d.source}. ${badge(d.verification, lang)}.`)].join('\n');
     return result(page, md, args);
   },
   najjab_get_obligation(args) {
@@ -116,7 +117,7 @@ const handlers = {
     if (!ob) throw new ToolError(`No duty with id "${args.id}". Call najjab_list_obligations to see the ids.`);
     const rows = ob.deadlines.map((d) => ({ ...d }));
     const out = { ...dutyRow(ob, lang), sectors: ob.sectors, deadlines: rows, secondary: ob.secondary || [], verification_meaning: tr(bundle.verification_levels[ob.verification].about, lang) };
-    const md = [`# ${out.authority}`, '', out.summary, '', `Applies to: ${out.applies_to}`, `Source: ${out.source}${out.url ? ` (${out.url})` : ''}`, `Verification: ${badge(ob.verification, lang)}. ${out.verification_meaning}`, ...(out.secondary.length ? ['Confirmed by:', ...out.secondary.map((u) => `- ${u}`)] : [])].join('\n');
+    const md = [`# ${out.authority}`, '', out.summary, '', `${core.ui(bundle, 'applies_to', lang)}: ${out.applies_to}`, `${core.ui(bundle, 'reg_source', lang)}: ${out.source}${out.url ? ` (${out.url})` : ''}`, `${say(lang, 'Verification', 'التحقق')}: ${badge(ob.verification, lang)}. ${out.verification_meaning}`, ...(out.secondary.length ? [`${core.ui(bundle, 'confirmed_by', lang)}:`, ...out.secondary.map((u) => `- ${u}`)] : [])].join('\n');
     return result(out, md, args);
   },
   najjab_deadlines(args) {

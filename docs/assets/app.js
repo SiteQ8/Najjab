@@ -61,6 +61,8 @@ function icon(name, cls = '') {
 
 const t = (key, vars) => core.ui(B, key, S.lang, vars);
 const P = (pair) => core.tr(pair, S.lang);
+// An authority's name inside a sentence: English gives it an article, except where the name opens with its country.
+const named = (id) => { const n = P(B.authorities[id]); return S.lang === 'en' && !n.startsWith('Qatar') ? `the ${n}` : n; };
 const and = () => (S.lang === 'ar' ? ' و' : ', ');
 const personal = () => S.personal || B.incident_types[S.type].triggers.includes('personal-data-breach');
 const incident = () => ({ countries: S.countries, zones: S.zones, sector: S.sector, type: S.type, severity: S.severity, personal: personal(), discovered: S.discovered });
@@ -292,7 +294,7 @@ function renderSummary() {
     P(B.incident_types[S.type]),
     P(B.severities[S.severity]),
   ];
-  $('incident-summary').replaceChildren(...items.map((x) => h('li', { text: x })));
+  $('incident-summary').textContent = items.join(S.lang === 'ar' ? '، ' : ', ');
 }
 function renderToggle() {
   const open = $('incident').classList.contains('open');
@@ -391,10 +393,11 @@ function renderBrief() {
 function stationText(s) {
   const same = (i) => s.items.filter((o) => o.stage === i.stage && o.authority === i.authority).length > 1;
   const names = s.items.map((i) => {
-    const vars = { stage: core.stageText(B, i.stage, S.lang), who: P(B.authorities[i.authority]) };
+    const vars = { stage: core.stageText(B, i.stage, S.lang), who: named(i.authority) };
+    if (i.stage === 'data_subjects') return t('wall_people', vars);
     return same(i) ? t('wall_item_for', { ...vars, what: lowerFirst(P(B.triggers[core.obligation(B, i.id).trigger])) }) : t('wall_item', vars);
   });
-  const count = s.items.length > 1 ? ` ${t('wall_count', { n: s.items.length })}` : '';
+  const count = s.items.length > 1 ? ` ${core.span(s.items.length, 'notice', S.lang)}` : '';
   return `${clockTime(s.due)}${count} ${names.join(and())}`;
 }
 
@@ -602,7 +605,7 @@ function renderFinding() {
   if (!live.length) { box.replaceChildren(t('finding_off')); return; }
   // A notice due immediately is named first: it has no moment to count down to, and nothing comes before it.
   const first = live.find((d) => d.lead.kind === 'immediate');
-  const now = first ? t('finding_now', { stage: core.stageText(B, first.lead.stage, S.lang), who: P(B.authorities[first.authority]) }) : null;
+  const now = first ? t('finding_now', { stage: core.stageText(B, first.lead.stage, S.lang), who: named(first.authority) }) : null;
   const timed = live.some((d) => d.items.some((i) => i.kind === 'deadline'));
   if (!timed) { box.replaceChildren(now || t('finding_none')); return; }
   const { next, passed } = core.nextDue(A);
@@ -610,7 +613,7 @@ function renderFinding() {
   if (next) {
     const lead = h('strong', { class: 'lead', id: 'lead-count', 'data-due': next.item.due.toISOString() });
     const stage = core.stageText(B, next.item.stage, S.lang);
-    const vars = { stage: now ? lowerFirst(stage) : stage, who: P(B.authorities[next.duty.authority]) };
+    const vars = { stage: now ? lowerFirst(stage) : stage, who: named(next.duty.authority) };
     out.push(...fillWith(t(now ? 'finding_then' : 'finding_next'), vars, lead));
   } else {
     out.push(t('finding_all_passed'));
@@ -875,15 +878,14 @@ function longDate(iso) {
 }
 
 function renderFoot() {
-  const repo = B.project.repo;
   $('foot').replaceChildren(
-    h('div', { class: 'foot-main' },
-      h('p', { text: t('disclaimer') }),
-      h('p', { text: t('updated', { date: longDate(B.project.updated) }) }),
-      h('p', { text: t('mcp_note') })),
-    h('div', { class: 'foot-links' }, spaced([
-      h('a', { href: repo, rel: 'noopener', text: t('source_code') }),
-      h('a', { href: B.project.author_url, rel: 'noopener', text: t('built_by') })])));
+    h('p', { text: t('disclaimer') }),
+    h('p', { text: t('updated', { date: longDate(B.project.updated) }) }),
+    h('p', { text: t('mcp_note') }));
+  for (const [id, key, href] of [['foot-code', 'source_code', B.project.repo], ['foot-author', 'built_by', B.project.author_url]]) {
+    $(id).textContent = t(key);
+    $(id).href = href;
+  }
 }
 
 function renderAll() {
@@ -905,7 +907,7 @@ async function boot() {
     if (!res.ok) throw new Error(String(res.status));
     B = await res.json();
   } catch {
-    $('duties').textContent = 'تعذّر تحميل البيانات فأعد تحميل الصفحة. Najjab could not load its data, reload the page.';
+    $('duties').textContent = 'تعذر تحميل البيانات، فأعد تحميل الصفحة. Najjab could not load its data. Reload the page.';
     return;
   }
   S = load();

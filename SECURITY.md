@@ -1,57 +1,29 @@
-# Security Policy
-
-This policy explains how to report a security problem in Najjab, the guide to the first hours of a cyber incident in the Gulf.
-
-## Supported versions
-
-Security fixes are made on the `main` branch and shipped in the next release. Only the latest release is supported, so please test against it or against `main`.
+# Security
 
 ## Reporting a vulnerability
 
-Please do not report a security problem in a public issue, discussion or pull request.
+Please do not open a public issue for a security problem. Report it privately on GitHub: open the [Security tab](https://github.com/SiteQ8/Najjab/security) and choose **Report a vulnerability**. The report stays between you and the maintainer until a fix is published.
 
-Report it privately with GitHub private vulnerability reporting: open the [Security tab](https://github.com/SiteQ8/Najjab/security) of this repository and choose **Report a vulnerability**. The report stays private between you and the maintainer until a fix is published.
+Say what the problem is and where, how to reproduce it, what it could lead to, and which version or commit you tested.
 
-A useful report includes:
+You get an answer within 7 days. A confirmed problem is fixed on `main` and in the next release, a security advisory is published on GitHub, and you are credited in it unless you ask not to be. Only the latest release is supported.
 
-- what the problem is and where it is (file, page, tool or endpoint)
-- the steps to reproduce it
-- the impact you expect
-- the version or commit you tested
+## What this covers
 
-## What happens next
+- The site at https://najjab.3li.info and its source in this repository
+- The MCP server in `mcp/`
+- The build and data scripts
 
-1. You receive an acknowledgement within 7 days.
-2. The report is confirmed, or declined with the reason.
-3. A confirmed problem is fixed on `main` and shipped in a new release, and a GitHub security advisory is published.
-4. You are credited in the advisory unless you ask to stay anonymous.
-
-## Scope
-
-In scope:
-
-- the site at https://najjab.3li.info and its source in this repository
-- the MCP server in `mcp/`
-- the build and data scripts
-
-Out of scope:
-
-- denial of service and load testing
-- social engineering
-- automated scanner output without a demonstrated impact
-- vulnerabilities in third party services or dependencies, which should be reported to their maintainers
-- corrections to a deadline, an authority or a legal reference, which are content issues: please open a normal issue for those
+It does not cover denial of service and load testing, social engineering, scanner output with no demonstrated impact, or faults in other companies' services. A wrong deadline, authority or legal reference is a content error, so please open an ordinary issue for it.
 
 <div dir="rtl">
 
-## سياسة الأمن
+## الإبلاغ عن ثغرة
 
-نرحّب بالإبلاغ عن الثغرات الأمنية في نجّاب ونتعامل مع كل بلاغ بسرية، لذا نرجو ألا تُنشر أي مشكلة أمنية في بلاغ عام أو نقاش أو طلب دمج، بل يُبلَّغ عنها عبر خاصية الإبلاغ الخاص عن الثغرات في GitHub بفتح [تبويب Security](https://github.com/SiteQ8/Najjab/security) في هذا المستودع واختيار Report a vulnerability، فيبقى البلاغ سريًا بينك وبين المشرف على المشروع حتى يُنشر الإصلاح.
+لا تفتح بلاغا عاما عن مشكلة أمنية، وأبلغ عنها بسرية على GitHub من [تبويب Security](https://github.com/SiteQ8/Najjab/security) ثم Report a vulnerability، فيبقى البلاغ بينك وبين القائم على المشروع إلى أن ينشر الإصلاح.
 
-يتضمن البلاغ المفيد وصف المشكلة وموضعها وخطوات إعادة إنتاجها وأثرها المتوقع والإصدار أو الإيداع الذي اختبرته، ثم يصلك إشعار بالاستلام خلال سبعة أيام، وبعد التحقق إما أن يُؤكَّد البلاغ وإما أن يُرفض مع بيان السبب، فإن تأكد عولجت المشكلة في الفرع الرئيسي وصدر إصدار جديد بالإصلاح ونُشرت نشرة أمنية في GitHub يُنسب فيها الفضل إليك ما لم تطلب عدم ذكر اسمك.
+اذكر المشكلة وموضعها وخطوات تكرارها وأثرها المحتمل والإصدار الذي اختبرته، ويصلك الرد خلال 7 أيام، وإذا ثبتت المشكلة عولجت في الفرع الرئيسي وفي الإصدار التالي، ونشرت نشرة أمنية تذكر فضلك إلا إذا طلبت غير ذلك.
 
-تُجرى الإصلاحات الأمنية على الفرع الرئيسي main وتُطرح في الإصدار التالي، والدعم مقصور على أحدث إصدار لذا نرجو الاختبار عليه أو على الفرع الرئيسي.
-
-ويشمل نطاق هذه السياسة الموقع najjab.3li.info وشيفرته في هذا المستودع وخادم MCP في مجلد mcp وأدوات البناء والبيانات، ولا يشمل هجمات حجب الخدمة واختبارات الحِمل ولا الهندسة الاجتماعية ولا نتائج أدوات الفحص الآلي التي لا يثبت لها أثر ولا ثغرات خدمات الطرف الثالث ومكتباته لأن الإبلاغ عنها يكون لدى القائمين عليها، ولا تصحيح مهلة أو جهة أو مرجع نظامي لأنه مسألة محتوى يُفتح لها بلاغ عادي.
+أما الخطأ في مهلة أو جهة أو مرجع نظامي فهو خطأ في المحتوى، فافتح له بلاغا عاديا.
 
 </div>

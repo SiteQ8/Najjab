@@ -106,7 +106,7 @@ test('free zone duties appear only for the zones chosen, alongside the federal o
   assert.equal(duty(a, 'ae-adgm-dp'), undefined);
   const orphan = run({ countries: ['KW'], type: 'data-breach', zones: ['adgm'] });
   assert.equal(duty(orphan, 'ae-adgm-dp'), undefined, 'a zone needs its country');
-  assert.equal(core.itemText(b, duty(a, 'ae-difc-dp').items[1], 'ar'), 'في أقرب وقت ممكن عملياً إذا كان الخطر على أصحاب البيانات كبيراً');
+  assert.equal(core.itemText(b, duty(a, 'ae-difc-dp').items[1], 'ar'), 'في أقرب وقت ممكن عمليا إذا كان الخطر على أصحاب البيانات كبيرا');
 });
 
 test('Arabic counts agree with the number', () => {
@@ -115,6 +115,10 @@ test('Arabic counts agree with the number', () => {
   assert.equal(core.span(4, 'hour', 'ar'), '4 ساعات');
   assert.equal(core.span(24, 'hour', 'ar'), '24 ساعة');
   assert.equal(core.span(5, 'day', 'ar'), '5 أيام');
+  assert.equal(core.span(11, 'day', 'ar'), '11 يوما');
+  assert.equal(core.span(100, 'day', 'ar'), '100 يوم');
+  assert.equal(core.span(104, 'day', 'ar'), '104 أيام');
+  assert.equal(core.span(3, 'notice', 'ar'), '3 إشعارات');
   assert.equal(core.span(1, 'hour', 'en'), '1 hour');
   assert.equal(core.span(72, 'hour', 'en'), '72 hours');
 });

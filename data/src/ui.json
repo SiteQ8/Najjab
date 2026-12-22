@@ -1,7 +1,7 @@
 {
   "tagline": {
     "en": "A guide to the first hours of a cyber incident in the Gulf: who to notify, by when, and what to do.",
-    "ar": "دليل الساعات الأولى من الحادثة السيبرانية في الخليج يحدد من نبلّغ ومتى وماذا نفعل."
+    "ar": "دليل الساعات الأولى من الحادثة السيبرانية في الخليج، من نبلغ ومتى وماذا نفعل."
   },
   "skip": {
     "en": "Skip to the deadlines",
@@ -9,7 +9,7 @@
   },
   "noscript": {
     "en": "Najjab needs JavaScript to calculate the deadlines.",
-    "ar": "يحتاج نجّاب إلى JavaScript لحساب المهل."
+    "ar": "يحتاج نجاب إلى JavaScript لحساب المهل."
   },
   "incident": {
     "en": "The incident",
@@ -25,7 +25,7 @@
   },
   "type": {
     "en": "What happened",
-    "ar": "ما الذي حدث"
+    "ar": "ماذا حدث"
   },
   "severity": {
     "en": "Severity",
@@ -33,27 +33,27 @@
   },
   "severity_hint": {
     "en": "Regulators grade severity differently, so pick the grade your own classification gives.",
-    "ar": "تختلف الجهات في تدرّج الخطورة لذا اختر الدرجة التي يعطيها تصنيفكم الداخلي."
+    "ar": "لكل جهة رقابية تدرج خاص بها، فاختر الدرجة التي يعطيها تصنيفك الداخلي."
   },
   "personal": {
     "en": "Personal data was affected",
-    "ar": "مسّت الحادثة بيانات شخصية"
+    "ar": "تأثرت بيانات شخصية"
   },
   "discovered": {
     "en": "Discovered at",
     "ar": "وقت الاكتشاف"
   },
   "discovered_hint": {
-    "en": "Each deadline counts from discovery, awareness or identification, and its source says which.",
-    "ar": "تُحتسب كل مهلة من الاكتشاف أو العلم أو التحديد ويبيّن مصدرها أيّها المقصود."
+    "en": "Each deadline counts from discovery, awareness or identification, as its source says.",
+    "ar": "تحسب كل مهلة من الاكتشاف أو العلم أو التحديد بحسب مصدرها."
   },
   "now": {
     "en": "Set to now",
-    "ar": "اجعله الآن"
+    "ar": "الآن"
   },
   "clock": {
     "en": "Who to notify and by when",
-    "ar": "من نبلّغ ومتى"
+    "ar": "من نبلغ ومتى"
   },
   "clock_empty": {
     "en": "Pick at least one country to see the deadlines.",
@@ -61,19 +61,11 @@
   },
   "summary_none": {
     "en": "No country yet",
-    "ar": "لم تُختر دولة بعد"
+    "ar": "لم تختر دولة بعد"
   },
   "clock_none": {
     "en": "No published notification duty matches this incident in the selected countries and sector.",
-    "ar": "لا يوجد واجب إبلاغ منشور يطابق هذه الحادثة في الدول والقطاع المختارين."
-  },
-  "remaining": {
-    "en": "{t} left",
-    "ar": "متبقٍ {t}"
-  },
-  "overdue": {
-    "en": "{t} past the deadline",
-    "ar": "مضى على المهلة {t}"
+    "ar": "ليس لهذه الحادثة واجب إبلاغ منشور في ما اخترت من الدول والقطاع."
   },
   "due_local": {
     "en": "Due {time} your time",
@@ -105,19 +97,19 @@
   },
   "rule_immediately": {
     "en": "Immediately",
-    "ar": "فوراً"
+    "ar": "فورا"
   },
   "rule_promptly": {
     "en": "Promptly, within the authority's timelines",
-    "ar": "دون تأخير وضمن المهل التي تحددها الجهة"
+    "ar": "دون تأخير، وضمن المهل التي تحددها الجهة"
   },
   "rule_no_fixed": {
     "en": "No fixed period",
     "ar": "بلا مهلة محددة"
   },
   "rule_by_regulation": {
-    "en": "Upon awareness, period left to executive regulations",
-    "ar": "عند العلم والمهلة متروكة للائحة التنفيذية"
+    "en": "Upon awareness, with the period left to executive regulations",
+    "ar": "عند العلم، والمهلة متروكة للائحة التنفيذية"
   },
   "rule_undue_delay": {
     "en": "Without undue delay",
@@ -125,11 +117,11 @@
   },
   "when_resolution": {
     "en": "Once the incident is resolved",
-    "ar": "عند حل الحادثة"
+    "ar": "بعد معالجة الحادثة"
   },
   "when_monthly": {
     "en": "Consolidated monthly",
-    "ar": "مجمّعاً كل شهر"
+    "ar": "مجمعا كل شهر"
   },
   "when_resumed": {
     "en": "After operations resume",
@@ -137,7 +129,7 @@
   },
   "every_daily": {
     "en": "Daily",
-    "ar": "يومياً"
+    "ar": "كل يوم"
   },
   "from_discovery": {
     "en": "of discovery",
@@ -153,11 +145,11 @@
   },
   "cond_serious-damage": {
     "en": "if the damage could be serious",
-    "ar": "إذا كان الضرر المحتمل جسيماً"
+    "ar": "إذا كان الضرر المحتمل جسيما"
   },
   "cond_likely-rights": {
     "en": "unless it is unlikely to affect rights",
-    "ar": "ما لم يُستبعد المساس بالحقوق"
+    "ar": "ما لم يكن المساس بالحقوق مستبعدا"
   },
   "cond_threatens-rights": {
     "en": "if it threatens the rights of the people concerned",
@@ -165,11 +157,11 @@
   },
   "cond_serious-harm": {
     "en": "if the harm could be serious",
-    "ar": "إذا كان الضرر المحتمل جسيماً"
+    "ar": "إذا كان الضرر المحتمل جسيما"
   },
   "note_top_tier": {
-    "en": "The authority's highest grade was applied to this critical incident.",
-    "ar": "طُبّقت على هذه الحادثة الحرجة أعلى درجة لدى الجهة."
+    "en": "This critical incident takes the authority's highest grade.",
+    "ar": "عوملت هذه الحادثة الحرجة بأعلى درجة عند الجهة."
   },
   "note_only": {
     "en": "Applies to {grades} incidents only.",
@@ -187,13 +179,9 @@
     "en": "Follows the incident reporting timelines",
     "ar": "يتبع مهل الإبلاغ عن الحوادث"
   },
-  "open_official": {
-    "en": "Official source",
-    "ar": "المصدر الرسمي"
-  },
   "confirmed_by": {
     "en": "Confirmed by",
-    "ar": "أكّده"
+    "ar": "أكده"
   },
   "applies_to": {
     "en": "Applies to",
@@ -209,15 +197,15 @@
   },
   "tab_tabletop": {
     "en": "Tabletop exercise",
-    "ar": "تمرين المحاكاة"
+    "ar": "تمرين الطاولة"
   },
   "tab_register": {
     "en": "All duties",
     "ar": "سجل الواجبات"
   },
   "phase_signs": {
-    "en": "How it shows up",
-    "ar": "كيف تظهر"
+    "en": "Signs",
+    "ar": "العلامات"
   },
   "phase_first_hour": {
     "en": "First hour",
@@ -241,11 +229,11 @@
   },
   "phase_after": {
     "en": "After the incident",
-    "ar": "ما بعد الحادثة"
+    "ar": "بعد الحادثة"
   },
   "progress": {
     "en": "{done} of {total} done",
-    "ar": "أُنجز {done} من {total}"
+    "ar": "المنجز {done} من {total}"
   },
   "f_org": {
     "en": "Organization",
@@ -276,8 +264,8 @@
     "ar": "التحديث القادم"
   },
   "draft_note": {
-    "en": "Use the authority's own form and channel where one exists, this draft only gathers the facts every notice needs.",
-    "ar": "استخدم نموذج الجهة وقناتها الرسمية إن وُجدا فهذه المسودة تجمع الحقائق التي يحتاجها كل إشعار فحسب."
+    "en": "Use the authority's own form and channel where it has one. This draft only gathers the facts every notice needs.",
+    "ar": "إن كان للجهة نموذج وقناة فاستخدمهما، فهذه المسودة تجمع الحقائق التي يحتاج إليها كل إشعار فقط."
   },
   "draft_ar": {
     "en": "Arabic notice",
@@ -293,23 +281,19 @@
   },
   "copied": {
     "en": "Copied",
-    "ar": "نُسخ"
+    "ar": "منسوخ"
   },
   "print": {
     "en": "Print the incident sheet",
     "ar": "اطبع ورقة الحادثة"
-  },
-  "tt_setup": {
-    "en": "Scenario",
-    "ar": "السيناريو"
   },
   "tt_start": {
     "en": "Start the exercise",
     "ar": "ابدأ التمرين"
   },
   "tt_next": {
-    "en": "Reveal the next development",
-    "ar": "اكشف التطور التالي"
+    "en": "Show the next development",
+    "ar": "أظهر المستجد التالي"
   },
   "tt_reset": {
     "en": "Start over",
@@ -328,8 +312,8 @@
     "ar": "الدقيقة {m}"
   },
   "tt_done": {
-    "en": "All developments are out, so move to the questions.",
-    "ar": "كُشفت التطورات كلها فانتقلوا إلى الأسئلة."
+    "en": "All the developments are out, so move to the questions.",
+    "ar": "ظهرت المستجدات كلها، فانتقلوا إلى الأسئلة."
   },
   "tt_load": {
     "en": "Use this scenario's countries and sector",
@@ -343,14 +327,6 @@
     "en": "Country",
     "ar": "الدولة"
   },
-  "reg_authority": {
-    "en": "Authority",
-    "ar": "الجهة"
-  },
-  "reg_duty": {
-    "en": "Duty",
-    "ar": "الواجب"
-  },
   "reg_source": {
     "en": "Source",
     "ar": "المصدر"
@@ -360,28 +336,28 @@
     "ar": "قيد التحقق"
   },
   "pending_note": {
-    "en": "These authorities are not in the register yet because their rules have not been read in an official or reliable source.",
-    "ar": "لم تدخل هذه الجهات السجل بعد لأنّ قواعدها لم تُقرأ في مصدر رسمي أو موثوق."
+    "en": "These authorities are not in the register yet, because we have not read their rules in an official or reliable source.",
+    "ar": "لم تدخل هذه الجهات السجل بعد، لأننا لم نقرأ قواعدها في مصدر رسمي أو موثوق."
   },
   "disclaimer": {
     "en": "Najjab is a practical reference and not legal advice, so always act on the official text.",
-    "ar": "نجّاب مرجع عملي لا يغني عن الاستشارة القانونية لذا يبقى النص الرسمي هو المعتمد دائماً."
+    "ar": "نجاب مرجع عملي ولا يغني عن الاستشارة القانونية، والمعتمد دائما هو النص الرسمي."
   },
   "updated": {
-    "en": "Data checked on {date}.",
-    "ar": "رُوجعت البيانات في {date}."
+    "en": "The whole register was checked on {date}. Later additions are dated in the changelog.",
+    "ar": "راجعنا السجل كله في {date}، وما أضيف بعد ذلك مؤرخ في سجل التغييرات."
   },
   "mcp_note": {
-    "en": "The same data answers AI assistants through the MCP server in the repository.",
-    "ar": "وتجيب البيانات نفسها مساعدي الذكاء الاصطناعي عبر خادم MCP في المستودع."
+    "en": "The MCP server in the repository answers from the same data.",
+    "ar": "يجيب خادم MCP في المستودع من هذه البيانات نفسها."
   },
   "built_by": {
-    "en": "Built by Ali AlEnezi",
-    "ar": "من إعداد علي العنزي"
+    "en": "By Ali AlEnezi",
+    "ar": "إعداد علي العنزي"
   },
   "source_code": {
-    "en": "Source code",
-    "ar": "الشيفرة المصدرية"
+    "en": "Code on GitHub",
+    "ar": "الشيفرة على GitHub"
   },
   "yes": {
     "en": "Yes",
@@ -393,7 +369,7 @@
   },
   "not_stated": {
     "en": "Not stated yet",
-    "ar": "لم يُحدد بعد"
+    "ar": "لم يحدد بعد"
   },
   "n_subject": {
     "en": "Cybersecurity incident notice",
@@ -405,7 +381,7 @@
   },
   "n_org": {
     "en": "Organization",
-    "ar": "الجهة المبلِّغة"
+    "ar": "اسم الجهة"
   },
   "n_contact": {
     "en": "Contact",
@@ -429,11 +405,11 @@
   },
   "n_personal": {
     "en": "Personal data affected",
-    "ar": "تأثر البيانات الشخصية"
+    "ar": "تأثرت بيانات شخصية"
   },
   "n_records": {
     "en": "People or records affected",
-    "ar": "عدد الأشخاص أو السجلات"
+    "ar": "عدد الأشخاص أو السجلات المتأثرة"
   },
   "n_summary": {
     "en": "What happened",
@@ -449,19 +425,19 @@
   },
   "seal_left": {
     "en": "left",
-    "ar": "متبقٍ"
+    "ar": "حتى الموعد"
   },
   "seal_over": {
     "en": "overdue",
-    "ar": "متأخر"
+    "ar": "بعد الموعد"
   },
   "seal_promptly": {
     "en": "Promptly",
     "ar": "دون تأخير"
   },
   "seal_open": {
-    "en": "No number yet",
-    "ar": "بلا رقم بعد"
+    "en": "Period not set",
+    "ar": "لم تحدد المهلة"
   },
   "seal_none": {
     "en": "No period",
@@ -480,12 +456,12 @@
     "ar": "عدد الواجبات {n}"
   },
   "count_fmt_one": {
-    "en": "1 duty",
-    "ar": "عدد الواجبات 1"
+    "en": "One duty",
+    "ar": "واجب واحد"
   },
   "personal_locked": {
-    "en": "A data breach always involves personal data here.",
-    "ar": "يُعدّ تسرّب البيانات هنا ماساً بالبيانات الشخصية دائماً."
+    "en": "Here a data breach always counts as a personal data breach.",
+    "ar": "كل تسرب للبيانات يحسب هنا خرقا لبيانات شخصية."
   },
   "lang_name": {
     "en": "English",
@@ -501,7 +477,7 @@
   },
   "stage_restored": {
     "en": "Normal service notice",
-    "ar": "إشعار انتهاء الأثر"
+    "ar": "إشعار عودة الخدمة"
   },
   "when_normal": {
     "en": "Once normal operations return",
@@ -509,11 +485,11 @@
   },
   "cond_critical-ops": {
     "en": "if critical operations are or may be significantly affected",
-    "ar": "إذا تأثرت العمليات الحرجة تأثراً كبيراً أو قد تتأثر"
+    "ar": "إذا تأثرت العمليات الحرجة تأثرا كبيرا أو كان ذلك محتملا"
   },
   "cond_customer-or-critical": {
     "en": "if customer information is compromised or critical services are disrupted",
-    "ar": "إذا مسّت الحادثة معلومات العملاء أو عطّلت خدمات حرجة"
+    "ar": "إذا طالت الحادثة معلومات العملاء أو عطلت خدمات حرجة"
   },
   "calendar": {
     "en": "Add the deadlines to a calendar",
@@ -521,27 +497,27 @@
   },
   "cal_name": {
     "en": "Najjab incident deadlines",
-    "ar": "مواعيد الإبلاغ في نجّاب"
+    "ar": "مواعيد الإبلاغ في نجاب"
   },
   "cal_none": {
-    "en": "No deadline with a fixed time to add yet.",
-    "ar": "لا توجد مهلة بوقت محدد لإضافتها بعد."
+    "en": "None of these duties has a fixed time to add.",
+    "ar": "ليس بين هذه الواجبات موعد محدد لإضافته."
   },
   "zones": {
     "en": "Financial free zones you also operate in",
-    "ar": "المناطق الحرة المالية التي تعمل فيها أيضاً"
+    "ar": "المناطق الحرة المالية التي تعمل فيها"
   },
   "zones_hint": {
-    "en": "Federal duties still apply to your work outside the free zone.",
-    "ar": "تبقى الواجبات الاتحادية قائمة لعملك خارج المنطقة الحرة."
+    "en": "The country's own duties still apply to your work outside the free zone.",
+    "ar": "تبقى واجبات الدولة سارية على عملك خارج المنطقة الحرة."
   },
   "rule_practicable": {
     "en": "As soon as practicable",
-    "ar": "في أقرب وقت ممكن عملياً"
+    "ar": "في أقرب وقت ممكن عمليا"
   },
   "cond_high-risk": {
     "en": "if the risk to the people concerned is high",
-    "ar": "إذا كان الخطر على أصحاب البيانات كبيراً"
+    "ar": "إذا كان الخطر على أصحاب البيانات كبيرا"
   },
   "theme_dark": {
     "en": "Night mode",
@@ -557,7 +533,7 @@
   },
   "done": {
     "en": "Done",
-    "ar": "تم"
+    "ar": "انتهيت"
   },
   "wall_item": {
     "en": "{stage} to {who}",
@@ -567,9 +543,9 @@
     "en": "{stage} to {who} for {what}",
     "ar": "{stage} إلى {who} عن {what}"
   },
-  "wall_count": {
-    "en": "{n} notices",
-    "ar": "{n} من الإشعارات"
+  "wall_people": {
+    "en": "Telling the people affected, as {who} requires",
+    "ar": "إبلاغ أصحاب البيانات بحسب {who}"
   },
   "finding_next": {
     "en": "{stage} to {who} in {t}",
@@ -577,15 +553,15 @@
   },
   "finding_passed": {
     "en": "{n} deadlines have passed",
-    "ar": "مضى موعد {n} من المهل"
+    "ar": "عدد المواعيد التي فاتت {n}"
   },
   "finding_passed_one": {
     "en": "One deadline has passed",
-    "ar": "مضى موعد مهلة واحدة"
+    "ar": "فات موعد واحد"
   },
   "finding_none": {
-    "en": "No deadline here has a fixed time, so notify promptly through each authority's channel.",
-    "ar": "لا تحدد هذه الواجبات وقتاً بعينه لذا يكون الإبلاغ دون تأخير عبر قناة كل جهة."
+    "en": "No deadline here has a fixed time, so notify each authority promptly through its own channel.",
+    "ar": "ليس لهذه الواجبات وقت محدد، فأبلغ كل جهة بقناتها دون تأخير."
   },
   "finding_off": {
     "en": "None of these duties applies at this grade.",
@@ -593,15 +569,15 @@
   },
   "finding_now": {
     "en": "{stage} to {who} immediately",
-    "ar": "{stage} إلى {who} فوراً"
+    "ar": "{stage} إلى {who} فورا"
   },
   "finding_then": {
     "en": "Then {stage} to {who} in {t}",
-    "ar": "ثمّ {stage} إلى {who} بعد {t}"
+    "ar": "ثم {stage} إلى {who} بعد {t}"
   },
   "finding_all_passed": {
     "en": "Every deadline with a fixed time has passed.",
-    "ar": "مضت مواعيد المهل المحددة كلها."
+    "ar": "فاتت المواعيد المحددة كلها."
   },
   "calendar_short": {
     "en": "Add to calendar",
@@ -653,7 +629,7 @@
   },
   "key_now": {
     "en": "Due within the hour",
-    "ar": "خلال الساعة"
+    "ar": "خلال ساعة"
   },
   "key_soon": {
     "en": "Due within six hours",
@@ -665,7 +641,7 @@
   },
   "key_over": {
     "en": "Deadline passed",
-    "ar": "مضى موعده"
+    "ar": "فات موعده"
   },
   "key_night": {
     "en": "Night hours",
@@ -685,7 +661,7 @@
   },
   "col_src": {
     "en": "Source",
-    "ar": "السند"
+    "ar": "المصدر"
   },
   "group_open": {
     "en": "No fixed time",

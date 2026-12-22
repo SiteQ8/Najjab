@@ -24,8 +24,19 @@ const pageText = (pg, exclude) => pg.evaluate((ex) => {
 }, exclude);
 const ARABIC = /[\u0600-\u06FF]/;
 const STRAY = /\b(null|undefined|NaN|\[object Object\])\b/;
+// The notice of a first visit is checked once on its own; every other page starts as if it had been read.
+const returning = (pg) => pg.addInitScript(() => localStorage.setItem('najjab-notice', '1'));
 try {
+  const visitor = await browser.newPage({ viewport: { width: 1360, height: 1000 } });
+  await visitor.goto(`http://localhost:${PORT}/`, { waitUntil: 'networkidle' });
+  await visitor.waitForSelector('#sq-notice[open]', { timeout: 10000 });
+  await visitor.click('#sq-notice [data-enter]');
+  assert.equal(await visitor.isVisible('#sq-notice'), false, 'and closes');
+  await visitor.reload({ waitUntil: 'networkidle' });
+  assert.equal(await visitor.isVisible('#sq-notice'), false, 'and does not come back');
+  await visitor.close();
   const page = await browser.newPage({ viewport: { width: 1360, height: 1000 } });
+  await returning(page);
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   await page.goto(`http://localhost:${PORT}/?c=KW&s=banking&t=ransomware&v=high&p=0&lang=ar`, { waitUntil: 'networkidle' });
@@ -69,7 +80,7 @@ try {
   // The moment of discovery reads as the page writes times, and the browser's field beneath it takes no tab stop of its own.
   assert.match(await page.textContent('#discovered-text'), /^\S+ \d{1,2} \S+ \d{2}:\d{2}$/, 'the discovery moment is shown in words');
   assert.equal(await page.getAttribute('#discovered', 'tabindex'), '-1', 'one tab stop for the discovery moment');
-  const latin = ((await pageText(page, ['#notice-en', '#lang'])).match(/[A-Za-z][A-Za-z0-9.\-/:+&]*/g) || []).filter((w) => !/^[A-Z0-9]/.test(w) && !w.includes('.'));
+  const latin = ((await pageText(page, ['#notice-en', '#lang', '[data-l="en"]'])).match(/[A-Za-z][A-Za-z0-9.\-/:+&]*/g) || []).filter((w) => !/^[A-Z0-9]/.test(w) && !w.includes('.'));
   assert.deepEqual(latin, [], 'no lowercase English inside the Arabic page');
   assert.ok(!STRAY.test(await pageText(page, [])), 'no stray null, undefined or NaN in the Arabic page');
   // Arabic letters join across element boundaries, so no Arabic letter may touch another one across an inline element edge.
@@ -137,11 +148,12 @@ try {
   await page.click('#lang');
   assert.equal(await page.getAttribute('html', 'dir'), 'ltr');
   assert.match(await page.textContent('#clock-title'), /Who to notify/);
-  const leak = (await pageText(page, ['#notice-ar', '#lang'])).split(/\s+/).filter((w) => ARABIC.test(w));
+  const leak = (await pageText(page, ['#notice-ar', '#lang', '[data-l="ar"]'])).split(/\s+/).filter((w) => ARABIC.test(w));
   assert.deepEqual(leak, [], 'no Arabic inside the English page');
   assert.ok(!STRAY.test(await pageText(page, [])), 'no stray null, undefined or NaN in the English page');
   if (shots) await page.screenshot({ path: `${shots}/desktop-en.png`, fullPage: true });
   const mobile = await browser.newPage({ viewport: { width: 390, height: 860 }, deviceScaleFactor: 2 });
+  await returning(mobile);
   mobile.on('pageerror', (e) => errors.push(e.message));
   await mobile.goto(`http://localhost:${PORT}/?c=KW,SA&s=banking&t=data-breach&v=medium&lang=ar`, { waitUntil: 'networkidle' });
   await mobile.waitForSelector('.duty');
@@ -160,6 +172,7 @@ try {
   if (shots) await mobile.screenshot({ path: `${shots}/mobile-ar.png`, fullPage: true });
   // Worst cases on the narrowest phone: every country and zone at once, and an incident found weeks ago.
   const narrow = await browser.newPage({ viewport: { width: 320, height: 720 } });
+  await returning(narrow);
   narrow.on('pageerror', (e) => errors.push(e.message));
   for (const [lang, ago] of [['en', 20 * 60e3], ['ar', 20 * 60e3], ['en', 400 * 3600e3], ['ar', 9000 * 3600e3]]) {
     const found = encodeURIComponent(new Date(Date.now() - ago).toISOString());
@@ -170,6 +183,7 @@ try {
       const out = [];
       const doc = document.documentElement;
       if (doc.scrollWidth > doc.clientWidth + 1) out.push(`page ${doc.scrollWidth}>${doc.clientWidth}`);
+      for (const b of document.querySelectorAll('.band-btn')) { const r = b.getBoundingClientRect(); if (r.left < 0 || r.right > innerWidth) out.push(`header button "${b.textContent.trim()}" ${Math.round(r.left)}..${Math.round(r.right)}`); }
       for (const s of document.querySelectorAll('.cd')) for (const c of s.children) if (c.scrollWidth > s.clientWidth) out.push(`tile "${c.textContent}" ${c.scrollWidth}>${s.clientWidth}`);
       for (const l of document.querySelectorAll('#wall .tick:not(.hidden), #wall .day, #wall .gap, #wall .tile, #wall-key li')) {
         const r = l.getBoundingClientRect();
@@ -185,20 +199,20 @@ try {
   const saudi = encodeURIComponent(new Date(Date.now() - 40 * 60e3).toISOString());
   await narrow.goto(`http://localhost:${PORT}/?c=SA&s=banking&t=data-breach&v=high&p=1&d=${saudi}&lang=ar`, { waitUntil: 'networkidle' });
   await narrow.waitForSelector('.duty');
-  assert.equal(await narrow.textContent('.duty .word'), 'فوراً', 'the tile of a notice due immediately says so');
+  assert.equal(await narrow.textContent('.duty .word'), 'فورا', 'the tile of a notice due immediately says so');
   assert.equal(await narrow.locator('#finding .passed').count(), 0, 'forty minutes in, nothing with a fixed time has passed');
   assert.equal(await narrow.locator('#wall .tile.due.u-over').count(), 0, 'no tile is drawn past due');
   // Only immediate notices and no fixed time: the finding leads with the immediate notice, and there is nothing for a calendar.
   await narrow.goto(`http://localhost:${PORT}/?c=SA&s=payments&t=ransomware&v=high&p=0&lang=ar`, { waitUntil: 'networkidle' });
   await narrow.waitForSelector('.duty');
-  assert.match(await narrow.textContent('#finding'), /فوراً/);
+  assert.match(await narrow.textContent('#finding'), /فورا/);
   assert.ok(await narrow.isDisabled('#calendar'), 'no calendar file without a fixed time');
   assert.equal(await narrow.locator('.duty .due-line').count(), 0, 'a notice due immediately prints no due time');
   assert.ok(await narrow.locator('#wall-wrap').isHidden(), 'with no fixed time there is no wall to draw');
   // An immediate notice and a fixed deadline together: the immediate one is named first, then the countdown.
   await narrow.goto(`http://localhost:${PORT}/?c=SA&s=banking&t=ransomware&v=high&p=0&lang=ar`, { waitUntil: 'networkidle' });
   await narrow.waitForSelector('#lead-count');
-  assert.match(await narrow.textContent('#finding .now'), /فوراً/);
+  assert.match(await narrow.textContent('#finding .now'), /فورا/);
   assert.match(await narrow.textContent('#lead-count'), /^\d{2,}:\d{2}:\d{2}$/);
   // Nothing applies at the chosen grade: the finding says so instead of asking for prompt notice.
   await narrow.goto(`http://localhost:${PORT}/?c=QA&s=banking&t=ransomware&v=low&p=0&lang=en`, { waitUntil: 'networkidle' });
@@ -208,7 +222,7 @@ try {
   await narrow.goto(`http://localhost:${PORT}/?c=KW&s=general&t=ransomware&v=high&lang=ar`, { waitUntil: 'networkidle' });
   await narrow.waitForSelector('.duty');
   assert.ok(await narrow.isVisible('#count'), 'the duty count shows when the wall has nothing to draw');
-  assert.match(await narrow.textContent('#count'), /1/);
+  assert.match(await narrow.textContent('#count'), /واجب واحد/);
   // The lead never goes blank when its deadline passes and the next one takes over.
   const edge = encodeURIComponent(new Date(Date.now() - (60 * 60e3 - 2500)).toISOString());
   await narrow.goto(`http://localhost:${PORT}/?c=KW,BH&s=banking&t=data-breach&v=high&p=1&d=${edge}&lang=en`, { waitUntil: 'networkidle' });

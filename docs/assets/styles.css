@@ -2,7 +2,8 @@
    Colour does jobs and nothing else: turquoise is time gone and every selected control, brick is inside the hour and
    past due, ochre is inside six hours, ink is later, cobalt is the band the name sits on. Corners are square throughout.
    Every size, gap and stroke comes from the scales below. Breakpoints, which media queries cannot read from the scale:
-   1100px narrows the rail, 900px folds the incident into its summary, 760px wraps the band, 560px is the phone.
+   1100px narrows the rail, 900px folds the incident into its summary, 760px wraps the band, 560px is the phone,
+   370px the narrowest phone.
    The wall and the duty rows answer to the width of their own column. */
 
 :root {
@@ -295,7 +296,7 @@ p, li, dd { text-wrap: pretty; }
 
 @media (hover: hover) and (pointer: fine) {
   .btn:hover:not([disabled]) { background: var(--raised); }
-  .btn.primary:hover:not([disabled]) { background: var(--primary); opacity: .88; }
+  .btn.primary:hover:not([disabled]) { background: color-mix(in srgb, var(--primary) 86%, var(--ground)); }
   .band-btn:hover { background: var(--band-hover); }
   a:hover { text-decoration-color: currentColor; }
 }
@@ -366,7 +367,6 @@ input:checked + .box .i, input:checked + .dot::after { visibility: visible; }
 input:checked + .box + span, input:checked + .dot + span { font-weight: 600; }
 input:focus-visible + .box, input:focus-visible + .dot, input:focus-visible + .switch { outline: var(--stroke) solid var(--focus); outline-offset: var(--stroke); }
 .chip:active .box, .opt:active .dot, .step:active .box { transform: scale(var(--press-tile)); }
-input:disabled + .box, input:disabled + .switch { opacity: .55; }
 
 /* Severity: four tiles in one frame */
 .seg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: var(--hair) solid var(--line); clear: both; }
@@ -412,6 +412,7 @@ input:checked + .switch::after { background: var(--on-turq); translate: calc(-1 
 [dir="ltr"] input:checked + .switch::after { translate: var(--thumb-travel) 0; }
 .toggle .hint { grid-column: 1 / -1; margin: 0; }
 .toggle.locked { cursor: default; }
+input:disabled + .switch { background: var(--muted); border-color: var(--muted); }
 
 @media (hover: hover) and (pointer: fine) {
   .chip:hover input:not(:checked) + .box, .opt:hover input:not(:checked) + .dot, .step:hover input:not(:checked) + .box { background: var(--raised); }
@@ -502,7 +503,7 @@ input:checked + .switch::after { background: var(--on-turq); translate: calc(-1 
 
 /* The duties: one ruled row per authority under shared labels, its countdown on a tile */
 .duties-wrap { container-type: inline-size; margin-top: var(--s-8); }
-.empty { border: var(--hair) dashed var(--grout); padding: var(--s-5); color: var(--muted); }
+.empty { border: var(--hair) solid var(--grout); padding: var(--s-5); color: var(--muted); }
 .duties-head, .duty { display: grid; grid-template-columns: var(--cd-w) minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); column-gap: var(--s-5); }
 .duties-head { padding-bottom: var(--s-2); border-bottom: var(--hair) solid var(--line); font-size: var(--fs-tag); font-weight: 600; color: var(--muted); line-height: var(--lh-snug); }
 .duties { list-style: none; margin: 0; padding: 0; }
@@ -516,8 +517,7 @@ input:checked + .switch::after { background: var(--on-turq); translate: calc(-1 
   transition: outline-color var(--t-ring) var(--ease);
 }
 .duty:focus { outline-color: transparent; }
-.duty:focus-visible, .duty.arrived { outline-color: var(--focus); }
-.duty.arrived { transition-duration: var(--t-instant); }
+.duty:focus-visible, .duty.arrived { outline-color: var(--focus); transition-duration: var(--t-instant); }
 .group-title { margin-top: var(--s-8); padding-bottom: var(--s-2); border-bottom: var(--hair) solid var(--line); font-family: var(--font); font-size: var(--fs-small); font-weight: 600; color: var(--muted); line-height: var(--lh-snug); }
 
 .cd {
@@ -552,16 +552,14 @@ input:checked + .switch::after { background: var(--on-turq); translate: calc(-1 
 .due-line { margin-top: var(--s-1); font-size: var(--fs-small); line-height: var(--lh-snug); }
 .tz { color: var(--faint); white-space: nowrap; }
 .note { margin-top: var(--s-1); font-size: var(--fs-small); color: var(--ochre-text); line-height: var(--lh-snug); }
-.more { list-style: none; margin: var(--s-3) 0 0; padding: var(--s-2) 0 0; border-top: var(--hair) dashed var(--grout); display: grid; gap: var(--s-1); font-size: var(--fs-small); line-height: var(--lh-snug); }
+.more { list-style: none; margin: var(--s-3) 0 0; padding: var(--s-2) 0 0; border-top: var(--hair) solid var(--grout); display: grid; gap: var(--s-1); font-size: var(--fs-small); line-height: var(--lh-snug); }
 .more b { color: var(--muted); margin-inline-end: var(--s-1); }
 .u-off .who, .u-off .when { color: var(--muted); }
 .src { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-2); color: var(--muted); font-size: var(--fs-small); line-height: var(--lh-snug); }
 .src-col .src { align-items: flex-start; }
-.src-col .tag { margin-bottom: var(--s-1); }
-.tag { display: inline-flex; align-items: center; gap: var(--s-1); min-height: var(--s-6); padding: 0 var(--s-2); font-size: var(--fs-tag); font-weight: 600; white-space: nowrap; flex: none; color: var(--text); border: var(--hair) solid var(--line); }
-.tag::before { content: ''; width: var(--s-2); height: var(--s-2); background: currentColor; flex: none; }
-.tag.v-secondary { color: var(--ochre-text); border-color: var(--ochre); }
-.tag.v-secondary::before { background: transparent; border: var(--box-line) solid currentColor; }
+.src-col .tag { flex-basis: 100%; }
+.tag { flex: none; color: var(--text); font-weight: 600; white-space: nowrap; }
+.tag.v-secondary { color: var(--ochre-text); }
 
 @container (max-width: 860px) {
   .duties-head { display: none; }
@@ -673,8 +671,7 @@ input:checked + .switch::after { background: var(--on-turq); translate: calc(-1 
   .form { overflow: visible; padding: 0 var(--s-4) var(--s-2); background: var(--surface); border: var(--hair) solid var(--grout); border-top: 0; }
   .incident-head { flex-wrap: wrap; align-items: flex-end; background: var(--surface); border: var(--hair) solid var(--grout); padding: var(--s-3) var(--s-4); }
   .incident-head h2 { font-family: var(--font); font-size: var(--fs-small); font-weight: 600; color: var(--muted); flex-basis: 100%; }
-  .incident-summary { display: flex; flex-wrap: wrap; gap: var(--s-1); list-style: none; margin: 0; padding: 0; flex: 1; min-width: 0; font-size: var(--fs-small); font-weight: 600; }
-  .incident-summary li { display: inline-flex; align-items: center; padding: 0 var(--s-2); min-height: var(--s-6); background: var(--ground); border: var(--hair) solid var(--grout); line-height: var(--lh-snug); }
+  .incident-summary { display: block; flex: 1; min-width: 0; font-size: var(--fs-small); font-weight: 600; line-height: var(--lh-body); }
   .incident-toggle { display: inline-flex; }
   .incident:not(.open) .form { display: none; }
   .incident.open .incident-head { padding-bottom: var(--s-2); border-bottom: 0; }
@@ -704,9 +701,14 @@ input:checked + .switch::after { background: var(--on-turq); translate: calc(-1 
   .tabs { gap: var(--s-5); }
   .injects li { grid-template-columns: minmax(0, 1fr); gap: var(--s-1); }
 }
+/* The narrowest phone: the written name stays and the Kufic one steps aside, so the band holds its three buttons */
+@media (max-width: 370px) {
+  .mark { display: none; }
+  .band-btn { padding: 0 var(--s-2); }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition-property: opacity, color, background-color, border-color, outline-color !important; translate: none !important; }
+  *, *::before, *::after { animation: none !important; transition-property: opacity, color, background-color, border-color !important; translate: none !important; }
   .btn:active, .band-btn:active, .tile.due:active, .chip:active .box, .opt:active .dot, .step:active .box, .seg label:active span { transform: none; }
   input:checked + .switch::after { translate: none; inset-inline-start: auto; inset-inline-end: var(--thumb-inset); }
 }

@@ -108,13 +108,21 @@ export function assess(bundle, input) {
   return { discovered, countries, zones, sector, severity, type: input.type, personal, triggers, duties };
 }
 
-// Arabic counts agree with the number: 1 and 2 have their own forms, 3 to 10 take the plural, 11 and up the singular.
+// Arabic counts agree with the number: 1 and 2 have their own forms, 3 to 10 take the plural, 11 to 99 the singular
+// with an alef, and round hundreds the plain singular. Above a hundred the last two digits decide.
+const COUNTED = {
+  hour: ['ساعة', 'ساعتين', 'ساعات', 'ساعة', 'ساعة'],
+  day: ['يوم', 'يومين', 'أيام', 'يوما', 'يوم'],
+  notice: ['إشعار واحد', 'إشعاران', 'إشعارات', 'إشعارا', 'إشعار'],
+};
 export function span(n, unit, lang) {
   if (lang !== 'ar') return `${n} ${unit}${n === 1 ? '' : 's'}`;
-  const f = unit === 'hour' ? ['ساعة', 'ساعتين', 'ساعات', 'ساعة'] : ['يوم', 'يومين', 'أيام', 'يوماً'];
-  if (n === 1) return f[0];
-  if (n === 2) return f[1];
-  return n <= 10 ? `${n} ${f[2]}` : `${n} ${f[3]}`;
+  const [one, two, few, many, hundred] = COUNTED[unit];
+  if (n === 1) return one;
+  if (n === 2) return two;
+  const r = n % 100;
+  if (r >= 3 && r <= 10) return `${n} ${few}`;
+  return `${n} ${r > 10 ? many : hundred}`;
 }
 
 // What a resolved item asks for, in words.
@@ -260,7 +268,7 @@ export function when(date, lang, timeZone) {
 export function sourceLine(bundle, ob, lang) {
   const parts = [tr(ob.source.title, lang), tr(ob.source.ref, lang)];
   if (ob.source.gazette) parts.push(tr(ob.source.gazette, lang));
-  return parts.filter(Boolean).join(lang === 'ar' ? ' و' : ', ');
+  return parts.filter(Boolean).join(lang === 'ar' ? '، ' : ', ');
 }
 
 export const obligation = (bundle, id) => bundle.obligations.find((o) => o.id === id) || null;
