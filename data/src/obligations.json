@@ -131,7 +131,7 @@
     },
     "data-breach": {
       "en": "Data breach",
-      "ar": "تسرب البيانات",
+      "ar": "خرق البيانات",
       "triggers": [
         "cyber-incident",
         "personal-data-breach"
@@ -661,7 +661,7 @@
       ],
       "summary": {
         "en": "Report cybersecurity incidents to NCA, and share incident notifications, threat intelligence, indicators and incident reports with it. The controls set no fixed period.",
-        "ar": "أبلغ الهيئة بحوادث الأمن السيبراني، وشاركها إشعارات الحوادث ومعلومات التهديدات ومؤشرات الاختراق وتقارير الحوادث، ولا تحدد الضوابط مهلة بعينها."
+        "ar": "أبلغ الهيئة بحوادث الأمن السيبراني، وشاركها إشعارات الحوادث واستخبارات التهديدات ومؤشرات الاختراق وتقارير الحوادث، ولا تحدد الضوابط مهلة بعينها."
       },
       "source": {
         "title": {

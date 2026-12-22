@@ -5,7 +5,7 @@
       "countries": ["KW", "SA"],
       "sector": "banking",
       "injects": [
-        {"at": 0, "text": {"en": "Monitoring shows mass file renames on two file servers and EDR flags the same tool on 12 machines.", "ar": "تظهر المراقبة إعادة تسمية جماعية للملفات على خادمين، ويرصد EDR الأداة نفسها على 12 جهازا."}},
+        {"at": 0, "text": {"en": "Monitoring shows mass file renames on two file servers and EDR flags the same tool on 12 machines.", "ar": "تظهر المراقبة إعادة تسمية جماعية للملفات على خادمين، وترصد أداة الكشف والاستجابة البرنامج نفسه على 12 جهازا."}},
         {"at": 30, "text": {"en": "The backup console shows that last night's backup jobs were deleted.", "ar": "تظهر شاشة النسخ الاحتياطي أن مهام الليلة الماضية قد حذفت."}},
         {"at": 90, "text": {"en": "A leak site post claims 200 GB of customer data and starts a 72-hour countdown.", "ar": "يعلن موقع تسريبات أن لديه 200 جيجابايت من بيانات العملاء، ويبدأ عدا تنازليا مدته 72 ساعة."}},
         {"at": 180, "text": {"en": "A journalist calls the communications team asking for comment.", "ar": "يتصل صحفي بفريق التواصل المؤسسي ويطلب تعليقا."}}

@@ -461,7 +461,7 @@
   },
   "personal_locked": {
     "en": "Here a data breach always counts as a personal data breach.",
-    "ar": "كل تسرب للبيانات يحسب هنا خرقا لبيانات شخصية."
+    "ar": "كل خرق للبيانات يحسب هنا خرقا للبيانات الشخصية."
   },
   "lang_name": {
     "en": "English",

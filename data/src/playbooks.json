@@ -17,9 +17,9 @@
         {"en": "Establish whether personal data was copied or encrypted, since that adds data protection notices.", "ar": "تحقق هل نسخ المهاجم بيانات شخصية أو شفرها، لأن ذلك يوجب إبلاغ جهات حماية البيانات أيضا."}
       ],
       "contain": [
-        {"en": "Block the attacker's addresses, domains and command servers at the firewall, the proxy and DNS.", "ar": "احجب عناوين المهاجم ونطاقاته وخوادم القيادة والتحكم في جدار الحماية والخادم الوسيط وخادم DNS."},
-        {"en": "Close the remote access paths that were used, such as exposed RDP or VPN accounts without MFA.", "ar": "أغلق مسارات الوصول عن بعد التي دخل منها، مثل RDP المكشوف أو حسابات VPN التي لا تحميها المصادقة متعددة العوامل."},
-        {"en": "Use EDR to isolate every host that shows the same indicators.", "ar": "اعزل بأداة EDR كل جهاز تظهر عليه المؤشرات نفسها."},
+        {"en": "Block the attacker's addresses, domains and command servers at the firewall, the proxy and DNS.", "ar": "احجب عناوين المهاجم ونطاقاته وخوادم القيادة والتحكم في جدار الحماية والخادم الوسيط وخادم أسماء النطاقات."},
+        {"en": "Close the remote access paths that were used, such as exposed RDP or VPN accounts without MFA.", "ar": "أغلق مسارات الوصول عن بعد التي دخل منها، مثل سطح المكتب البعيد (RDP) المكشوف أو حسابات الشبكة الخاصة الافتراضية (VPN) التي لا تحميها المصادقة متعددة العوامل."},
+        {"en": "Use EDR to isolate every host that shows the same indicators.", "ar": "اعزل بأداة الكشف والاستجابة (EDR) كل جهاز تظهر عليه المؤشرات نفسها."},
         {"en": "Remove the scheduled tasks, group policies and services the attacker created to spread.", "ar": "احذف ما أنشأه المهاجم لينتشر من مهام مجدولة وسياسات مجموعة وخدمات."}
       ],
       "eradicate": [
@@ -35,7 +35,7 @@
       ],
       "evidence": [
         {"en": "Memory and disk images of the first infected machine.", "ar": "صورة للذاكرة والقرص من أول جهاز أصيب."},
-        {"en": "EDR, firewall, VPN, directory and backup logs from before the first sign.", "ar": "سجلات EDR وجدار الحماية وVPN والدليل النشط والنسخ الاحتياطي من قبل أول علامة."},
+        {"en": "EDR, firewall, VPN, directory and backup logs from before the first sign.", "ar": "سجلات أداة الكشف والاستجابة وجدار الحماية والشبكة الخاصة الافتراضية والدليل النشط والنسخ الاحتياطي من قبل أول علامة."},
         {"en": "The ransom note and samples of encrypted files.", "ar": "رسالة الفدية وعينات من الملفات المشفرة."}
       ],
       "after": [
@@ -100,7 +100,7 @@
       ],
       "contain": [
         {"en": "Lock down exposed buckets, shares and databases.", "ar": "أغلق حاويات التخزين والمجلدات المشتركة وقواعد البيانات المكشوفة."},
-        {"en": "Revoke the credentials and API keys that could reach the data.", "ar": "ألغ بيانات الدخول ومفاتيح API التي قد تصل إلى البيانات."},
+        {"en": "Revoke the credentials and API keys that could reach the data.", "ar": "ألغ بيانات الدخول ومفاتيح واجهات البرمجة التي قد تصل إلى البيانات."},
         {"en": "Ask the hosting platforms to take down published copies where possible.", "ar": "اطلب من المنصات المستضيفة حذف النسخ المنشورة متى أمكن."},
         {"en": "Monitor for any further publication of the same data.", "ar": "راقب أي نشر جديد للبيانات نفسها."}
       ],
@@ -124,7 +124,7 @@
     "cloud-key": {
       "signs": [
         {"en": "A secret scanner flags a key in a public repository or in a log.", "ar": "يكشف فاحص الأسرار مفتاحا في مستودع عام أو في سجل."},
-        {"en": "The cloud bill or API usage jumps without explanation.", "ar": "ترتفع الفاتورة السحابية أو استخدام API بلا تفسير."},
+        {"en": "The cloud bill or API usage jumps without explanation.", "ar": "ترتفع الفاتورة السحابية أو استخدام واجهات البرمجة بلا تفسير."},
         {"en": "New users, keys or machines appear in regions you never use.", "ar": "يظهر مستخدمون أو مفاتيح أو أجهزة جديدة في مناطق لا تستخدمها."}
       ],
       "first_hour": [
