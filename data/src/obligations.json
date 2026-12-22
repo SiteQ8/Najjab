@@ -346,7 +346,7 @@
         }
       ],
       "summary": {
-        "en": "Report high severity incidents within one hour of discovery and medium ones within four hours, send updates every four hours or daily, estimate the financial loss in the first situation report and confirm it in the closure report.",
+        "en": "Report high-severity incidents within one hour of discovery and medium ones within four hours, send updates every four hours or daily, estimate the financial loss in the first situation report and confirm it in the closure report.",
         "ar": "أبلغ البنك بالحادثة عالية الخطورة خلال ساعة من اكتشافها وبالمتوسطة خلال أربع ساعات، وأرسل التحديثات كل أربع ساعات للعالية وكل يوم للمتوسطة، وقدر الخسارة المالية في أول تقرير عن الحالة ثم أكدها في تقرير الإغلاق."
       },
       "source": {
@@ -356,7 +356,7 @@
         },
         "ref": {
           "en": "Control area 8.2.2",
-          "ar": "مجال الضوابط 8.2.2"
+          "ar": "البند 8.2.2"
         },
         "issued": "2025-12-03",
         "url": "https://www.cbk.gov.kw/en/images/corf-170113_v10_tcm10-170113.pdf"
@@ -420,7 +420,7 @@
       ],
       "summary": {
         "en": "Notify the Center promptly through its official channels and within the timelines its guidance sets. Use out-of-band channels when the normal ones are affected, and send follow-up updates.",
-        "ar": "أبلغ المركز فورا عبر قنواته الرسمية وضمن المهل التي تحددها إرشاداته، واستخدم قناة بديلة إذا تأثرت القنوات المعتادة، ثم أرسل التحديثات اللاحقة."
+        "ar": "أبلغ المركز فورا بقنواته الرسمية وضمن المهل التي تحددها إرشاداته، واستخدم قناة بديلة إذا تأثرت القنوات المعتادة، ثم أرسل التحديثات اللاحقة."
       },
       "source": {
         "title": {
@@ -696,7 +696,7 @@
       ],
       "summary": {
         "en": "Tell NCA immediately and directly of any cybersecurity risk, threat or breach, actual or potential, through the Haseen portal or another channel NCA sets. Since October 2026 failing to do so is a medium violation fined from SAR 10 thousand for a micro enterprise to SAR 500 thousand for a large one, and not acting on NCA alerts and incident response decisions within the periods it sets is a high violation fined up to SAR 5 million.",
-        "ar": "أبلغ الهيئة فورا ومباشرة بكل خطر أو تهديد أو اختراق للأمن السيبراني، واقع أو محتمل، عبر البوابة الوطنية لخدمات الأمن السيبراني (حصين) أو أي وسيلة أخرى تحددها الهيئة، فمنذ أكتوبر 2026 صار ترك الإبلاغ مخالفة متوسطة الجسامة غرامتها من 10 آلاف ريال للمنشأة متناهية الصغر إلى 500 ألف ريال للمنشأة الكبيرة، أما ترك تنفيذ تنبيهات الهيئة وقراراتها في الاستجابة للحوادث خلال المدد التي تحددها فمخالفة عالية الجسامة تصل غرامتها إلى 5 ملايين ريال."
+        "ar": "أبلغ الهيئة فورا ومباشرة بكل خطر أو تهديد أو اختراق للأمن السيبراني، واقع أو محتمل، على البوابة الوطنية لخدمات الأمن السيبراني (حصين) أو بأي وسيلة أخرى تحددها الهيئة، ومنذ أكتوبر 2026 صار ترك الإبلاغ مخالفة متوسطة الجسامة غرامتها من 10 آلاف ريال للمنشأة متناهية الصغر إلى 500 ألف ريال للمنشأة الكبيرة، أما ترك تنفيذ تنبيهات الهيئة وقراراتها في الاستجابة للحوادث خلال المدد التي تحددها فمخالفة عالية الجسامة تصل غرامتها إلى 5 ملايين ريال."
       },
       "source": {
         "title": {

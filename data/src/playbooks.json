@@ -17,15 +17,15 @@
         {"en": "Establish whether personal data was copied or encrypted, since that adds data protection notices.", "ar": "تحقق هل نسخ المهاجم بيانات شخصية أو شفرها، لأن ذلك يوجب إبلاغ جهات حماية البيانات أيضا."}
       ],
       "contain": [
-        {"en": "Block the attacker's addresses, domains and command servers at the firewall, the proxy and DNS.", "ar": "احجب عناوين المهاجم ونطاقاته وخوادم تحكمه في جدار الحماية والخادم الوكيل وخادم DNS."},
-        {"en": "Close the remote access paths that were used, such as exposed RDP or VPN accounts without MFA.", "ar": "أغلق مسارات الوصول عن بعد التي دخل منها، مثل RDP المكشوف أو حسابات VPN التي لا تحميها MFA."},
+        {"en": "Block the attacker's addresses, domains and command servers at the firewall, the proxy and DNS.", "ar": "احجب عناوين المهاجم ونطاقاته وخوادم القيادة والتحكم في جدار الحماية والخادم الوسيط وخادم DNS."},
+        {"en": "Close the remote access paths that were used, such as exposed RDP or VPN accounts without MFA.", "ar": "أغلق مسارات الوصول عن بعد التي دخل منها، مثل RDP المكشوف أو حسابات VPN التي لا تحميها المصادقة متعددة العوامل."},
         {"en": "Use EDR to isolate every host that shows the same indicators.", "ar": "اعزل بأداة EDR كل جهاز تظهر عليه المؤشرات نفسها."},
         {"en": "Remove the scheduled tasks, group policies and services the attacker created to spread.", "ar": "احذف ما أنشأه المهاجم لينتشر من مهام مجدولة وسياسات مجموعة وخدمات."}
       ],
       "eradicate": [
         {"en": "Remove every persistence mechanism, including new accounts, tasks and services.", "ar": "أزل كل ما زرعه المهاجم ليبقى في البيئة، ومنه الحسابات والمهام والخدمات الجديدة."},
         {"en": "Patch or close the weakness that let the attacker in.", "ar": "عالج الثغرة التي دخل منها المهاجم أو أغلقها."},
-        {"en": "Rebuild affected systems from known good images rather than cleaning them in place.", "ar": "أعد بناء الأنظمة المصابة من صور مرجعية سليمة، ولا تكتف بتنظيفها في مكانها."},
+        {"en": "Rebuild affected systems from known-good images rather than cleaning them in place.", "ar": "أعد بناء الأنظمة المصابة من صور مرجعية سليمة، ولا تكتف بتنظيفها في مكانها."},
         {"en": "Reset every credential in the domain, including the Kerberos service account twice.", "ar": "أعد تعيين بيانات الدخول كلها في النطاق، ومنها حساب خدمة Kerberos مرتين."}
       ],
       "recover": [
@@ -66,7 +66,7 @@
         {"en": "Check other accounts for the same indicators.", "ar": "افحص الحسابات الأخرى بحثا عن المؤشرات نفسها."}
       ],
       "eradicate": [
-        {"en": "Disable legacy authentication that bypasses MFA.", "ar": "أوقف أساليب المصادقة القديمة التي تتجاوز MFA."},
+        {"en": "Disable legacy authentication that bypasses MFA.", "ar": "أوقف أساليب المصادقة القديمة التي تتجاوز المصادقة متعددة العوامل."},
         {"en": "Apply conditional access to finance and executive accounts.", "ar": "طبق الوصول المشروط على حسابات المالية والإدارة العليا."}
       ],
       "recover": [

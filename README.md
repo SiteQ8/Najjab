@@ -112,7 +112,7 @@ A najjab (نجاب) was the courier who carried messages between towns on a fast
 
 <div dir="rtl">
 
-نجاب دليل الساعات الأولى من الحادثة السيبرانية في الخليج، تذكر له أين تعمل وما قطاعك وما الذي حدث ومتى اكتشفته، فيعرض كل جهة يجب إبلاغها مرتبة بالأقرب موعدا، ومع كل منها الوقت الباقي ومصدر المهلة، ويغطي الكويت والسعودية والإمارات وقطر والبحرين وعمان.
+نجاب دليل الساعات الأولى من الحادثة السيبرانية في الخليج العربي، تذكر له أين تعمل وما قطاعك وما الذي حدث ومتى اكتشفته، فيعرض كل جهة يجب إبلاغها مرتبة بالأقرب موعدا، ومع كل منها الوقت الباقي ومصدر المهلة، ويغطي الكويت والسعودية والإمارات وقطر والبحرين وعمان.
 
 ### كيف تستخدمه
 
@@ -145,7 +145,7 @@ A najjab (نجاب) was the courier who carried messages between towns on a fast
 
 Najjab is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). In September 2026 the UAE central bank gave financial institutions four hours to report a serious event. The rule went into the register with its source, and then into the book's appendix of notification clocks. It adds:
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). In September 2026 the UAE central bank gave financial institutions four hours to report a serious event. The rule went into the register with its source, and from there into the book’s appendix of notification clocks. It adds:
 
 - Who must be told in the six Gulf states and by when, which readers use in Exercise 4.3 (chapter 4, Laws, Regulations, and Standards)
 - The duty to report a personal data breach in each country, and when the people affected must be told (chapter 10, Data Protection and Privacy Engineering)
@@ -162,16 +162,16 @@ The [About page](https://najjab.3li.info/about/en/) shows where each of these la
 
 <a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-نجاب دليل الساعات الأولى من الحادثة السيبرانية في الخليج، تعرف منه من تبلغ ومتى وما الذي تفعله قبل ذلك وبعده.
+نجاب دليل الساعات الأولى من الحادثة السيبرانية في الخليج العربي، تعرف منه من تبلغ ومتى وما الذي تفعله قبل ذلك وبعده.
 
 أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
 
 تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
 
-في سبتمبر 2026 ألزم المصرف المركزي الإماراتي المؤسسات المالية بالإبلاغ عن الأحداث الجسيمة خلال 4 ساعات، فدخلت المهلة السجل بمصدرها، ثم دخلت ملحق مهل الإبلاغ في الكتاب الإنجليزي.
+في سبتمبر 2026 ألزم مصرف الإمارات العربية المتحدة المركزي المؤسسات المالية بالإبلاغ عن الأحداث الجسيمة خلال 4 ساعات، فدخلت المهلة السجل بمصدرها، ومنه انتقلت إلى ملحق مهل الإبلاغ في الكتاب الإنجليزي.
 
 - واجبات الإبلاغ عن خرق البيانات الشخصية في كل دولة، ومتى يلزم إبلاغ أصحابها (الفصل 11، أمن البيانات والخصوصية)
-- من يجب إبلاغه في دول الخليج الست ومتى، وهو جدول الإبلاغ الذي يبنيه القارئ في تمارين الفصل (الفصل 15، الاستجابة للحوادث والتحقيق الرقمي)
+- من يجب إبلاغه في دول الخليج العربي الست ومتى، وهو جدول الإبلاغ الذي يبنيه القارئ في تمارين الفصل (الفصل 15، الاستجابة للحوادث والتحقيق الرقمي)
 - أدلة استجابة لأربعة أنواع من الحوادث، من الساعة الأولى إلى ما بعد الحادثة (الفصل 15، الاستجابة للحوادث والتحقيق الرقمي)
 - أربعة تمارين طاولة بمستجداتها وأوقاتها وأسئلة نقاشها (الفصل 15، الاستجابة للحوادث والتحقيق الرقمي)
 

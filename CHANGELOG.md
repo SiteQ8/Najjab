@@ -19,8 +19,8 @@
 - The wall of hours replaces the route. It has a row for each day and a tile for each hour. A tile with a deadline takes the colour of its urgency and leads to its duty. The time since discovery is filled in, and empty days fold into one line.
 - The duties are one list with columns for the time left, the authority, the stage and time, and the source. Duties with no fixed time come after, then those that do not apply at the chosen grade.
 - The time of discovery is now the first field, because every countdown starts from it.
-- Fonts: Kufam for the name, headings and figures, Noto Kufi Arabic for the rest. Both are self hosted.
-- On a phone the wall keeps all 24 hours of each day, and nothing spills on a 320 pixel screen.
+- Fonts: Kufam for the name, headings and figures, Noto Kufi Arabic for the rest. Both are self-hosted.
+- On a phone the wall keeps all 24 hours of each day, and nothing spills on a 320-pixel screen.
 - The SDAIA breach rule is now read in the official text, Article 24 of the PDPL Implementing Regulation: 72 hours from becoming aware. The link opens the regulation itself. The register holds 17 duties read in the official text and 5 confirmed by secondary sources.
 
 ## 0.5.0 (2026-11-06)
@@ -36,7 +36,7 @@
 ## 0.4.1 (2026-10-02)
 
 - External link check over every source, secondary and authority link and the links in README and NOTICE, run by preflight: a 404 or 410 fails, sites that refuse robots are reported.
-- Fixed the QFC source link, which had moved, to the official breach reporting form that states the 72 hour rule.
+- Fixed the QFC source link, which had moved, to the official breach reporting form that states the 72-hour rule.
 - The browser test checks that no English word is left in the Arabic page and no Arabic in the English one.
 - MCP: the overview lists the free zones and the duty list filters by zone.
 - Using a tabletop scenario's countries now drops free zones outside them.
@@ -62,11 +62,11 @@
 
 ## 0.2.0 (2026-10-02)
 
-- Central Bank of the UAE: Operational Risk Management Regulation, in force since 14 September 2026, with the 4 hour notice, the 24 hour summary report, the notice on return to normal operations and the 72 hour notice for high-risk incidents.
-- Central Bank of Bahrain: the one hour call, the two hour preliminary report and the 10 day full report for bank licensees.
+- Central Bank of the UAE: Operational Risk Management Regulation, in force since 14 September 2026, with the 4-hour notice, the 24-hour summary report, the notice on return to normal operations and the 72-hour notice for high-risk incidents.
+- Central Bank of Bahrain: the one-hour call, the two-hour preliminary report and the 10-day full report for bank licensees.
 - Qatar Central Bank: data breaches at licensed financial institutions go to QCB under its incident reporting guidelines and to NCSA and the Ministry of Interior.
 - The register now holds 17 duties, 12 read in the official text. Five authorities remain under verification.
-- Follow up notices within a duty are listed in the order they fall due.
+- Follow-up notices within a duty are listed in the order they fall due.
 
 ## 0.1.0 (2026-10-02)
 
