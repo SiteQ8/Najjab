@@ -1401,7 +1401,7 @@
     },
     {
      "en": "Send the closure reports your regulators require.",
-     "ar": "أرسل تقارير الإغلاق التي تطلبها الجهات الرقابية."
+     "ar": "أرسل تقارير الإغلاق التي تطلبها الجهات التنظيمية."
     },
     {
      "en": "Test restores from offline backups on a schedule.",
@@ -1974,7 +1974,7 @@
   },
   "severity_hint": {
    "en": "Regulators grade severity differently, so pick the grade your own classification gives.",
-   "ar": "لكل جهة رقابية تدرج خاص بها، فاختر الدرجة التي يعطيها تصنيفك الداخلي."
+   "ar": "لكل جهة تنظيمية تدرج خاص بها، فاختر الدرجة التي يعطيها تصنيفك الداخلي."
   },
   "personal": {
    "en": "Personal data was affected",

@@ -40,7 +40,7 @@
       ],
       "after": [
         {"en": "Hold a lessons-learned review within two weeks and update this playbook.", "ar": "راجع الدروس المستفادة خلال أسبوعين، ثم أدخلها في هذا الدليل."},
-        {"en": "Send the closure reports your regulators require.", "ar": "أرسل تقارير الإغلاق التي تطلبها الجهات الرقابية."},
+        {"en": "Send the closure reports your regulators require.", "ar": "أرسل تقارير الإغلاق التي تطلبها الجهات التنظيمية."},
         {"en": "Test restores from offline backups on a schedule.", "ar": "اختبر الاستعادة من النسخ المفصولة عن الشبكة في مواعيد ثابتة."}
       ]
     },
