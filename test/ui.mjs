@@ -1,4 +1,4 @@
-// Browser check of the published page: renders, counts down, walks the wall of hours, switches language and theme, folds on a phone, and logs no errors.
+// Browser check of the published page: renders, counts down, follows the line of hours, switches language and theme, folds on a phone, and logs no errors.
 // Run: npm run test:ui (needs Playwright; set PW_MODULE and PW_CHROME when they are not on the default paths).
 import { spawn } from 'node:child_process';
 import { createRequire } from 'node:module';
@@ -49,24 +49,31 @@ try {
   const c2 = await page.textContent('.duty .count');
   assert.notEqual(c1, c2, 'the countdown ticks');
   if (shots) await page.screenshot({ path: `${shots}/desktop-ar.png`, fullPage: false });
-  // The next deadline leads the clock, and the wall has a glazed tile for it that rings its duty.
+  // The next deadline leads the clock, and the line of hours has a mark for it that rings its duty.
   assert.match(await page.textContent('#finding'), /بنك الكويت المركزي/);
   assert.match(await page.textContent('#lead-count'), /^\d{2,}:\d{2}:\d{2}$/);
-  const glazed = page.locator('#wall .tile.due');
-  assert.ok(await glazed.count() >= 1, 'the wall has glazed tiles');
-  const shape = await page.evaluate(() => ({ days: document.querySelectorAll('#wall .day:not(.gap-day)').length, tiles: document.querySelectorAll('#wall .tile').length, present: document.querySelectorAll('#wall .tile.present').length, unnamed: [...document.querySelectorAll('#wall .tile.due')].filter((a) => !a.getAttribute('aria-label')).length }));
-  assert.equal(shape.tiles, shape.days * 24, 'every day on the wall has 24 hour tiles');
-  assert.equal(shape.present, 1, 'the present hour carries the ring');
-  assert.equal(shape.unnamed, 0, 'every glazed tile says what falls due in it');
-  const target = (await glazed.first().getAttribute('href')).slice(1);
-  await glazed.first().click();
-  assert.equal(await page.evaluate(() => document.activeElement && document.activeElement.id), target, 'a glazed tile takes focus to its duty');
+  const marks = page.locator('#hours .due');
+  assert.ok(await marks.count() >= 1, 'the line of hours has marks');
+  const shape = await page.evaluate(() => ({
+    days: document.querySelectorAll('#hours .day:not(.gap-day)').length,
+    ticks: [...document.querySelectorAll('#hours .line .ruler path')].map((p) => p.getAttribute('d').match(/V/g).length),
+    present: document.querySelectorAll('#hours .present').length,
+    unnamed: [...document.querySelectorAll('#hours .due')].filter((a) => !a.getAttribute('aria-label')).length,
+    off: [...document.querySelectorAll('#hours .due')].map((a) => { const d = new Date(Number(a.dataset.due)); return Math.abs(parseFloat(a.style.insetInlineStart) - (d.getHours() * 60 + d.getMinutes()) / 14.4); }),
+  }));
+  assert.deepEqual(shape.ticks, Array(shape.days).fill(25), 'every day has a line with a tick at each hour, from 00 to 24');
+  assert.equal(shape.present, 1, 'the present moment stands on one line');
+  assert.equal(shape.unnamed, 0, 'every mark says what falls due there');
+  assert.ok(shape.off.every((x) => x < 0.02), 'every mark stands at the minute it is due');
+  const target = (await marks.first().getAttribute('href')).slice(1);
+  await marks.first().click();
+  assert.equal(await page.evaluate(() => document.activeElement && document.activeElement.id), target, 'a mark takes focus to its duty');
   assert.ok(await page.locator(`#${target}.arrived`).count() === 1, 'the duty is rung');
   // Let the pointer's ring clear first, then arrive by keyboard.
   await page.waitForSelector(`#${target}.arrived`, { state: 'detached' });
   await page.locator('#lang').focus();
   await page.waitForTimeout(800);
-  const last = page.locator('#wall .tile.due').last();
+  const last = page.locator('#hours .due').last();
   const target2 = (await last.getAttribute('href')).slice(1);
   await page.keyboard.press('Tab');
   await last.focus();
@@ -184,31 +191,31 @@ try {
       const doc = document.documentElement;
       if (doc.scrollWidth > doc.clientWidth + 1) out.push(`page ${doc.scrollWidth}>${doc.clientWidth}`);
       for (const b of document.querySelectorAll('.band-btn')) { const r = b.getBoundingClientRect(); if (r.left < 0 || r.right > innerWidth) out.push(`header button "${b.textContent.trim()}" ${Math.round(r.left)}..${Math.round(r.right)}`); }
-      for (const s of document.querySelectorAll('.cd')) for (const c of s.children) if (c.scrollWidth > s.clientWidth) out.push(`tile "${c.textContent}" ${c.scrollWidth}>${s.clientWidth}`);
-      for (const l of document.querySelectorAll('#wall .tick:not(.hidden), #wall .day, #wall .gap, #wall .tile, #wall-key li')) {
+      for (const s of document.querySelectorAll('.cd')) for (const c of s.children) if (c.scrollWidth > s.clientWidth) out.push(`count "${c.textContent}" ${c.scrollWidth}>${s.clientWidth}`);
+      for (const l of document.querySelectorAll('#hours .tick:not(.hidden), #hours .day, #hours .gap, #hours .line, #hours-key li')) {
         const r = l.getBoundingClientRect();
-        if (r.width && getComputedStyle(l).display !== 'none' && (r.left < -0.5 || r.right > innerWidth + 0.5)) out.push(`wall "${l.textContent}" ${Math.round(r.left)}..${Math.round(r.right)}`);
+        if (r.width && getComputedStyle(l).display !== 'none' && (r.left < -0.5 || r.right > innerWidth + 0.5)) out.push(`hours "${l.textContent}" ${Math.round(r.left)}..${Math.round(r.right)}`);
       }
       return out;
     });
     assert.deepEqual(spill, [], `nothing spills on a 320px phone (${lang}, found ${Math.round(ago / 3600e3)} hours ago)`);
   }
-  assert.equal(await narrow.locator('#wall .tile.present').count(), 0, 'once every deadline has passed the present hour is off the wall');
-  assert.equal(await narrow.locator('#wall .tile.due:not(.u-over)').count(), 0, 'and every glazed tile shows its time has passed');
-  // A notice due immediately leads its duty, and is neither a glazed tile nor a deadline that has passed.
+  assert.equal(await narrow.locator('#hours .present').count(), 0, 'once every deadline has passed the present moment is off the lines');
+  assert.equal(await narrow.locator('#hours .due:not(.u-over)').count(), 0, 'and every mark shows its time has passed');
+  // A notice due immediately leads its duty, and is neither a mark on the line nor a deadline that has passed.
   const saudi = encodeURIComponent(new Date(Date.now() - 40 * 60e3).toISOString());
   await narrow.goto(`http://localhost:${PORT}/?c=SA&s=banking&t=data-breach&v=high&p=1&d=${saudi}&lang=ar`, { waitUntil: 'networkidle' });
   await narrow.waitForSelector('.duty');
-  assert.equal(await narrow.textContent('.duty .word'), 'فورا', 'the tile of a notice due immediately says so');
+  assert.equal(await narrow.textContent('.duty .word'), 'فورا', 'a notice due immediately says so in place of a count');
   assert.equal(await narrow.locator('#finding .passed').count(), 0, 'forty minutes in, nothing with a fixed time has passed');
-  assert.equal(await narrow.locator('#wall .tile.due.u-over').count(), 0, 'no tile is drawn past due');
+  assert.equal(await narrow.locator('#hours .due.u-over').count(), 0, 'no mark is drawn past due');
   // Only immediate notices and no fixed time: the finding leads with the immediate notice, and there is nothing for a calendar.
   await narrow.goto(`http://localhost:${PORT}/?c=SA&s=payments&t=ransomware&v=high&p=0&lang=ar`, { waitUntil: 'networkidle' });
   await narrow.waitForSelector('.duty');
   assert.match(await narrow.textContent('#finding'), /فورا/);
   assert.ok(await narrow.isDisabled('#calendar'), 'no calendar file without a fixed time');
   assert.equal(await narrow.locator('.duty .due-line').count(), 0, 'a notice due immediately prints no due time');
-  assert.ok(await narrow.locator('#wall-wrap').isHidden(), 'with no fixed time there is no wall to draw');
+  assert.ok(await narrow.locator('#hours-wrap').isHidden(), 'with no fixed time there is no line to draw');
   // An immediate notice and a fixed deadline together: the immediate one is named first, then the countdown.
   await narrow.goto(`http://localhost:${PORT}/?c=SA&s=banking&t=ransomware&v=high&p=0&lang=ar`, { waitUntil: 'networkidle' });
   await narrow.waitForSelector('#lead-count');
@@ -221,7 +228,7 @@ try {
   // With no fixed time anywhere, the duty count still shows above the duties.
   await narrow.goto(`http://localhost:${PORT}/?c=KW&s=general&t=ransomware&v=high&lang=ar`, { waitUntil: 'networkidle' });
   await narrow.waitForSelector('.duty');
-  assert.ok(await narrow.isVisible('#count'), 'the duty count shows when the wall has nothing to draw');
+  assert.ok(await narrow.isVisible('#count'), 'the duty count shows when there is no line to draw');
   assert.match(await narrow.textContent('#count'), /واجب واحد/);
   // The lead never goes blank when its deadline passes and the next one takes over.
   const edge = encodeURIComponent(new Date(Date.now() - (60 * 60e3 - 2500)).toISOString());

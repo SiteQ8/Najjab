@@ -1,26 +1,19 @@
-<!-- logo -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/about/logo-dark.svg">
-    <img src="docs/about/logo.svg" height="84" alt="Najjab">
-  </picture>
-</p>
-<!-- /logo -->
+# <img src="docs/about/mark.svg" width="36" height="36" alt="" align="center"> Najjab | نجاب
 
-# Najjab | نجاب
+<!-- film -->
+![Ten seconds of Najjab: a bank in three countries loses data and gets nine notification duties, soonest first](docs/about/flow-en.gif)
+
+There has been a breach. Who to notify in the six Gulf states, and how long you have left.
+
+**[Open it](https://najjab.3li.info/)** | [How it works](https://najjab.3li.info/about/en/) | [بالعربية](#بالعربية)
+<!-- /film -->
 
 A guide to the first hours of a cyber incident in the Gulf. You say where you operate, what your sector is, what happened and when it was discovered. Najjab lists every authority you must notify, soonest first, with the time left and the source of each deadline. It covers Kuwait, Saudi Arabia, the UAE, Qatar, Bahrain and Oman, in Arabic and English, and comes with an MCP server.
-
-Open it at **https://najjab.3li.info**
-
-[بالعربية](#بالعربية)
-
-![The page in Arabic: the incident on the right, then the next notice with its countdown, the wall of hours and the duties](docs/screens/desk.png)
 
 ## How to use it
 
 1. **Describe the incident.** Choose the countries and financial free zones you operate in, your sector, the type of incident, its severity, and the time it was discovered.
-2. **See what is due first.** The top of the page names the next notice and counts down to it. The wall of hours shows every fixed deadline, with a row for each day and a tile for each hour.
+2. **See what is due first.** The top of the page names the next notice and counts down to it. Under it is a line for each day with a tick for each hour, and a mark where a notice falls due.
 3. **Go through the duties.** Each authority has its deadline in your time and in its own country's, the reports that follow, and a link to the text the deadline comes from.
 4. **Follow the playbook.** There is one for ransomware, business email compromise, data breach and exposed cloud access keys. Each goes from the signs and the first hour to containment, eradication, recovery, the evidence to keep and the review.
 5. **Write the notice.** The draft gathers the facts every notice needs, in both languages, and is addressed to the authorities this incident concerns. Where an authority has its own form, use that.
@@ -112,12 +105,20 @@ A najjab (نجاب) was the courier who carried messages between towns on a fast
 
 <div dir="rtl">
 
+<!-- film-ar -->
+![عشر ثوان من نجاب، بنك يعمل في ثلاث دول تتسرب منه بيانات فتظهر له تسعة واجبات إبلاغ مرتبة من الأقرب](docs/about/flow.gif)
+
+وقع اختراق؟ هنا من تبلغ وكم بقي من المهلة، في دول الخليج العربي الست.
+
+**[افتحها](https://najjab.3li.info/)** | [شرحها](https://najjab.3li.info/about/)
+<!-- /film-ar -->
+
 نجاب دليل الساعات الأولى من الحادثة السيبرانية في الخليج العربي، تذكر له أين تعمل وما قطاعك وما الذي حدث ومتى اكتشفته، فيعرض كل جهة يجب إبلاغها مرتبة بالأقرب موعدا، ومع كل منها الوقت الباقي ومصدر المهلة، ويغطي الكويت والسعودية والإمارات وقطر والبحرين وعمان.
 
 ### كيف تستخدمه
 
 1. صف الحادثة، فاختر الدول والمناطق الحرة المالية والقطاع ونوع الحادثة ودرجة خطورتها ووقت اكتشافها.
-2. انظر إلى الإبلاغ القادم وعداده في أعلى الصفحة، وتحته جدار الساعات وفيه صف لكل يوم ومربع لكل ساعة، والملون منها موعد إبلاغ.
+2. انظر إلى الإبلاغ القادم وعداده في أعلى الصفحة، وتحته خط لكل يوم وعليه علامة عند كل موعد إبلاغ.
 3. راجع الواجبات، ولكل جهة مهلتها بتوقيتك وبتوقيت دولتها، والتقارير التي تليها، ورابط النص الذي أخذت منه.
 4. اتبع دليل الاستجابة لبرمجيات الفدية أو اختراق البريد التجاري أو خرق البيانات أو انكشاف مفاتيح الوصول السحابية، من الساعة الأولى إلى ما بعد الحادثة.
 5. اكتب الإشعار من المسودة بالعربية والإنجليزية، وإن كان للجهة نموذجها فاستخدمه.
@@ -139,43 +140,25 @@ A najjab (نجاب) was the courier who carried messages between towns on a fast
 </div>
 
 <!-- about -->
-## The author and the book
+## In my textbook
 
-<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+<a href="https://cyberingulf.3li.info/"><img src="docs/about/books-en.webp" width="280" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-Najjab is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+A new deadline enters Najjab first, with its source, and goes from there into my textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). Readers build this table in Exercise 4.3 and find the clocks in an appendix.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). In September 2026 the UAE central bank gave financial institutions four hours to report a serious event. The rule went into the register with its source, and from there into the book’s appendix of notification clocks. It adds:
-
-- Who must be told in the six Gulf states and by when, which readers use in Exercise 4.3 (chapter 4, Laws, Regulations, and Standards)
-- The duty to report a personal data breach in each country, and when the people affected must be told (chapter 10, Data Protection and Privacy Engineering)
-- Response playbooks for four kinds of incident, from the first hour to the review (chapter 19, Security Operations, Threat Intelligence and Incident Response)
-- Four tabletop exercises with timed developments and questions for the room (chapter 19, Security Operations, Threat Intelligence and Incident Response)
-
-The [About page](https://najjab.3li.info/about/en/) shows where each of these lands in the book.
+Najjab is the work of [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. [My other tools](https://github.3li.info/)
 
 <br clear="both">
 
 <div dir="rtl">
 
-## عن الأداة والكتاب
+## في كتابي
 
-<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+<a href="https://gulfcyber.3li.info/"><img src="docs/about/books-ar.webp" width="280" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-نجاب دليل الساعات الأولى من الحادثة السيبرانية في الخليج العربي، تعرف منه من تبلغ ومتى وما الذي تفعله قبل ذلك وبعده.
+كل مهلة جديدة تضاف إلى نجاب أولا مع مصدرها، ومنه تنتقل إلى كتابي [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/)، وفي تمارين الفصل الخامس عشر يبني القارئ جدول الإبلاغ هذا بيده.
 
-الأداة من إعداد [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
-
-تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
-
-في سبتمبر 2026 ألزم مصرف الإمارات العربية المتحدة المركزي المؤسسات المالية بالإبلاغ عن الأحداث الجسيمة خلال 4 ساعات، فدخلت المهلة السجل بمصدرها، ومنه انتقلت إلى ملحق مهل الإبلاغ في الكتاب الإنجليزي.
-
-- واجبات الإبلاغ عن خرق البيانات الشخصية في كل دولة، ومتى يلزم إبلاغ أصحابها (الفصل 11، أمن البيانات والخصوصية)
-- من يجب إبلاغه في دول الخليج العربي الست ومتى، وهو جدول الإبلاغ الذي يبنيه القارئ في تمارين الفصل (الفصل 15، الاستجابة للحوادث والتحقيق الرقمي)
-- أدلة استجابة لأربعة أنواع من الحوادث، من الساعة الأولى إلى ما بعد الحادثة (الفصل 15، الاستجابة للحوادث والتحقيق الرقمي)
-- أربعة تمارين طاولة بمستجداتها وأوقاتها وأسئلة نقاشها (الفصل 15، الاستجابة للحوادث والتحقيق الرقمي)
-
-في [صفحة عن الأداة](https://najjab.3li.info/about/) موضع كل إضافة من فصول الكتاب.
+نجاب من عمل [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت، و[هذه بقية أدواتي](https://github.3li.info/ar/).
 
 <br clear="both">
 
@@ -184,4 +167,4 @@ The [About page](https://najjab.3li.info/about/en/) shows where each of these la
 
 ## License
 
-MIT. Najjab is a practical reference and not legal advice, so always act on the official text. Sources and provenance are in [NOTICE.md](NOTICE.md), and the fonts are under the SIL Open Font License in `docs/fonts/OFL.txt`.
+MIT. Najjab is a practical reference and not legal advice, so always act on the official text. Sources and provenance are in [NOTICE.md](NOTICE.md), and the fonts are under the SIL Open Font License in `docs/about/fonts/OFL.txt`.

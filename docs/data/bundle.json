@@ -2476,15 +2476,15 @@
    "en": "Done",
    "ar": "انتهيت"
   },
-  "wall_item": {
+  "hours_item": {
    "en": "{stage} to {who}",
    "ar": "{stage} إلى {who}"
   },
-  "wall_item_for": {
+  "hours_item_for": {
    "en": "{stage} to {who} for {what}",
    "ar": "{stage} إلى {who} عن {what}"
   },
-  "wall_people": {
+  "hours_people": {
    "en": "Telling the people affected, as {who} requires",
    "ar": "إبلاغ أصحاب البيانات بحسب {who}"
   },
@@ -2544,23 +2544,23 @@
    "en": "Duties",
    "ar": "السجل"
   },
-  "wall": {
+  "hours": {
    "en": "Deadlines hour by hour",
    "ar": "المهل ساعة بساعة"
   },
-  "wall_zone": {
+  "hours_zone": {
    "en": "Your time",
    "ar": "بتوقيتك"
   },
-  "wall_now": {
+  "hours_now": {
    "en": "Now {time}",
    "ar": "الآن {time}"
   },
-  "wall_gap": {
+  "hours_gap": {
    "en": "No fixed deadline for {span}",
    "ar": "لا مواعيد محددة خلال {span}"
   },
-  "wall_range": {
+  "hours_range": {
    "en": "{from} to {to}",
    "ar": "{from} إلى {to}"
   },

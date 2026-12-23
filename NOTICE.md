@@ -49,4 +49,4 @@ The playbooks, the tabletop exercises and the notice draft were written for this
 | om-pdpl | Ministerial Decision No. 34 of 2024, confirmed by Trowers and Hamlins and CMS |
 | om-cdc | Royal Decree 64/2020, recorded by the National Cyber Security Index of the e-Governance Academy |
 
-Fonts: Noto Kufi Arabic and Kufam, under the SIL Open Font License 1.1 (`docs/fonts/OFL.txt`).
+Fonts: Noto Sans Arabic, Source Sans 3 and Source Code Pro, under the SIL Open Font License 1.1 (`docs/about/fonts/OFL.txt`).

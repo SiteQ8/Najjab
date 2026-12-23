@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- New look: a dark blue header with a plain mark and the name in letters, a stone ground, and one blue for what you have chosen and for the time that has gone.
+- The hours are a line for each day with a tick for each hour. A mark stands at the minute a notice falls due and leads to its duty, and the time since discovery is drawn thick.
+- The time left to each duty is set as a figure beside a rule in the colour of its urgency, not on a filled block.
+- Fonts: Noto Sans Arabic for Arabic and Source Sans 3 for Latin, both self-hosted.
 - The Arabic was gone over from start to end, and the English where it was unclear. No deadline, number or link changed.
 - An About page on what the guide adds to the two books, a notice on the first visit and a short tour of the page.
 - On a phone the incident summary is one plain line.

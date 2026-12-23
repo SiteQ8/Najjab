@@ -190,13 +190,13 @@ export function route(a) {
   return { span, stations };
 }
 
-// The wall of hours: the fixed-time deadlines laid out by local day, one row a day from the day of discovery to the day of the
+// The days on the line of hours: the fixed-time deadlines laid out by local day, one row a day from the day of discovery to the day of the
 // last deadline, each row holding its stations. A run of two or more days with nothing due folds into one gap, and the day
-// holding `now` keeps its own row while it lies on the wall, so the present hour always has a tile.
+// holding `now` keeps its own row until the last deadline, so the present moment always has a place.
 const dayOf = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 const dayAfter = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
 
-export function wall(a, now = Date.now()) {
+export function days(a, now = Date.now()) {
   const { stations } = route(a);
   if (!stations.length) return { rows: [] };
   const first = dayOf(a.discovered);

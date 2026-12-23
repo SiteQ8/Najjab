@@ -14,11 +14,10 @@
 <meta property="og:image" content="https://najjab.3li.info/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#1F3A8A" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1A2D6E" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#152d52">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" href="fonts/noto-kufi-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/kufam-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="about/fonts/noto-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="about/fonts/source-sans-3-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/fonts.css">
 <link rel="stylesheet" href="assets/styles.css">
 <script type="module" src="assets/app.js"></script>
@@ -29,14 +28,7 @@
 <header class="band">
   <div class="band-in">
     <div class="brand">
-      <svg class="mark" viewBox="0 0 95 47" aria-hidden="true" focusable="false" shape-rendering="crispEdges">
-        <rect x="0" y="30" width="5" height="5"/><rect x="6" y="30" width="5" height="5"/><rect x="12" y="30" width="5" height="5"/><rect x="18" y="30" width="5" height="5"/><rect x="24" y="30" width="5" height="5"/><rect x="24" y="24" width="5" height="5"/><rect x="24" y="18" width="5" height="5"/><rect x="0" y="24" width="5" height="5"/>
-        <rect x="36" y="0" width="5" height="5"/><rect x="36" y="6" width="5" height="5"/><rect x="36" y="12" width="5" height="5"/><rect x="36" y="18" width="5" height="5"/><rect x="36" y="24" width="5" height="5"/><rect x="36" y="30" width="5" height="5"/>
-        <rect x="42" y="30" width="5" height="5"/><rect x="48" y="30" width="5" height="5"/><rect x="54" y="30" width="5" height="5"/><rect x="60" y="30" width="5" height="5"/><rect x="66" y="30" width="5" height="5"/><rect x="72" y="30" width="5" height="5"/><rect x="78" y="30" width="5" height="5"/><rect x="84" y="30" width="5" height="5"/><rect x="90" y="30" width="5" height="5"/>
-        <rect x="54" y="6" width="5" height="5"/><rect x="60" y="6" width="5" height="5"/><rect x="66" y="6" width="5" height="5"/><rect x="72" y="6" width="5" height="5"/><rect x="72" y="12" width="5" height="5"/><rect x="72" y="18" width="5" height="5"/><rect x="72" y="24" width="5" height="5"/>
-        <rect x="90" y="18" width="5" height="5"/><rect x="90" y="24" width="5" height="5"/>
-        <rect class="mark-dot" x="12" y="42" width="5" height="5"/><rect class="mark-dot" x="60" y="18" width="5" height="5"/><rect class="mark-dot" x="90" y="6" width="5" height="5"/>
-      </svg>
+      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="5" fill="#152d52"/><g stroke-width="3.2"><circle cx="32" cy="32" r="19" fill="none" stroke="#f3f6f8"/><path d="M32 32V20M32 32H41" fill="none" stroke="#f3f6f8" stroke-width="3"/><path d="M32 13A19 19 0 0 1 51 32" fill="none" stroke="#d9b25f" stroke-width="4.6"/></g></svg>
       <h1 class="wordmark" id="wordmark">نجاب</h1>
     </div>
     <p class="tagline" id="tagline">دليل الساعات الأولى من الحادثة السيبرانية في الخليج العربي، من نبلغ ومتى وماذا نفعل.</p>
@@ -45,7 +37,7 @@
       <button class="band-btn" id="lang" type="button" lang="en">English</button>
       <button class="band-btn icon" id="theme" type="button" aria-label="الوضع الليلي">
         <svg class="i i-moon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M13.25 9.6A5.5 5.5 0 1 1 6.4 2.75a4.4 4.4 0 0 0 6.85 6.85z"/></svg>
-        <svg class="i i-sun" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="5.25" y="5.25" width="5.5" height="5.5"/><path d="M8 1.25v1.5M8 13.25v1.5M1.25 8h1.5M13.25 8h1.5M3.2 3.2l1.05 1.05M11.75 11.75l1.05 1.05M3.2 12.8l1.05-1.05M11.75 4.25l1.05-1.05"/></svg>
+        <svg class="i i-sun" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="2.75"/><path d="M8 1.25v1.5M8 13.25v1.5M1.25 8h1.5M13.25 8h1.5M3.2 3.2l1.05 1.05M11.75 11.75l1.05 1.05M3.2 12.8l1.05-1.05M11.75 4.25l1.05-1.05"/></svg>
       </button>
     </div>
   </div>
@@ -81,8 +73,8 @@
         </div>
       </div>
       <dl class="brief print-only" id="brief"></dl>
-      <div class="wall-wrap" id="wall-wrap">
-        <div class="wall" id="wall"></div>
+      <div class="hours-wrap" id="hours-wrap">
+        <div class="hours" id="hours"></div>
       </div>
       <div class="duties-wrap" id="duties"></div>
     </section>
@@ -116,7 +108,7 @@
     <div aria-live="polite">
       <div class="sq-step" data-at="#incident" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الحادثة</span><span data-l="en" lang="en" dir="ltr">The incident</span></h2><p><span data-l="ar" lang="ar" dir="rtl">حدد وقت الاكتشاف والدول والقطاع وما حدث، فتتغير الصفحة كلها بحسبها.</span><span data-l="en" lang="en" dir="ltr">Set when it was discovered, the countries, the sector and what happened. The whole page follows.</span></p></div>
       <div class="sq-step" data-at="#finding" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الإبلاغ القادم</span><span data-l="en" lang="en" dir="ltr">The next notice</span></h2><p><span data-l="ar" lang="ar" dir="rtl">أقرب إبلاغ عليك وما بقي من وقته.</span><span data-l="en" lang="en" dir="ltr">The notice that is due first, and the time left for it.</span></p></div>
-      <div class="sq-step" data-at="#wall" hidden><h2><span data-l="ar" lang="ar" dir="rtl">جدار الساعات</span><span data-l="en" lang="en" dir="ltr">The wall of hours</span></h2><p><span data-l="ar" lang="ar" dir="rtl">كل صف يوم وكل مربع ساعة، والمربع الملون موعد إبلاغ يأخذك إلى واجبه.</span><span data-l="en" lang="en" dir="ltr">Each row is a day and each tile an hour. A coloured tile is a deadline and leads to its duty.</span></p></div>
+      <div class="sq-step" data-at="#hours" hidden><h2><span data-l="ar" lang="ar" dir="rtl">المهل ساعة بساعة</span><span data-l="en" lang="en" dir="ltr">Hour by hour</span></h2><p><span data-l="ar" lang="ar" dir="rtl">لكل يوم خط مقسم إلى ساعاته، وعند كل موعد إبلاغ علامة تأخذك إلى واجبه.</span><span data-l="en" lang="en" dir="ltr">Each day is a line divided into its hours. A mark on it is a deadline and leads to its duty.</span></p></div>
       <div class="sq-step" data-at="#duties" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الواجبات</span><span data-l="en" lang="en" dir="ltr">The duties</span></h2><p><span data-l="ar" lang="ar" dir="rtl">لكل جهة مهلتها وما يأتي بعدها من تقارير، ورابط النص الذي أخذت منه.</span><span data-l="en" lang="en" dir="ltr">Each authority with its deadline, the reports that follow, and a link to the text it comes from.</span></p></div>
       <div class="sq-step" data-at="#tabs" hidden><h2><span data-l="ar" lang="ar" dir="rtl">أثناء الحادثة وبعدها</span><span data-l="en" lang="en" dir="ltr">During the incident and after</span></h2><p><span data-l="ar" lang="ar" dir="rtl">هنا دليل الاستجابة ومسودة الإشعار بالعربية والإنجليزية وتمرين الطاولة وسجل الواجبات كلها.</span><span data-l="en" lang="en" dir="ltr">The response playbook, a notice draft in both languages, a tabletop exercise and the full register.</span></p></div>
     </div>

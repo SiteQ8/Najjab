@@ -179,17 +179,17 @@ test('the next deadline skips notices due immediately, and only fixed times coun
   assert.equal(core.urgency(7 * 3600000), 'later');
 });
 
-test('the wall lays every fixed deadline on its local day, folds empty days into gaps and keeps the present day', () => {
+test('the days hold every fixed deadline on its local day, fold empty days into gaps and keep the present day', () => {
   const a = run({ countries: ['KW', 'BH'], sector: 'banking', type: 'data-breach', personal: true });
   const stations = core.route(a).stations;
   const day = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
-  const w = core.wall(a, plus(40 / 60));
+  const w = core.days(a, plus(40 / 60));
   const first = w.rows[0];
   const last = w.rows.at(-1);
   assert.equal(first.kind, 'day');
-  assert.equal(first.date.getTime(), day(a.discovered), 'the wall opens on the day of discovery');
+  assert.equal(first.date.getTime(), day(a.discovered), 'the first line is the day of discovery');
   assert.equal(last.kind, 'day');
-  assert.equal(last.date.getTime(), day(stations.at(-1).due), 'and closes on the day of the last deadline');
+  assert.equal(last.date.getTime(), day(stations.at(-1).due), 'and the last one the day of the last deadline');
   const laid = w.rows.filter((r) => r.kind === 'day').flatMap((r) => r.stations.map((s) => ({ s, row: r.date.getTime() })));
   assert.equal(laid.length, stations.length, 'every station is laid once');
   assert.ok(laid.every(({ s, row }) => day(s.due) === row), 'each on its own day');
@@ -199,7 +199,7 @@ test('the wall lays every fixed deadline on its local day, folds empty days into
   assert.ok(w.rows.every((r, i) => i === 0 || r.kind === 'day' || w.rows[i - 1].kind === 'day'), 'two gaps never touch');
   const covered = w.rows.reduce((n, r) => n + (r.kind === 'gap' ? r.days : 1), 0);
   assert.equal(covered, Math.round((last.date - first.date) / 864e5) + 1, 'no day is lost between the first and the last');
-  const fifth = core.wall(a, plus(5 * 24));
+  const fifth = core.days(a, plus(5 * 24));
   assert.ok(fifth.rows.some((r) => r.kind === 'day' && r.date.getTime() === day(new Date(plus(5 * 24)))), 'the present day keeps its own row');
-  assert.deepEqual(core.wall(run({ countries: ['SA'], sector: 'payments', type: 'ransomware' })).rows, [], 'no fixed time, no wall');
+  assert.deepEqual(core.days(run({ countries: ['SA'], sector: 'payments', type: 'ransomware' })).rows, [], 'no fixed time, no lines');
 });

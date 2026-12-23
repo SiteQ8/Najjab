@@ -1,4 +1,4 @@
-// Najjab site: renders the incident form, the first notice, the wall of hours, the duties and the work tabs from the data bundle.
+// Najjab site: renders the incident form, the first notice, the line of hours, the duties and the work tabs from the data bundle.
 import * as core from './core.js';
 
 const KEY = 'najjab:v1';
@@ -10,17 +10,16 @@ const LONG = new Set(['summary', 'actions']);
 const URGENCY = ['u-over', 'u-now', 'u-soon', 'u-later'];
 const KINDS = { gone: 'key_gone', 'u-now': 'key_now', 'u-soon': 'key_soon', 'u-later': 'key_later', 'u-over': 'key_over', night: 'key_night' };
 const HOUR = 3600000;
-const TICKS = [0, 3, 6, 9, 12, 15, 18, 21];
+const TICKS = [0, 3, 6, 9, 12, 15, 18, 21, 24];
 const SVG = 'http://www.w3.org/2000/svg';
 const $ = (id) => document.getElementById(id);
 let B;
 let S;
 let A = null;
-let wallDay = null;
-let wallHour = null;
+let shownDay = null;
 let paintedMinute = -1;
 let keySig = '';
-let firstWall = true;
+let firstLines = true;
 let freshInject = false;
 
 // Build elements without innerHTML; handlers are attached as listeners, never as attributes.
@@ -38,7 +37,7 @@ function h(tag, props = {}, ...kids) {
   return n;
 }
 
-// One drawn icon set: 16px grid, 1.5px stroke, square ends like the tiles.
+// One drawn icon set: 16px grid, 1.5px stroke, square ends.
 const ICONS = {
   check: ['M3.25 8.5l3 3 6.5-7'],
   chevron: ['M4 6.25l4 4 4-4'],
@@ -71,6 +70,8 @@ const lowerFirst = (s) => (S.lang === 'en' ? s.charAt(0).toLowerCase() + s.slice
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 // Keep a number with the word after it, so a period such as 72 hours never breaks across two lines.
 const bind = (s) => s.replace(/(\d) (?=\S)/g, '$1 ');
+// Keep a reference such as RS-1 or OM-5.5.57 in one piece: a word joiner after the hyphen leaves no place for a break.
+const whole = (s) => s.replace(/([A-Za-z0-9])-(?=[A-Za-z0-9])/g, '$1-\u2060');
 // Day, date, month and time as separate words, from the one formatter the engine uses.
 const parts = (date) => { const [weekday, day, month, time] = core.when(date, S.lang).split(' '); return { weekday, day, month, time }; };
 const dayKey = (ms) => { const d = new Date(ms); return new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime(); };
@@ -179,8 +180,8 @@ function renderStatic() {
   renderToggle();
 }
 
-/* Incident form: square boxes and round radios, both filled in turquoise once chosen */
-function checkTile(cls, name, value, label, checked, onchange) {
+/* Incident form: square boxes and round radios, both filled in the accent once chosen */
+function checkBox(cls, name, value, label, checked, onchange) {
   return h('label', { class: cls },
     h('input', { type: 'checkbox', name, value, checked, onchange }),
     h('span', { class: 'box', 'aria-hidden': 'true' }, icon('check')),
@@ -190,7 +191,7 @@ function checkTile(cls, name, value, label, checked, onchange) {
 function renderForm() {
   const form = $('form');
   form.replaceChildren();
-  const countries = h('fieldset', {}, h('legend', { text: t('countries') }), h('div', { class: 'chips' }, Object.keys(B.countries).map((c) => checkTile('chip', 'country', c, P(B.countries[c]), S.countries.includes(c), (e) => {
+  const countries = h('fieldset', {}, h('legend', { text: t('countries') }), h('div', { class: 'chips' }, Object.keys(B.countries).map((c) => checkBox('chip', 'country', c, P(B.countries[c]), S.countries.includes(c), (e) => {
     S.countries = Object.keys(B.countries).filter((k) => (k === c ? e.target.checked : S.countries.includes(k)));
     S.zones = S.zones.filter((z) => S.countries.includes(B.zones[z].country));
     renderZones();
@@ -268,7 +269,7 @@ function renderZones() {
   const open = Object.keys(B.zones).filter((z) => S.countries.includes(B.zones[z].country));
   if (!open.length) { wrap.replaceChildren(); return; }
   wrap.replaceChildren(h('fieldset', {}, h('legend', { text: t('zones') }),
-    h('div', { class: 'chips wide' }, open.map((z) => checkTile('chip', 'zone', z, P(B.zones[z]), S.zones.includes(z), (e) => {
+    h('div', { class: 'chips wide' }, open.map((z) => checkBox('chip', 'zone', z, P(B.zones[z]), S.zones.includes(z), (e) => {
       S.zones = Object.keys(B.zones).filter((k) => (k === z ? e.target.checked : S.zones.includes(k)));
       changed('zones');
     }))),
@@ -303,8 +304,8 @@ function renderToggle() {
   btn.setAttribute('aria-expanded', String(open));
 }
 
-/* The duties: one ruled row per authority, its countdown on a tile */
-function tileFor(d) {
+/* The duties: one ruled row per authority, its countdown first */
+function leftFor(d) {
   const lead = d.lead;
   if (!lead) return { cls: 'u-off', word: t('seal_off') };
   if (lead.kind === 'deadline') return { cls: '', count: true };
@@ -327,7 +328,7 @@ function itemLine(item) {
 }
 
 function sourceBits(ob) {
-  const line = core.sourceLine(B, ob, S.lang);
+  const line = whole(core.sourceLine(B, ob, S.lang));
   const level = B.verification_levels[ob.verification];
   const bits = [h('span', { class: `tag v-${ob.verification}`, title: P(level.about) }, P(level))];
   bits.push(ob.source.url ? h('a', { href: ob.source.url, rel: 'noopener noreferrer', target: '_blank', text: line }) : h('span', { text: line }));
@@ -340,10 +341,10 @@ function sourceBits(ob) {
 
 function dutyRow(d) {
   const ob = core.obligation(B, d.id);
-  const tile = tileFor(d);
-  const li = h('li', { class: `duty ${tile.cls}`.trim(), id: `duty-${d.id}`, tabindex: '-1' });
-  if (tile.count) li.dataset.due = d.lead.due.toISOString();
-  li.append(h('div', { class: 'cd', 'aria-hidden': 'true' }, tile.count ? [h('span', { class: 'count' }), h('span', { class: 'count-label' })] : h('span', { class: 'word', text: tile.word })));
+  const left = leftFor(d);
+  const li = h('li', { class: `duty ${left.cls}`.trim(), id: `duty-${d.id}`, tabindex: '-1' });
+  if (left.count) li.dataset.due = d.lead.due.toISOString();
+  li.append(h('div', { class: 'cd', 'aria-hidden': 'true' }, left.count ? [h('span', { class: 'count' }), h('span', { class: 'count-label' })] : h('span', { class: 'word', text: left.word })));
   li.append(h('div', { class: 'who-col' },
     h('h3', { class: 'who', text: P(B.authorities[d.authority]) }),
     h('p', { class: 'where', text: P(B.countries[d.country]) }),
@@ -387,21 +388,21 @@ function renderBrief() {
   $('brief').replaceChildren(...pairs.flatMap(([k, v]) => [h('dt', { text: k }), h('dd', { text: v })]));
 }
 
-/* The wall of hours */
+/* The line of hours: a line for each day with a tick for each hour, and a mark at the minute a notice falls due */
 
-// What a glazed tile holds, read aloud: the time, how many notices, and each one by stage and authority.
+// What a mark stands for, read aloud: the time, how many notices, and each one by stage and authority.
 function stationText(s) {
   const same = (i) => s.items.filter((o) => o.stage === i.stage && o.authority === i.authority).length > 1;
   const names = s.items.map((i) => {
     const vars = { stage: core.stageText(B, i.stage, S.lang), who: named(i.authority) };
-    if (i.stage === 'data_subjects') return t('wall_people', vars);
-    return same(i) ? t('wall_item_for', { ...vars, what: lowerFirst(P(B.triggers[core.obligation(B, i.id).trigger])) }) : t('wall_item', vars);
+    if (i.stage === 'data_subjects') return t('hours_people', vars);
+    return same(i) ? t('hours_item_for', { ...vars, what: lowerFirst(P(B.triggers[core.obligation(B, i.id).trigger])) }) : t('hours_item', vars);
   });
   const count = s.items.length > 1 ? ` ${core.span(s.items.length, 'notice', S.lang)}` : '';
   return `${clockTime(s.due)}${count} ${names.join(and())}`;
 }
 
-// A time as the wall and its tiles name it: the time alone on the day of discovery, the weekday within the week, the date beyond it.
+// A time as the marks name it: the time alone on the day of discovery, the weekday within the week, the date beyond it.
 function clockTime(date) {
   const { weekday, day, month, time } = parts(date);
   const start = new Date(S.discovered);
@@ -410,48 +411,47 @@ function clockTime(date) {
   return `${day} ${month} ${time}`;
 }
 
+// How far into its day a moment stands by the visitor's own clock, in hundredths of the line.
+const share = (ms) => { const d = new Date(ms); return ((d.getHours() * 60 + d.getMinutes()) / 1440) * 100; };
+function place(el, from, width) {
+  el.style.insetInlineStart = `${from.toFixed(2)}%`;
+  if (width !== undefined) el.style.width = `${width.toFixed(2)}%`;
+  return el;
+}
+
+// The ticks of a day as one path: a short one at each hour, a longer one at every sixth.
+function ruler() {
+  const svg = document.createElementNS(SVG, 'svg');
+  for (const [k, v] of [['class', 'ruler'], ['viewBox', '0 0 24 8'], ['preserveAspectRatio', 'none'], ['aria-hidden', 'true'], ['focusable', 'false']]) svg.setAttribute(k, v);
+  const path = document.createElementNS(SVG, 'path');
+  path.setAttribute('d', `M0 0H24${Array.from({ length: 25 }, (_, hr) => `M${hr} 0V${hr % 6 ? 4 : 8}`).join('')}`);
+  svg.append(path);
+  return svg;
+}
+
 function dayRow(r, withMonth, isToday) {
   const { weekday, day, month } = parts(r.date);
-  const cells = [h('span', { class: `day${isToday ? ' today' : ''}`, text: withMonth ? `${weekday} ${day} ${month}` : `${weekday} ${day}` })];
-  const byHour = new Map();
-  for (const s of r.stations) {
-    const hr = s.due.getHours();
-    if (!byHour.has(hr)) byHour.set(hr, []);
-    byHour.get(hr).push(s);
-  }
-  for (let hr = 0; hr < 24; hr++) {
-    const start = new Date(r.date.getFullYear(), r.date.getMonth(), r.date.getDate(), hr).getTime();
-    const here = byHour.get(hr);
-    let tile;
-    if (here) {
-      const n = here.reduce((sum, s) => sum + s.items.length, 0);
-      tile = h('a', { class: 'tile due', href: `#duty-${here[0].items[0].id}`, 'aria-label': here.map(stationText).join(and()), onclick: goToDuty },
-        n > 1 ? h('span', { class: 'n', text: String(n) }) : null);
-      tile.dataset.dues = here.map((s) => s.due.getTime()).join(' ');
-    } else {
-      tile = h('span', { class: `tile${hr < 6 || hr >= 18 ? ' night' : ''}` });
-    }
-    tile.dataset.start = String(start);
-    cells.push(tile);
-  }
-  // Glazed tiles that touch, or stand one plain tile apart, share one target where the wall is too narrow for a thumb,
-  // so no two 24px targets overlap there: the first leads to the earliest duty, the list below reaches the rest.
+  const line = h('div', { class: 'line' }, h('span', { class: 'night early' }), h('span', { class: 'night late' }), ruler());
+  line.dataset.day = String(r.date.getTime());
+  // Marks that touch or stand up to two hours apart share one target where the line is too narrow for a thumb, so no two 24px
+  // targets overlap there: the first leads to the earliest duty, the list below reaches the rest.
   let head = null;
-  for (let i = 1; i < cells.length; i++) {
-    if (!cells[i].classList.contains('due')) continue;
-    const near = head && i - Number(head.dataset.last) <= 2;
-    if (near) {
+  let last = 0;
+  for (const s of r.stations) {
+    const at = share(s.due);
+    const n = s.items.length;
+    const mark = place(h('a', { class: 'due', href: `#duty-${s.items[0].id}`, 'aria-label': stationText(s), onclick: goToDuty },
+      n > 1 ? h('span', { class: 'n', text: String(n) }) : null), at);
+    mark.dataset.due = String(s.due.getTime());
+    if (head && at - last <= (2 / 24) * 100 + 0.01) {
       head.classList.add('run-head');
-      head.style.setProperty('--run', String(i - cells.indexOf(head) + 1));
-      cells[i].classList.add('joined');
-      head.dataset.last = String(i);
-    } else {
-      head = cells[i];
-      head.dataset.last = String(i);
-    }
+      head.style.setProperty('--run', (at - share(Number(head.dataset.due))).toFixed(2));
+      mark.classList.add('joined');
+    } else head = mark;
+    last = at;
+    line.append(mark);
   }
-  for (const c of cells) delete c.dataset.last;
-  return cells;
+  return [h('span', { class: `day${isToday ? ' today' : ''}`, text: withMonth ? `${weekday} ${day} ${month}` : `${weekday} ${day}` }), line];
 }
 
 function gapRow(r, withMonth) {
@@ -459,106 +459,89 @@ function gapRow(r, withMonth) {
   const b = parts(r.to);
   const from = withMonth || a.month !== b.month ? `${a.day} ${a.month}` : a.day;
   const to = a.month !== b.month ? `${b.day} ${b.month}` : b.day;
-  return [h('span', { class: 'day gap-day', text: t('wall_range', { from, to }) }),
-    h('span', { class: 'gap', text: t('wall_gap', { span: core.span(r.days, 'day', S.lang) }) })];
+  return [h('span', { class: 'day gap-day', text: t('hours_range', { from, to }) }),
+    h('span', { class: 'gap', text: t('hours_gap', { span: core.span(r.days, 'day', S.lang) }) })];
 }
 
-function renderWall() {
-  const wrap = $('wall-wrap');
-  const box = $('wall');
+function renderHours() {
+  const wrap = $('hours-wrap');
+  const box = $('hours');
   const now = Date.now();
-  const W = A ? core.wall(A, now) : { rows: [] };
-  wallDay = dayKey(now);
-  wallHour = new Date(now).getHours();
+  const W = A ? core.days(A, now) : { rows: [] };
+  shownDay = dayKey(now);
   paintedMinute = -1;
   keySig = '';
   if (!W.rows.length) { wrap.hidden = true; box.replaceChildren(); return; }
   wrap.hidden = false;
   box.setAttribute('role', 'group');
-  box.setAttribute('aria-label', t('wall'));
-  const today = W.rows.some((r) => r.kind === 'day' && r.date.getTime() === wallDay);
-  const grid = h('div', { class: 'wall-grid' }, h('span', { class: 'wall-zone', text: t('wall_zone') }));
-  for (const hr of TICKS) {
-    const mark = h('span', { class: `tick${hr % 6 ? ' minor' : ''}`, 'aria-hidden': 'true', text: String(hr).padStart(2, '0') });
-    mark.style.gridColumn = String(hr + 2);
-    grid.append(mark);
-  }
-  if (today) {
-    const at = wallHour <= 1 ? ' at-start' : wallHour >= 22 ? ' at-end' : '';
-    const nowTick = h('span', { class: `tick now${at}`, id: 'wall-now', text: t('wall_now', { time: parts(new Date(now)).time }) });
-    nowTick.style.gridColumn = String(wallHour + 2);
-    grid.append(nowTick);
-  }
+  box.setAttribute('aria-label', t('hours'));
+  const scale = h('div', { class: 'scale' }, TICKS.map((hr) => place(h('span', { class: `tick${hr % 6 ? ' minor' : ''}`, 'aria-hidden': 'true', text: String(hr).padStart(2, '0') }), (hr / 24) * 100)));
+  if (W.rows.some((r) => r.kind === 'day' && r.date.getTime() === shownDay)) scale.append(h('span', { class: 'tick now', id: 'hours-now' }));
+  const grid = h('div', { class: 'hours-grid' }, h('span', { class: 'hours-zone', text: t('hours_zone') }), scale);
   let month = null;
   W.rows.forEach((r) => {
     const m = (r.kind === 'gap' ? r.from : r.date).getMonth();
     const withMonth = m !== month;
     month = r.kind === 'gap' ? r.to.getMonth() : m;
-    grid.append(...(r.kind === 'gap' ? gapRow(r, withMonth) : dayRow(r, withMonth, r.date.getTime() === wallDay)));
+    grid.append(...(r.kind === 'gap' ? gapRow(r, withMonth) : dayRow(r, withMonth, r.date.getTime() === shownDay)));
   });
-  box.replaceChildren(grid, h('ul', { class: 'key', id: 'wall-key' }));
-  paintWall(now);
+  box.replaceChildren(grid, h('ul', { class: 'key', id: 'hours-key' }));
+  paintHours(now);
   layoutTicks();
-  // The tiles set once, row after row in reading order, the first time the wall is drawn.
-  if (firstWall && !reduced()) {
-    let row = -1;
-    let last = 0;
-    for (const el of grid.children) {
-      if (el.classList.contains('day')) row += 1;
-      if (el.classList.contains('gap')) el.style.setProperty('--d', `${row * 36}ms`);
-      if (!el.classList.contains('tile')) continue;
-      const delay = row * 36 + new Date(Number(el.dataset.start)).getHours() * 7;
-      last = Math.max(last, delay);
-      el.style.setProperty('--d', `${delay}ms`);
-    }
+  // The lines appear one after another the first time they are drawn.
+  if (firstLines && !reduced()) {
+    const rows = [...grid.querySelectorAll('.line, .gap')];
+    rows.forEach((el, i) => el.style.setProperty('--d', `${i * 50}ms`));
     box.classList.add('draw');
-    setTimeout(() => box.classList.remove('draw'), last + tokenMs('--t-set') + 50);
+    setTimeout(() => box.classList.remove('draw'), rows.length * 50 + tokenMs('--t-enter') + 50);
   }
-  firstWall = false;
+  firstLines = false;
 }
 
-// The present hour carries the ring, time gone fills turquoise, and each glazed tile takes its most pressing notice's colour.
-function paintWall(now) {
-  const box = $('wall');
-  if (!box || $('wall-wrap').hidden) return;
+// The present moment stands across the line of its day, the time gone since discovery is drawn thick, and each mark takes the
+// colour of the time left to it.
+function paintHours(now) {
+  const box = $('hours');
+  if (!box || $('hours-wrap').hidden) return;
   const found = Date.parse(S.discovered);
   const minute = Math.floor(now / 60000);
   if (minute !== paintedMinute) {
     paintedMinute = minute;
-    for (const tile of box.querySelectorAll('.tile')) {
-      const start = Number(tile.dataset.start);
-      const end = start + HOUR;
-      tile.classList.toggle('present', now >= start && now < end);
-      if (tile.classList.contains('due')) continue;
-      const from = Math.max(start, found);
-      const to = Math.min(end, now);
-      const whole = from <= start && to >= end;
-      tile.classList.toggle('gone', whole);
-      let fill = tile.querySelector('.fill');
-      if (!whole && to > from) {
-        if (!fill) { fill = h('span', { class: 'fill' }); tile.append(fill); }
-        fill.style.insetInlineStart = `${(((from - start) / HOUR) * 100).toFixed(2)}%`;
-        fill.style.width = `${(((to - from) / HOUR) * 100).toFixed(2)}%`;
-      } else if (fill) fill.remove();
+    for (const line of box.querySelectorAll('.line')) {
+      const start = Number(line.dataset.day);
+      const d = new Date(start);
+      const end = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1).getTime();
+      for (const old of line.querySelectorAll('.past, .present')) old.remove();
+      const from = found > start ? share(found) : 0;
+      const to = now < end ? share(now) : 100;
+      if (found < end && now > start && to > from) line.append(place(h('span', { class: 'past' }), from, to - from));
+      if (now >= start && now < end) line.append(place(h('span', { class: 'present' }), share(now)));
     }
-    const nowTick = $('wall-now');
-    if (nowTick) { nowTick.textContent = t('wall_now', { time: parts(new Date(now)).time }); layoutTicks(); }
+    const mark = $('hours-now');
+    if (mark) {
+      const at = share(now);
+      mark.textContent = t('hours_now', { time: parts(new Date(now)).time });
+      mark.classList.toggle('at-start', at < 7);
+      mark.classList.toggle('at-end', at > 93);
+      mark.style.insetInlineStart = at > 93 ? 'auto' : at < 7 ? '0' : `${at.toFixed(2)}%`;
+      mark.style.insetInlineEnd = at > 93 ? '0' : 'auto';
+      layoutTicks();
+    }
   }
-  for (const tile of box.querySelectorAll('.tile.due')) {
-    const ahead = tile.dataset.dues.split(' ').map(Number).filter((ms) => ms >= now);
-    const u = ahead.length ? `u-${core.urgency(Math.min(...ahead) - now)}` : 'u-over';
-    for (const c of URGENCY) tile.classList.toggle(c, c === u);
+  for (const mark of box.querySelectorAll('.due')) {
+    const u = `u-${core.urgency(Number(mark.dataset.due) - now)}`;
+    for (const c of URGENCY) mark.classList.toggle(c, c === u);
   }
   paintKey(now, found);
 }
 
 // An hour mark that would touch the present time's label steps aside; the label always wins.
 function layoutTicks() {
-  const box = $('wall');
-  if (!box || $('wall-wrap').hidden) return;
+  const box = $('hours');
+  if (!box || $('hours-wrap').hidden) return;
   const marks = [...box.querySelectorAll('.tick:not(.now)')];
   for (const m of marks) m.classList.remove('hidden');
-  const now = $('wall-now');
+  const now = $('hours-now');
   const r = now && now.getBoundingClientRect();
   if (!r || !r.width) return;
   const room = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--s-3')) || 0;
@@ -568,24 +551,24 @@ function layoutTicks() {
   }
 }
 
-// The key lists only the kinds the wall shows, each with its own tile as the swatch.
+// The key lists only the kinds that stand on the lines, each with its own sign.
 function paintKey(now, found) {
-  const box = $('wall');
+  const box = $('hours');
   const kinds = [];
-  if (now > found && box.querySelector('.tile.gone, .tile .fill')) kinds.push('gone');
-  for (const u of ['u-now', 'u-soon', 'u-later', 'u-over']) if (box.querySelector(`.tile.due.${u}`)) kinds.push(u);
-  if (box.querySelector('.tile.night:not(.gone)')) kinds.push('night');
+  if (now > found && box.querySelector('.past')) kinds.push('gone');
+  for (const u of ['u-now', 'u-soon', 'u-later', 'u-over']) if (box.querySelector(`.due.${u}`)) kinds.push(u);
+  kinds.push('night');
   const sig = kinds.join(' ');
   if (sig !== keySig) {
     keySig = sig;
-    $('wall-key').replaceChildren(...kinds.map((k) => h('li', {}, h('span', { class: `sw ${k}`, 'aria-hidden': 'true' }),
+    $('hours-key').replaceChildren(...kinds.map((k) => h('li', {}, h('span', { class: `sw ${k}`, 'aria-hidden': 'true' }),
       k === 'gone' ? spaced([h('span', { text: t(KINDS[k]) }), h('span', { class: 'val', id: 'key-gone' })]) : h('span', { text: t(KINDS[k]) }))));
   }
   const val = $('key-gone');
   if (val) val.textContent = core.clock(now - found);
 }
 
-// A glazed tile takes the reader to its duty and rings it briefly, so the eye lands on the right one.
+// A mark takes the reader to its duty and rings it briefly, so the eye lands on the right one.
 function goToDuty(e) {
   const el = document.getElementById(e.currentTarget.getAttribute('href').slice(1));
   if (!el) return;
@@ -647,7 +630,7 @@ function renderClock() {
     }
   }
   renderFinding();
-  renderWall();
+  renderHours();
 }
 
 // The lead countdown and its urgency; called by the finding as it is built and by every tick after.
@@ -668,7 +651,7 @@ function tick() {
     for (const c of URGENCY) li.classList.toggle(c, c === u);
     const count = li.querySelector('.count');
     count.textContent = core.clock(ms);
-    // Past a hundred hours the count gains a digit, so it steps down a size to stay inside its tile.
+    // Past a hundred hours the count gains a digit, so it steps down a size to stay in its column.
     count.classList.toggle('wide', count.textContent.length > 8);
     li.querySelector('.count-label').textContent = ms < 0 ? t('seal_over') : t('seal_left');
   }
@@ -677,9 +660,9 @@ function tick() {
     if (Date.parse(lead.dataset.due) - now < 0) renderFinding();
     else fillLead(now);
   }
-  // A new day or a new hour moves the present tile and may add a row, so the wall is laid again; otherwise it is repainted.
-  if (A && (dayKey(now) !== wallDay || new Date(now).getHours() !== wallHour)) renderWall();
-  else paintWall(now);
+  // A new day may add a line, so the lines are laid again; otherwise they are repainted.
+  if (A && dayKey(now) !== shownDay) renderHours();
+  else paintHours(now);
   const el = $('tt-elapsed');
   if (el && S.tt.started) el.textContent = `${t('tt_elapsed')} ${core.clock(now - Date.parse(S.tt.started))}`;
 }
@@ -926,7 +909,7 @@ async function boot() {
   $('calendar').addEventListener('click', downloadCalendar);
   window.addEventListener('beforeprint', () => { for (const d of document.querySelectorAll('#panel-playbook details')) { d.dataset.wasOpen = d.open ? '1' : ''; d.open = true; } $('panel-playbook').hidden = false; });
   window.addEventListener('afterprint', () => { for (const d of document.querySelectorAll('#panel-playbook details')) d.open = d.dataset.wasOpen === '1'; $('panel-playbook').hidden = S.tab !== 'playbook'; });
-  new ResizeObserver(() => layoutTicks()).observe($('wall-wrap'));
+  new ResizeObserver(() => layoutTicks()).observe($('hours-wrap'));
   document.fonts.ready.then(() => layoutTicks());
   setInterval(tick, 1000);
 }

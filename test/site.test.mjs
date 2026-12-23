@@ -32,11 +32,19 @@ test('no inline scripts, styles or handlers, and nothing loads from another site
   assert.deepEqual(remote, [], 'no remote assets in the page');
 });
 
+test('the look stays plain: no gradient and no shadow, and the name stands in letters', () => {
+  assert.ok(!/gradient|box-shadow|text-shadow/.test(read('docs/assets/styles.css')), 'flat colours only');
+  assert.equal((html.match(/<svg class="mark"/g) || []).length, 1, 'one mark in the header');
+  assert.match(html, /<h1 class="wordmark" id="wordmark">نجاب<\/h1>/);
+});
+
 test('the published folder is complete', () => {
-  for (const f of ['docs/CNAME', 'docs/.nojekyll', 'docs/robots.txt', 'docs/sitemap.xml', 'docs/og.png', 'docs/favicon.svg', 'docs/fonts/OFL.txt', 'docs/data/bundle.json', 'LICENSE', 'NOTICE.md', 'README.md', 'CHANGELOG.md']) {
+  for (const f of ['docs/CNAME', 'docs/.nojekyll', 'docs/robots.txt', 'docs/sitemap.xml', 'docs/og.png', 'docs/favicon.svg', 'docs/about/fonts/OFL.txt', 'docs/data/bundle.json', 'LICENSE', 'NOTICE.md', 'README.md', 'CHANGELOG.md']) {
     assert.ok(existsSync(join(root, f)), f);
   }
-  for (const m of css.matchAll(/url\('\.\.\/fonts\/([^']+)'\)/g)) assert.ok(existsSync(join(root, 'docs/fonts', m[1])), m[1]);
+  const faces = [...css.matchAll(/url\("\.\.\/about\/fonts\/([^"]+)"\)/g)];
+  assert.ok(faces.length >= 4, 'the faces are served from the site');
+  for (const m of faces) assert.ok(existsSync(join(root, 'docs/about/fonts', m[1])), m[1]);
 });
 
 test('the bundle is current', () => {
