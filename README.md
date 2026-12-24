@@ -1,7 +1,7 @@
 # <img src="docs/about/mark.svg" width="36" height="36" alt="" align="center"> Najjab | نجاب
 
 <!-- film -->
-![Ten seconds of Najjab: a bank in three countries loses data and gets nine notification duties, soonest first](docs/about/flow-en.gif)
+![Ten seconds of Najjab: a bank in three countries loses data and sees the seven authorities it has to notify, and by when](docs/about/flow-en.gif)
 
 There has been a breach. Who to notify in the six Gulf states, and how long you have left.
 
@@ -14,10 +14,10 @@ A guide to the first hours of a cyber incident in the Gulf. You say where you op
 
 1. **Describe the incident.** Choose the countries and financial free zones you operate in, your sector, the type of incident, its severity, and the time it was discovered.
 2. **See what is due first.** The top of the page names the next notice and counts down to it. Under it is a line for each day with a tick for each hour, and a mark where a notice falls due.
-3. **Go through the duties.** Each authority has its deadline in your time and in its own country's, the reports that follow, and a link to the text the deadline comes from.
+3. **Go through the authorities.** Each one has its deadline in your time and in its own country's, the reports it wants afterwards, and a link to the text the deadline comes from.
 4. **Follow the playbook.** There is one for ransomware, business email compromise, data breach and exposed cloud access keys. Each goes from the signs and the first hour to containment, eradication, recovery, the evidence to keep and the review.
 5. **Write the notice.** The draft gathers the facts every notice needs, in both languages, and is addressed to the authorities this incident concerns. Where an authority has its own form, use that.
-6. **Share it with the team.** Add the deadlines to a calendar with a reminder 15 minutes before each, print the incident sheet, or send the address of the page.
+6. **Share it with the team.** Add the deadlines to a calendar with a reminder 15 minutes before each, print the incident summary, or send the address of the page.
 7. **Rehearse.** Each type of incident has a tabletop exercise with timed developments and questions for the room.
 
 There is no account and no tracking, and your choices are stored in your browser. The address of the page carries the countries, sector, type, severity and time of the incident so that your team sees the same countdowns. Send it only to people who should know. What you write in the notice draft is not in it.
@@ -56,7 +56,7 @@ Not in the register yet, because we have not read their rules in an official or 
 
 **Official text** means the duty was read in the document the authority published, and the link is there. **Secondary source** means law firms or other named references confirm it, and we have not read the official text. Every duty carries one or the other, and additions are dated in the [changelog](CHANGELOG.md).
 
-Each authority grades severity in its own way, so choose the grade your own classification gives. A critical incident takes the highest grade an authority defines. A duty that starts only at a higher grade is listed as not triggered, with the reason.
+Each authority grades severity in its own way, so choose the grade your own classification gives. A critical incident takes the highest grade an authority defines. An authority whose rule starts only at a higher grade is listed as not required, with the reason.
 
 ## MCP server
 
@@ -106,32 +106,32 @@ A najjab (نجاب) was the courier who carried messages between towns on a fast
 <div dir="rtl">
 
 <!-- film-ar -->
-![عشر ثوان من نجاب، بنك يعمل في ثلاث دول تتسرب منه بيانات فتظهر له تسعة واجبات إبلاغ مرتبة من الأقرب](docs/about/flow.gif)
+![عشر ثوان من نجاب، بنك يعمل في ثلاث دول تتسرب منه بيانات فيرى الجهات السبع التي عليه إبلاغها وموعد كل منها](docs/about/flow.gif)
 
 وقع اختراق؟ هنا من تبلغ وكم بقي من المهلة، في دول الخليج العربي الست.
 
 **[افتحها](https://najjab.3li.info/)** | [شرحها](https://najjab.3li.info/about/)
 <!-- /film-ar -->
 
-نجاب دليل الساعات الأولى من الحادثة السيبرانية في الخليج العربي، تذكر له أين تعمل وما قطاعك وما الذي حدث ومتى اكتشفته، فيعرض كل جهة يجب إبلاغها مرتبة بالأقرب موعدا، ومع كل منها الوقت الباقي ومصدر المهلة، ويغطي الكويت والسعودية والإمارات وقطر والبحرين وعمان.
+نجاب دليل للساعات الأولى من أي حادثة سيبرانية في دول الخليج العربي، تذكر له أين تعمل وما قطاعك وما الذي حدث ومتى اكتشفته، فيعرض لك كل جهة عليك إبلاغها بدءا بالأقرب موعدا، وأمام كل منها الوقت المتبقي والنص الذي يلزمك بذلك، ويغطي الكويت والسعودية والإمارات وقطر والبحرين وعمان.
 
 ### كيف تستخدمه
 
-1. صف الحادثة، فاختر الدول والمناطق الحرة المالية والقطاع ونوع الحادثة ودرجة خطورتها ووقت اكتشافها.
-2. انظر إلى الإبلاغ القادم وعداده في أعلى الصفحة، وتحته خط لكل يوم وعليه علامة عند كل موعد إبلاغ.
-3. راجع الواجبات، ولكل جهة مهلتها بتوقيتك وبتوقيت دولتها، والتقارير التي تليها، ورابط النص الذي أخذت منه.
-4. اتبع دليل الاستجابة لبرمجيات الفدية أو اختراق البريد التجاري أو خرق البيانات أو انكشاف مفاتيح الوصول السحابية، من الساعة الأولى إلى ما بعد الحادثة.
-5. اكتب الإشعار من المسودة بالعربية والإنجليزية، وإن كان للجهة نموذجها فاستخدمه.
-6. شارك فريقك بإضافة المواعيد إلى التقويم أو طباعة ورقة الحادثة أو إرسال رابط الصفحة.
-7. تدرب قبل الحادثة بتمرين الطاولة، ففيه سيناريو لكل نوع ومستجدات بأوقاتها وأسئلة للنقاش.
+1. اكتب متى اكتشفت الحادثة، ثم اختر الدول والمناطق الحرة المالية والقطاع وما حدث ودرجة الخطورة.
+2. انظر في أعلى الصفحة إلى أول جهة عليك إبلاغها والوقت المتبقي، وتحتها خط لكل يوم عليه علامة عند كل موعد.
+3. راجع الجهات واحدة بعد الأخرى، فأمام كل منها آخر موعد بتوقيتك وبتوقيت دولتها، وما تطلبه بعد ذلك من تقارير، ورابط النص الذي يلزمك بذلك.
+4. اتبع خطوات الاستجابة لبرمجيات الفدية أو اختراق البريد التجاري أو خرق البيانات أو تسرب مفاتيح الوصول السحابية، من الساعة الأولى إلى ما بعد الحادثة.
+5. اكتب البلاغ من المسودة الجاهزة بالعربية والإنجليزية، وإن كان للجهة نموذج خاص فاستخدمه.
+6. أشرك فريقك، فأضف المواعيد إلى التقويم أو اطبع ملخص الحادثة أو أرسل رابط الصفحة.
+7. تدرب مع فريقك قبل أن تقع الحادثة، فلكل نوع تمرين فيه موقف وأحداث بأوقاتها وأسئلة للنقاش.
 
-لا حسابات ولا تتبع، واختياراتك محفوظة في متصفحك، أما رابط الصفحة ففيه الدول والقطاع ونوع الحادثة ودرجتها ووقتها حتى يرى فريقك العدادات نفسها، فلا ترسله إلا إلى من يعنيه الأمر، وليس فيه ما تكتبه في مسودة الإشعار.
+لا يطلب نجاب حسابا ولا يتتبع أحدا، واختياراتك محفوظة في متصفحك، أما رابط الصفحة ففيه الدول والقطاع ونوع الحادثة ودرجتها ووقتها حتى يرى فريقك المواعيد نفسها، فلا ترسله إلا إلى من يعنيه الأمر، وليس فيه ما تكتبه في مسودة البلاغ.
 
-### السجل
+### من أين جاءت المواعيد
 
-في السجل 23 واجبا، قرأنا 18 منها في النص الرسمي الذي نشرته الجهة، والخمسة الباقية أكدتها مصادر ثانوية مذكورة بأسمائها ولم نقرأ نصها الرسمي.
+في نجاب 23 قاعدة إبلاغ، قرأنا 18 منها في النص الرسمي الذي نشرته الجهة، والخمس الباقية أكدتها مصادر ثانوية مذكورة بأسمائها ولم نقرأ نصها الرسمي.
 
-تجد الواجبات كلها بالعربية في الموقع تحت «سجل الواجبات»، ولم تدخله حتى الآن مهلة الإبلاغ عن الحوادث السيبرانية لدى مصرف قطر المركزي، ولا البنك المركزي العماني، ولا مجلس الأمن السيبراني في الإمارات، لأننا لم نقرأ قواعدها في مصدر رسمي أو موثوق.
+تجدها كلها بالعربية في الموقع تحت «قواعد الإبلاغ في كل دولة»، ولم نضف إليها بعد مهلة الإبلاغ عن الحوادث السيبرانية عند مصرف قطر المركزي، ولا قواعد البنك المركزي العماني ومجلس الأمن السيبراني في الإمارات، لأننا لم نقرأها في مصدر رسمي أو موثوق.
 
 ### تنبيه
 

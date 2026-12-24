@@ -61,7 +61,7 @@ function icon(name, cls = '') {
 const t = (key, vars) => core.ui(B, key, S.lang, vars);
 const P = (pair) => core.tr(pair, S.lang);
 // An authority's name inside a sentence: English gives it an article, except where the name opens with its country.
-const named = (id) => { const n = P(B.authorities[id]); return S.lang === 'en' && !n.startsWith('Qatar') ? `the ${n}` : n; };
+const named = (id) => { const n = core.nameOf(B, id, S.lang, S.countries); return S.lang === 'en' && !n.startsWith('Qatar') ? `the ${n}` : n; };
 const and = () => (S.lang === 'ar' ? ' و' : ', ');
 const personal = () => S.personal || B.incident_types[S.type].triggers.includes('personal-data-breach');
 const incident = () => ({ countries: S.countries, zones: S.zones, sector: S.sector, type: S.type, severity: S.severity, personal: personal(), discovered: S.discovered });
@@ -347,7 +347,7 @@ function dutyRow(d) {
   li.append(h('div', { class: 'cd', 'aria-hidden': 'true' }, left.count ? [h('span', { class: 'count' }), h('span', { class: 'count-label' })] : h('span', { class: 'word', text: left.word })));
   li.append(h('div', { class: 'who-col' },
     h('h3', { class: 'who', text: P(B.authorities[d.authority]) }),
-    h('p', { class: 'where', text: P(B.countries[d.country]) }),
+    h('p', { class: 'where', text: d.trigger === 'personal-data-breach' ? t('where_data', { country: P(B.countries[d.country]) }) : P(B.countries[d.country]) }),
     h('p', { class: 'applies', text: `${t('applies_to')} ${lowerFirst(P(ob.applies_to))}` })));
   const rest = d.items.filter((i) => i !== d.lead);
   const why = d.note ? bind(core.noteText(B, d.note, S.lang)) : t('note_conditional');
@@ -586,22 +586,21 @@ function renderFinding() {
   if (!A || !A.duties.length) { box.replaceChildren(); return; }
   const live = A.duties.filter((d) => d.lead);
   if (!live.length) { box.replaceChildren(t('finding_off')); return; }
-  // A notice due immediately is named first: it has no moment to count down to, and nothing comes before it.
-  const first = live.find((d) => d.lead.kind === 'immediate');
-  const now = first ? t('finding_now', { stage: core.stageText(B, first.lead.stage, S.lang), who: named(first.authority) }) : null;
+  // Whoever has to be told immediately is named first: there is no moment to count down to, and nothing comes before it.
+  const first = [...new Set(live.filter((d) => d.lead.kind === 'immediate').map((d) => d.authority))];
+  const now = first.length ? t('finding_now', { who: first.map(named).join(S.lang === 'ar' ? ' و' : ' and ') }) : null;
   const timed = live.some((d) => d.items.some((i) => i.kind === 'deadline'));
   if (!timed) { box.replaceChildren(now || t('finding_none')); return; }
   const { next, passed } = core.nextDue(A);
   const out = now ? [h('span', { class: 'now', text: now }), ' '] : [];
   if (next) {
     const lead = h('strong', { class: 'lead', id: 'lead-count', 'data-due': next.item.due.toISOString() });
-    const stage = core.stageText(B, next.item.stage, S.lang);
-    const vars = { stage: now ? lowerFirst(stage) : stage, who: named(next.duty.authority) };
-    out.push(...fillWith(t(now ? 'finding_then' : 'finding_next'), vars, lead));
+    const task = t(`do_${next.item.stage}`, { who: named(next.duty.authority) });
+    out.push(...fillWith(t(now ? 'finding_then' : 'finding_next'), { do: now ? lowerFirst(task) : task }, lead));
   } else {
     out.push(t('finding_all_passed'));
   }
-  if (passed && next) out.push(' ', h('span', { class: 'passed', text: t(passed === 1 ? 'finding_passed_one' : 'finding_passed', { n: passed }) }));
+  if (passed && next) out.push(' ', h('span', { class: 'passed', text: core.passedText(passed, S.lang) }));
   box.replaceChildren(...out);
   fillLead(Date.now());
   box.dataset.key = next ? `${next.duty.id}:${next.item.stage}:${next.item.due.getTime()}:${passed}` : `none:${passed}`;
@@ -623,8 +622,7 @@ function renderClock() {
       $('calendar').disabled = true;
       box.replaceChildren(h('p', { class: 'empty', text: t('clock_none') }));
     } else {
-      const n = A.duties.filter((d) => d.lead).length;
-      count.textContent = t(n === 1 ? 'count_fmt_one' : 'count_fmt', { n });
+      count.textContent = core.toNotify(B, A, S.lang);
       $('calendar').disabled = !A.duties.some((d) => d.items.some((i) => i.kind === 'deadline'));
       box.replaceChildren(...dutyGroups());
     }
@@ -804,6 +802,7 @@ function panelTabletop() {
     tick();
   } });
   return [
+    h('p', { class: 'lead-note', text: t('tt_how') }),
     h('h3', { text: x.title }),
     h('p', { class: 'setup', text: x.setup }),
     h('div', { class: 'tt-controls' }, next, reset, useScenario, h('span', { class: 'elapsed', id: 'tt-elapsed' })),

@@ -10,6 +10,11 @@
 - An About page on what the guide adds to the two books, a notice on the first visit and a short tour of the page.
 - On a phone the incident summary is one plain line.
 - In the list of what falls due at an hour, telling the people affected no longer reads as a notice to the authority.
+- The page says what to do in plain words, "notify the Central Bank of Kuwait within" and "you have 2 authorities to notify", in place of a count of duties. The Arabic of the rules, the steps and the exercises was rewritten with it. No deadline, number or link changed.
+- Everyone who has to be told immediately is named at the top, not only the first of them.
+- When an incident reaches more than one country, an authority whose name does not say its country is followed by it.
+- A rule for personal data is marked as such, so the same authority listed twice is no longer a puzzle.
+- Fixed: at low and medium severity the UAE central bank's four-hour notice stood beside a line that said notice was required from high severity upward. That line belongs to its further 72-hour notice, and now says so.
 
 ## 0.7.0 (2026-12-19)
 

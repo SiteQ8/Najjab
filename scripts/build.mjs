@@ -47,6 +47,7 @@ for (const ob of reg.obligations) {
     if (d.severity && !reg.severities[d.severity]) fail(`${where} has unknown severity ${d.severity}`);
     if (d.min_severity && !reg.severities[d.min_severity]) fail(`${where} has unknown severity ${d.min_severity}`);
     if (d.condition && !ui[`cond_${d.condition}`]) fail(`${where} has a condition with no wording: ${d.condition}`);
+    if ((d.hours || d.days) && !ui[`do_${d.stage}`]) fail(`${where} has a timed stage with no sentence for the top of the page: ${d.stage}`);
     if (d.rule === 'as-incident' && !reg.obligations.some((o) => o.id === d.ref_obligation)) fail(`${where} points to a missing obligation`);
     const shapes = ['hours', 'days', 'rule', 'every_hours', 'every', 'when'].filter((k) => d[k] !== undefined);
     if (shapes.length !== 1) fail(`${where} deadline must have exactly one of hours, days, rule, every_hours, every or when`);

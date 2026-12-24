@@ -1,11 +1,11 @@
 {
   "exercises": {
     "ransomware": {
-      "setup": {"en": "Early on a Sunday morning, branches of a financial company operating in Kuwait and Saudi Arabia report that shared files will not open.", "ar": "في صباح الأحد الباكر تبلغ فروع شركة مالية تعمل في الكويت والسعودية عن ملفات مشتركة لا تفتح."},
+      "setup": {"en": "Early on a Sunday morning, branches of a financial company operating in Kuwait and Saudi Arabia report that shared files will not open.", "ar": "في ساعة مبكرة من صباح الأحد تتصل فروع شركة مالية تعمل في الكويت والسعودية لأن الملفات المشتركة لا تفتح."},
       "countries": ["KW", "SA"],
       "sector": "banking",
       "injects": [
-        {"at": 0, "text": {"en": "Monitoring shows mass file renames on two file servers and EDR flags the same tool on 12 machines.", "ar": "تظهر المراقبة إعادة تسمية جماعية للملفات على خادمين، وترصد أداة الكشف والاستجابة البرنامج نفسه على 12 جهازا."}},
+        {"at": 0, "text": {"en": "Monitoring shows mass file renames on two file servers and EDR flags the same tool on 12 machines.", "ar": "يلاحظ فريق المراقبة أن أسماء الملفات تتغير بالجملة على خادمين، وترصد أداة الكشف والاستجابة البرنامج نفسه على 12 جهازا."}},
         {"at": 30, "text": {"en": "The backup console shows that last night's backup jobs were deleted.", "ar": "تظهر شاشة النسخ الاحتياطي أن مهام الليلة الماضية قد حذفت."}},
         {"at": 90, "text": {"en": "A leak site post claims 200 GB of customer data and starts a 72-hour countdown.", "ar": "يعلن موقع تسريبات أن لديه 200 جيجابايت من بيانات العملاء، ويبدأ عدا تنازليا مدته 72 ساعة."}},
         {"at": 180, "text": {"en": "A journalist calls the communications team asking for comment.", "ar": "يتصل صحفي بفريق التواصل المؤسسي ويطلب تعليقا."}}
@@ -24,12 +24,12 @@
       "injects": [
         {"at": 0, "text": {"en": "On Sunday the real supplier calls to ask why the payment has not arrived.", "ar": "يوم الأحد يتصل المورد الحقيقي ويسأل لماذا لم تصل الدفعة."}},
         {"at": 20, "text": {"en": "IT finds a rule in the accounts manager's mailbox that hides every message from that supplier.", "ar": "يجد فريق التقنية في بريد مدير الحسابات قاعدة تخفي كل رسالة من ذلك المورد."}},
-        {"at": 60, "text": {"en": "Sign-in logs show access to the mailbox from abroad over the past 3 weeks.", "ar": "تظهر سجلات الدخول أن أحدا دخل إلى البريد من خارج الدولة على مدى 3 أسابيع مضت."}},
-        {"at": 120, "text": {"en": "A second supplier reports a similar email sent from the same mailbox.", "ar": "يبلغ مورد ثان عن رسالة مماثلة وصلته من البريد نفسه."}}
+        {"at": 60, "text": {"en": "Sign-in logs show access to the mailbox from abroad over the past 3 weeks.", "ar": "تبين سجلات الدخول أن أحدا كان يدخل إلى البريد من خارج الدولة خلال 3 أسابيع مضت."}},
+        {"at": 120, "text": {"en": "A second supplier reports a similar email sent from the same mailbox.", "ar": "يقول مورد ثان إن رسالة مماثلة وصلته من البريد نفسه."}}
       ],
       "questions": [
         {"en": "Who calls the bank, and what details do they need to attempt a recall?", "ar": "من يتصل بالبنك، وما البيانات التي يحتاج إليها ليحاول الاسترداد؟"},
-        {"en": "Did the attacker read personal data in that mailbox, and does that trigger notices in Qatar or the UAE?", "ar": "هل اطلع المهاجم على بيانات شخصية في ذلك البريد، وهل يوجب ذلك إبلاغا في قطر أو الإمارات؟"},
+        {"en": "Did the attacker read personal data in that mailbox, and does that trigger notices in Qatar or the UAE?", "ar": "هل اطلع المهاجم على بيانات شخصية في ذلك البريد، وهل يلزمنا ذلك بالإبلاغ في قطر أو الإمارات؟"},
         {"en": "How do we warn other suppliers without spreading the attacker's message further?", "ar": "كيف ننبه بقية الموردين دون أن تنتشر رسالة المهاجم أكثر؟"}
       ]
     },
@@ -44,8 +44,8 @@
         {"at": 240, "text": {"en": "Customers start asking on social media whether their data leaked.", "ar": "يبدأ العملاء يسألون في وسائل التواصل هل تسربت بياناتهم."}}
       ],
       "questions": [
-        {"en": "When did we become aware, and what does that mean for the deadlines in Bahrain and Oman?", "ar": "متى علمنا بالخرق، وما أثر ذلك في المهل في البحرين وعمان؟"},
-        {"en": "Is the risk to customers high enough that they must be told directly?", "ar": "هل الخطر على العملاء كبير إلى حد يوجب إبلاغهم مباشرة؟"},
+        {"en": "When did we become aware, and what does that mean for the deadlines in Bahrain and Oman?", "ar": "متى علمنا بالخرق، ومتى تنتهي إذن مهلة الإبلاغ في البحرين وفي عمان؟"},
+        {"en": "Is the risk to customers high enough that they must be told directly?", "ar": "هل الخطر على العملاء كبير إلى درجة تلزمنا بإبلاغهم مباشرة؟"},
         {"en": "What do we tell customers today, before the investigation ends?", "ar": "ماذا نقول للعملاء اليوم، قبل أن ينتهي التحقيق؟"}
       ]
     },
@@ -54,15 +54,15 @@
       "countries": ["SA"],
       "sector": "payments",
       "injects": [
-        {"at": 0, "text": {"en": "A developer finds that an access key was pushed to a public repository 5 days ago.", "ar": "يجد مطور في مستودع عام مفتاح وصول مرفوعا منذ 5 أيام."}},
-        {"at": 30, "text": {"en": "Audit logs show a new administrator user created with that key.", "ar": "تظهر سجلات التدقيق مستخدما جديدا بصلاحيات مدير، أنشئ بذلك المفتاح."}},
-        {"at": 60, "text": {"en": "The same key listed and read a storage bucket that holds customer documents.", "ar": "يتبين أن المفتاح نفسه عرض محتوى حاوية تخزين فيها مستندات العملاء وقرأها."}},
+        {"at": 0, "text": {"en": "A developer finds that an access key was pushed to a public repository 5 days ago.", "ar": "يكتشف مطور أن مفتاح وصول رفع إلى مستودع عام قبل 5 أيام."}},
+        {"at": 30, "text": {"en": "Audit logs show a new administrator user created with that key.", "ar": "تبين سجلات التدقيق أن حسابا جديدا بصلاحيات مدير أنشئ بذلك المفتاح."}},
+        {"at": 60, "text": {"en": "The same key listed and read a storage bucket that holds customer documents.", "ar": "يتبين أن أحدا استخدم المفتاح نفسه في استعراض مخزن فيه مستندات العملاء وقراءتها."}},
         {"at": 120, "text": {"en": "A partner bank asks whether the startup has had a security incident.", "ar": "يسأل بنك شريك هل تعرضت الشركة لحادثة أمنية."}}
       ],
       "questions": [
-        {"en": "Is this a medium or higher incident under our classification, and what does SAMA expect from us right now?", "ar": "هل هذه حادثة متوسطة فأعلى في تصنيفنا، وماذا ينتظر منا البنك المركزي الآن؟"},
-        {"en": "Does reading customer documents make this a personal data breach under the Saudi law?", "ar": "هل تجعل قراءة مستندات العملاء هذه الحادثة خرقا للبيانات الشخصية في النظام السعودي؟"},
-        {"en": "What do we tell the partner bank, and who signs it off?", "ar": "ماذا نقول للبنك الشريك، ومن يعتمد ذلك؟"}
+        {"en": "Is this a medium or higher incident under our classification, and what does SAMA expect from us right now?", "ar": "هل درجة هذه الحادثة في تصنيفنا متوسطة أو أعلى، وماذا ينتظر منا البنك المركزي الآن؟"},
+        {"en": "Does reading customer documents make this a personal data breach under the Saudi law?", "ar": "هل تعد قراءة مستندات العملاء خرقا للبيانات الشخصية في النظام السعودي؟"},
+        {"en": "What do we tell the partner bank, and who signs it off?", "ar": "ماذا نقول للبنك الشريك، ومن يعتمد ما نقوله؟"}
       ]
     }
   }

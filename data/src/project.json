@@ -11,7 +11,7 @@
   },
   "author_url": "https://3li.info",
   "about": {
-    "en": "A guide to the first hours of a cyber incident in the Gulf that turns the incident into a list of who to notify and by when, with playbooks, a notice draft and a tabletop exercise.",
-    "ar": "دليل الساعات الأولى من الحادثة السيبرانية في الخليج العربي، يحول الحادثة إلى قائمة بمن يجب إبلاغه ومتى، ومعها أدلة الاستجابة ومسودة الإشعار وتمرين الطاولة."
+    "en": "A guide to the first hours of a cyber incident in the Gulf. You describe the incident and it tells you who to notify and by when, with response playbooks, a notice draft and an exercise for your team.",
+    "ar": "دليل للساعات الأولى من أي حادثة سيبرانية في دول الخليج العربي، تصف له الحادثة فيخبرك من تبلغ ومتى، ومعه خطوات الاستجابة ومسودة البلاغ وتمرين لفريقك."
   }
 }

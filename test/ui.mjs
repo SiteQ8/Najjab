@@ -50,7 +50,8 @@ try {
   assert.notEqual(c1, c2, 'the countdown ticks');
   if (shots) await page.screenshot({ path: `${shots}/desktop-ar.png`, fullPage: false });
   // The next deadline leads the clock, and the line of hours has a mark for it that rings its duty.
-  assert.match(await page.textContent('#finding'), /بنك الكويت المركزي/);
+  assert.match(await page.textContent('#finding'), /أبلغ بنك الكويت المركزي خلال/);
+  assert.equal(await page.textContent('#count'), 'عليك إبلاغ جهتين');
   assert.match(await page.textContent('#lead-count'), /^\d{2,}:\d{2}:\d{2}$/);
   const marks = page.locator('#hours .due');
   assert.ok(await marks.count() >= 1, 'the line of hours has marks');
@@ -224,12 +225,12 @@ try {
   // Nothing applies at the chosen grade: the finding says so instead of asking for prompt notice.
   await narrow.goto(`http://localhost:${PORT}/?c=QA&s=banking&t=ransomware&v=low&p=0&lang=en`, { waitUntil: 'networkidle' });
   await narrow.waitForSelector('.duty');
-  assert.match(await narrow.textContent('#finding'), /None of these duties applies/);
-  // With no fixed time anywhere, the duty count still shows above the duties.
+  assert.match(await narrow.textContent('#finding'), /None of these authorities asks for a notice/);
+  // With no fixed time anywhere, the number of authorities still shows above them.
   await narrow.goto(`http://localhost:${PORT}/?c=KW&s=general&t=ransomware&v=high&lang=ar`, { waitUntil: 'networkidle' });
   await narrow.waitForSelector('.duty');
-  assert.ok(await narrow.isVisible('#count'), 'the duty count shows when there is no line to draw');
-  assert.match(await narrow.textContent('#count'), /واجب واحد/);
+  assert.ok(await narrow.isVisible('#count'), 'the number of authorities shows when there is no line to draw');
+  assert.equal(await narrow.textContent('#count'), 'عليك إبلاغ جهة واحدة');
   // The lead never goes blank when its deadline passes and the next one takes over.
   const edge = encodeURIComponent(new Date(Date.now() - (60 * 60e3 - 2500)).toISOString());
   await narrow.goto(`http://localhost:${PORT}/?c=KW,BH&s=banking&t=data-breach&v=high&p=1&d=${edge}&lang=en`, { waitUntil: 'networkidle' });

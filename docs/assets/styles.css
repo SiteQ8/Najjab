@@ -564,6 +564,7 @@ input:disabled + .switch { background: var(--muted); border-color: var(--muted);
 
 /* Notice draft */
 .lead-note { color: var(--muted); max-width: var(--measure); }
+.lead-note + h3 { margin-top: var(--s-6); }
 .draft { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--s-6); margin-top: var(--s-5); }
 .fields label { display: block; margin: 0 0 var(--s-4); }
 .fields label span { display: block; font-size: var(--fs-small); font-weight: 600; color: var(--muted); margin-bottom: var(--s-2); }

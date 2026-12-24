@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
-<title>نجاب | من نبلغ ومتى</title>
-<meta name="description" content="دليل الساعات الأولى من الحادثة السيبرانية في الخليج العربي، من نبلغ ومتى وماذا نفعل. A guide to the first hours of a cyber incident in the Gulf: who to notify, by when, and what to do.">
+<title>نجاب | من تبلغ ومتى</title>
+<meta name="description" content="دليلك في الساعات الأولى من أي حادثة سيبرانية في دول الخليج العربي، تعرف منه من تبلغ ومتى وماذا تفعل. A guide to the first hours of a cyber incident in the Gulf: who to notify, by when, and what to do.">
 <link rel="canonical" href="https://najjab.3li.info/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="نجاب | Najjab">
-<meta property="og:description" content="من نبلغ ومتى في الساعات الأولى من الحادثة السيبرانية في الخليج العربي. Who to notify and by when in the first hours of a cyber incident in the Gulf.">
+<meta property="og:description" content="دليلك في الساعات الأولى من أي حادثة سيبرانية في دول الخليج العربي، تعرف منه من تبلغ ومتى وماذا تفعل. Who to notify and by when in the first hours of a cyber incident in the Gulf.">
 <meta property="og:url" content="https://najjab.3li.info/">
 <meta property="og:image" content="https://najjab.3li.info/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -24,14 +24,14 @@
 <link rel="stylesheet" href="about/guide.css">
 </head>
 <body>
-<a class="skip" id="skip" href="#clock">انتقل إلى المهل</a>
+<a class="skip" id="skip" href="#clock">انتقل إلى مواعيد الإبلاغ</a>
 <header class="band">
   <div class="band-in">
     <div class="brand">
       <svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="5" fill="#152d52"/><g stroke-width="3.2"><circle cx="32" cy="32" r="19" fill="none" stroke="#f3f6f8"/><path d="M32 32V20M32 32H41" fill="none" stroke="#f3f6f8" stroke-width="3"/><path d="M32 13A19 19 0 0 1 51 32" fill="none" stroke="#d9b25f" stroke-width="4.6"/></g></svg>
       <h1 class="wordmark" id="wordmark">نجاب</h1>
     </div>
-    <p class="tagline" id="tagline">دليل الساعات الأولى من الحادثة السيبرانية في الخليج العربي، من نبلغ ومتى وماذا نفعل.</p>
+    <p class="tagline" id="tagline">دليلك في الساعات الأولى من أي حادثة سيبرانية في دول الخليج العربي، تعرف منه من تبلغ ومتى وماذا تفعل.</p>
     <div class="band-actions">
       <button type="button" class="band-btn sq-l" data-tour><span data-l="ar" lang="ar">جولة</span><span data-l="en" lang="en">Tour</span></button>
       <button class="band-btn" id="lang" type="button" lang="en">English</button>
@@ -45,7 +45,7 @@
 <main class="desk">
   <section class="incident" id="incident" aria-labelledby="incident-title">
     <div class="incident-head">
-      <h2 id="incident-title">الحادثة</h2>
+      <h2 id="incident-title">تفاصيل الحادثة</h2>
       <p class="incident-summary" id="incident-summary"></p>
       <button class="btn small incident-toggle" id="incident-toggle" type="button" aria-expanded="true" aria-controls="form">تعديل</button>
     </div>
@@ -55,19 +55,19 @@
     <section class="clock" id="clock" aria-labelledby="clock-title" tabindex="-1">
       <div class="clock-head">
         <div class="clock-title">
-          <h2 id="clock-title">من نبلغ ومتى</h2>
+          <h2 id="clock-title">من تبلغ ومتى</h2>
           <p class="finding" id="finding"></p>
           <p class="count-line" id="count" aria-live="polite"></p>
         </div>
         <div class="clock-actions">
           <button class="btn primary" id="calendar" type="button">
             <svg class="i" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="2.25" y="3.25" width="11.5" height="10.5"/><path d="M2.25 6.75h11.5M5.5 1.75v3M10.5 1.75v3"/></svg>
-            <span class="label long" id="calendar-long">أضف المواعيد إلى التقويم</span>
-            <span class="label short" id="calendar-short">التقويم</span>
+            <span class="label long" id="calendar-long">أضف المواعيد إلى تقويمك</span>
+            <span class="label short" id="calendar-short">أضف إلى التقويم</span>
           </button>
           <button class="btn" id="print" type="button">
             <svg class="i" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4.5 5.75v-3.5h7v3.5M4.5 11.25H2V5.75h12v5.5h-2.5M4.5 9.25h7v4.5h-7z"/></svg>
-            <span class="label long" id="print-long">اطبع ورقة الحادثة</span>
+            <span class="label long" id="print-long">اطبع ملخص الحادثة</span>
             <span class="label short" id="print-short">اطبع</span>
           </button>
         </div>
@@ -86,9 +86,9 @@
 </main>
 <footer class="foot">
   <div class="foot-main" id="foot"></div>
-  <p class="foot-links"><a class="sq-l" href="about/"><span data-l="ar" lang="ar">نجاب والكتاب</span><span data-l="en" lang="en">Najjab and the book</span></a> <a id="foot-code" href="#" rel="noopener"></a> <a id="foot-author" href="#" rel="noopener"></a></p>
+  <p class="foot-links"><a class="sq-l" href="about/"><span data-l="ar" lang="ar">كيف يعمل نجاب</span><span data-l="en" lang="en">How Najjab works</span></a> <a id="foot-code" href="#" rel="noopener"></a> <a id="foot-author" href="#" rel="noopener"></a></p>
 </footer>
-<noscript><p class="noscript">يحتاج نجاب إلى JavaScript لحساب المهل. Najjab needs JavaScript to calculate the deadlines.</p></noscript>
+<noscript><p class="noscript">يحتاج نجاب إلى JavaScript ليحسب لك مواعيد الإبلاغ. Najjab needs JavaScript to calculate the deadlines.</p></noscript>
 <!-- guide -->
 <dialog class="sq sq-notice" id="sq-notice" aria-labelledby="sq-nh" aria-describedby="sq-np">
   <div class="sq-in">
@@ -106,11 +106,11 @@
   <div class="sq-card">
     <p class="sq-n"></p>
     <div aria-live="polite">
-      <div class="sq-step" data-at="#incident" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الحادثة</span><span data-l="en" lang="en" dir="ltr">The incident</span></h2><p><span data-l="ar" lang="ar" dir="rtl">حدد وقت الاكتشاف والدول والقطاع وما حدث، فتتغير الصفحة كلها بحسبها.</span><span data-l="en" lang="en" dir="ltr">Set when it was discovered, the countries, the sector and what happened. The whole page follows.</span></p></div>
-      <div class="sq-step" data-at="#finding" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الإبلاغ القادم</span><span data-l="en" lang="en" dir="ltr">The next notice</span></h2><p><span data-l="ar" lang="ar" dir="rtl">أقرب إبلاغ عليك وما بقي من وقته.</span><span data-l="en" lang="en" dir="ltr">The notice that is due first, and the time left for it.</span></p></div>
-      <div class="sq-step" data-at="#hours" hidden><h2><span data-l="ar" lang="ar" dir="rtl">المهل ساعة بساعة</span><span data-l="en" lang="en" dir="ltr">Hour by hour</span></h2><p><span data-l="ar" lang="ar" dir="rtl">لكل يوم خط مقسم إلى ساعاته، وعند كل موعد إبلاغ علامة تأخذك إلى واجبه.</span><span data-l="en" lang="en" dir="ltr">Each day is a line divided into its hours. A mark on it is a deadline and leads to its duty.</span></p></div>
-      <div class="sq-step" data-at="#duties" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الواجبات</span><span data-l="en" lang="en" dir="ltr">The duties</span></h2><p><span data-l="ar" lang="ar" dir="rtl">لكل جهة مهلتها وما يأتي بعدها من تقارير، ورابط النص الذي أخذت منه.</span><span data-l="en" lang="en" dir="ltr">Each authority with its deadline, the reports that follow, and a link to the text it comes from.</span></p></div>
-      <div class="sq-step" data-at="#tabs" hidden><h2><span data-l="ar" lang="ar" dir="rtl">أثناء الحادثة وبعدها</span><span data-l="en" lang="en" dir="ltr">During the incident and after</span></h2><p><span data-l="ar" lang="ar" dir="rtl">هنا دليل الاستجابة ومسودة الإشعار بالعربية والإنجليزية وتمرين الطاولة وسجل الواجبات كلها.</span><span data-l="en" lang="en" dir="ltr">The response playbook, a notice draft in both languages, a tabletop exercise and the full register.</span></p></div>
+      <div class="sq-step" data-at="#incident" hidden><h2><span data-l="ar" lang="ar" dir="rtl">تفاصيل الحادثة</span><span data-l="en" lang="en" dir="ltr">The incident</span></h2><p><span data-l="ar" lang="ar" dir="rtl">اكتب متى اكتشفت الحادثة، ثم اختر الدول والقطاع وما حدث، فتتغير الصفحة كلها بحسب ما تختاره.</span><span data-l="en" lang="en" dir="ltr">Set when it was discovered, the countries, the sector and what happened. The whole page follows.</span></p></div>
+      <div class="sq-step" data-at="#finding" hidden><h2><span data-l="ar" lang="ar" dir="rtl">أقرب موعد</span><span data-l="en" lang="en" dir="ltr">What is due first</span></h2><p><span data-l="ar" lang="ar" dir="rtl">هنا أول جهة عليك إبلاغها وما بقي لك من الوقت، وتحته عدد الجهات كلها.</span><span data-l="en" lang="en" dir="ltr">The authority to notify first and the time you have left, then how many there are in all.</span></p></div>
+      <div class="sq-step" data-at="#hours" hidden><h2><span data-l="ar" lang="ar" dir="rtl">مواعيد الإبلاغ ساعة بساعة</span><span data-l="en" lang="en" dir="ltr">Hour by hour</span></h2><p><span data-l="ar" lang="ar" dir="rtl">كل خط يوم كامل مقسم إلى ساعاته، وكل علامة عليه موعد إبلاغ، فاضغط عليها لترى تفاصيله.</span><span data-l="en" lang="en" dir="ltr">Each day is a line divided into its hours. A mark on it is a deadline. Press it to see the details.</span></p></div>
+      <div class="sq-step" data-at="#duties" hidden><h2><span data-l="ar" lang="ar" dir="rtl">الجهات ومواعيدها</span><span data-l="en" lang="en" dir="ltr">The authorities</span></h2><p><span data-l="ar" lang="ar" dir="rtl">أمام كل جهة آخر موعد لإبلاغها، وما تطلبه بعد ذلك من تقارير، والنص الذي يلزمك بذلك.</span><span data-l="en" lang="en" dir="ltr">Each authority with its deadline, the reports it wants afterwards, and the text that says so.</span></p></div>
+      <div class="sq-step" data-at="#tabs" hidden><h2><span data-l="ar" lang="ar" dir="rtl">أثناء الحادثة وبعدها</span><span data-l="en" lang="en" dir="ltr">During the incident and after</span></h2><p><span data-l="ar" lang="ar" dir="rtl">هنا خطوات الاستجابة، ومسودة بلاغ بالعربية والإنجليزية، وتمرين تجريه مع فريقك، وقواعد الإبلاغ في كل دولة.</span><span data-l="en" lang="en" dir="ltr">The response playbook, a notice draft in both languages, an exercise for your team, and the rules of each country.</span></p></div>
     </div>
     <div class="sq-go">
       <button type="button" class="sq-btn" data-next><span class="more"><span data-l="ar" lang="ar" dir="rtl">التالي</span><span data-l="en" lang="en" dir="ltr">Next</span></span><span class="last"><span data-l="ar" lang="ar" dir="rtl">إنهاء</span><span data-l="en" lang="en" dir="ltr">Done</span></span></button>

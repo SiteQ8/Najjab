@@ -45,7 +45,7 @@ export function rowsAt(ob, severity) {
     else note = { kind: 'only', grades: grades.sort((a, b) => RANK[a] - RANK[b]) };
   }
   const passing = thresholds.filter((d) => rank >= RANK[d.min_severity]);
-  if (thresholds.length && !passing.length && !rows.length) note = { kind: 'from', grade: lowest(thresholds.map((d) => d.min_severity)) };
+  if (thresholds.length && !passing.length && !rows.length) note = { kind: plain.length ? 'more-from' : 'from', grade: lowest(thresholds.map((d) => d.min_severity)) };
   return { rows: [...rows, ...passing, ...plain], note };
 }
 
@@ -113,16 +113,43 @@ export function assess(bundle, input) {
 const COUNTED = {
   hour: ['ساعة', 'ساعتين', 'ساعات', 'ساعة', 'ساعة'],
   day: ['يوم', 'يومين', 'أيام', 'يوما', 'يوم'],
-  notice: ['إشعار واحد', 'إشعاران', 'إشعارات', 'إشعارا', 'إشعار'],
+  notice: ['بلاغ واحد', 'بلاغان', 'بلاغات', 'بلاغا', 'بلاغ'],
+  deadline: ['موعد واحد', 'موعدان', 'مواعيد', 'موعدا', 'موعد'],
+  rule: ['قاعدة واحدة', 'قاعدتان', 'قواعد', 'قاعدة', 'قاعدة'],
+  authority: ['جهة واحدة', 'جهتين', 'جهات', 'جهة', 'جهة'],
 };
+const PLURAL = { authority: 'authorities' };
 export function span(n, unit, lang) {
-  if (lang !== 'ar') return `${n} ${unit}${n === 1 ? '' : 's'}`;
+  if (lang !== 'ar') return `${n} ${n === 1 ? unit : PLURAL[unit] || `${unit}s`}`;
   const [one, two, few, many, hundred] = COUNTED[unit];
   if (n === 1) return one;
   if (n === 2) return two;
   const r = n % 100;
   if (r >= 3 && r <= 10) return `${n} ${few}`;
   return `${n} ${r > 10 ? many : hundred}`;
+}
+
+// An authority's name inside a sentence. Two countries can share a name (the National Cyber Security Center of Kuwait and of
+// Bahrain), so when the incident reaches more than one country a name that does not say its own is followed by it.
+const SAYS = { KW: /الكويت|Kuwait/, SA: /السعودي|Saudi/, AE: /الإمارات|دبي|أبوظبي|UAE|DIFC|ADGM/, QA: /قطر|Qatar|QFC/, BH: /البحرين|Bahrain/, OM: /عمان|Oman/ };
+export function nameOf(bundle, id, lang, countries = []) {
+  const authority = bundle.authorities[id];
+  const name = tr(authority, lang);
+  if (countries.length < 2 || SAYS[authority.country].test(name)) return name;
+  return `${name} ${lang === 'ar' ? 'في' : 'in'} ${tr(bundle.countries[authority.country], lang)}`;
+}
+
+// How many authorities the incident has to be reported to. One authority can stand behind several rules, so it is counted once.
+export function toNotify(bundle, a, lang) {
+  const n = new Set(a.duties.filter((d) => d.lead).map((d) => d.authority)).size;
+  return n ? ui(bundle, 'to_notify', lang, { who: span(n, 'authority', lang) }) : '';
+}
+
+// How many deadlines have gone by. The Arabic verb is feminine before three to ten of them.
+export function passedText(n, lang) {
+  if (lang !== 'ar') return `${span(n, 'deadline', lang)} ${n === 1 ? 'has' : 'have'} passed`;
+  const r = n % 100;
+  return `${r >= 3 && r <= 10 ? 'فاتت' : 'فات'} ${span(n, 'deadline', lang)}`;
 }
 
 // What a resolved item asks for, in words.
@@ -162,9 +189,9 @@ export function noteText(bundle, note, lang) {
       : note.grades.map((g) => bundle.severities[g].en.toLowerCase()).join(' and ');
     return ui(bundle, 'note_only', lang, { grades });
   }
-  if (note.kind === 'from') {
+  if (note.kind === 'from' || note.kind === 'more-from') {
     const grade = lang === 'ar' ? bundle.severities[note.grade].ar : bundle.severities[note.grade].en.toLowerCase();
-    return ui(bundle, 'note_from', lang, { grade });
+    return ui(bundle, note.kind === 'from' ? 'note_from' : 'note_more_from', lang, { grade });
   }
   return '';
 }
@@ -302,7 +329,7 @@ export function draftNotice(bundle, input, fields = {}, lang = 'en') {
   const a = assess(bundle, input);
   const L = (k) => ui(bundle, k, lang);
   const val = (v) => (v !== undefined && v !== null && String(v).trim()) || L('not_stated');
-  const to = [...new Set(a.duties.filter((d) => d.lead).map((d) => tr(bundle.authorities[d.authority], lang)))];
+  const to = [...new Set(a.duties.filter((d) => d.lead).map((d) => nameOf(bundle, d.authority, lang, a.countries)))];
   const first = bundle.countries[a.countries[0]];
   const time = first ? ui(bundle, 'due_country', lang, { time: when(a.discovered, lang, first.tz), country: tr(first, lang) }) : when(a.discovered, lang);
   const lines = [
@@ -349,7 +376,7 @@ export function calendar(bundle, input, lang = 'en', now = new Date()) {
     d.items.forEach((item, n) => {
       if (item.kind !== 'deadline') return;
       events += 1;
-      const summary = `${tr(bundle.authorities[d.authority], lang)} | ${stageText(bundle, item.stage, lang)}`;
+      const summary = `${nameOf(bundle, d.authority, lang, a.countries)} | ${stageText(bundle, item.stage, lang)}`;
       const details = [itemText(bundle, item, lang), sourceLine(bundle, ob, lang), ui(bundle, 'disclaimer', lang)].join('\n');
       lines.push('BEGIN:VEVENT', `UID:${d.id}-${item.stage}-${n}-${icsTime(a.discovered)}@${bundle.project.domain}`, `DTSTAMP:${icsTime(now)}`,
         `DTSTART:${icsTime(item.due)}`, `DTEND:${icsTime(new Date(item.due.getTime() + 15 * 60000))}`,

@@ -48,4 +48,4 @@ A mark whose time has passed is hollow. A duty with no fixed time has a grey rul
 - A time is never shown without the text it comes from.
 - A mark has a target of at least 24 pixels, even where the hours are narrower.
 - Corners are square. No gradients and no shadows. Movement is short, and it stops for visitors who ask for less motion.
-- The incident sheet prints black on white from either theme.
+- The incident summary prints black on white from either theme.

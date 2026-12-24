@@ -50,8 +50,8 @@
   },
   "sectors": {
     "general": {
-      "en": "Any organization",
-      "ar": "أي جهة"
+      "en": "Another sector",
+      "ar": "قطاع آخر"
     },
     "banking": {
       "en": "Banking and finance",
@@ -115,7 +115,7 @@
       ],
       "personal_hint": {
         "en": "Personal data was encrypted, copied or exposed",
-        "ar": "بيانات شخصية شفرها المهاجم أو نسخها أو كشفها"
+        "ar": "أي أن المهاجم شفر بيانات شخصية أو نسخها أو كشفها"
       }
     },
     "bec": {
@@ -126,7 +126,7 @@
       ],
       "personal_hint": {
         "en": "Mailboxes holding personal data were accessed",
-        "ar": "صناديق بريد فيها بيانات شخصية وصل إليها المهاجم"
+        "ar": "أي أن المهاجم دخل إلى بريد فيه بيانات شخصية"
       }
     },
     "data-breach": {
@@ -138,18 +138,18 @@
       ],
       "personal_hint": {
         "en": "Personal data leaked",
-        "ar": "تسربت بيانات شخصية"
+        "ar": "أي أن بيانات شخصية تسربت"
       }
     },
     "cloud-key": {
       "en": "Exposed cloud access keys",
-      "ar": "انكشاف مفاتيح الوصول السحابية",
+      "ar": "تسرب مفاتيح الوصول السحابية",
       "triggers": [
         "cyber-incident"
       ],
       "personal_hint": {
         "en": "The keys could reach stores holding personal data",
-        "ar": "مفاتيح تصل إلى مخازن فيها بيانات شخصية"
+        "ar": "أي أن المفاتيح تصل إلى مخازن فيها بيانات شخصية"
       }
     }
   },
@@ -347,7 +347,7 @@
       ],
       "summary": {
         "en": "Report high-severity incidents within one hour of discovery and medium ones within four hours, send updates every four hours or daily, estimate the financial loss in the first situation report and confirm it in the closure report.",
-        "ar": "أبلغ البنك بالحادثة عالية الخطورة خلال ساعة من اكتشافها وبالمتوسطة خلال أربع ساعات، وأرسل التحديثات كل أربع ساعات للعالية وكل يوم للمتوسطة، وقدر الخسارة المالية في أول تقرير عن الحالة ثم أكدها في تقرير الإغلاق."
+        "ar": "أبلغ البنك المركزي عن الحادثة عالية الخطورة خلال ساعة من اكتشافها وعن المتوسطة خلال أربع ساعات، ثم أرسل تحديثا كل أربع ساعات في العالية وكل يوم في المتوسطة، وقدر الخسارة المالية في أول تقرير عن الحالة ثم أكدها في تقرير إغلاق الحادثة."
       },
       "source": {
         "title": {
@@ -384,7 +384,7 @@
       ],
       "summary": {
         "en": "Notify the Central Bank promptly when a personal data breach is discovered, on the incident reporting timelines.",
-        "ar": "أبلغ البنك المركزي فور اكتشاف خرق البيانات الشخصية، وفق مهل الإبلاغ عن الحوادث."
+        "ar": "أبلغ البنك المركزي عند اكتشاف خرق البيانات الشخصية دون تأخير، وفي المواعيد نفسها التي حددها للإبلاغ عن الحوادث."
       },
       "source": {
         "title": {
@@ -420,7 +420,7 @@
       ],
       "summary": {
         "en": "Notify the Center promptly through its official channels and within the timelines its guidance sets. Use out-of-band channels when the normal ones are affected, and send follow-up updates.",
-        "ar": "أبلغ المركز فورا بقنواته الرسمية وضمن المهل التي تحددها إرشاداته، واستخدم قناة بديلة إذا تأثرت القنوات المعتادة، ثم أرسل التحديثات اللاحقة."
+        "ar": "أبلغ المركز دون تأخير عبر قنواته الرسمية وفي المهل التي تحددها إرشاداته، وإذا طالت الحادثة قنوات التواصل المعتادة فاستخدم قناة منفصلة عنها، ثم أرسل ما يستجد."
       },
       "source": {
         "title": {
@@ -468,7 +468,7 @@
         },
         "ref": {
           "en": "Breach notification provision",
-          "ar": "حكم الإخطار بالخرق"
+          "ar": "الحكم الخاص بالإخطار بالخرق"
         },
         "issued": "2024-02-07"
       },
@@ -487,7 +487,7 @@
       ],
       "applies_to": {
         "en": "Controllers processing personal data in Saudi Arabia",
-        "ar": "جهات التحكم التي تعالج البيانات الشخصية في المملكة"
+        "ar": "كل جهة تتحكم في معالجة بيانات شخصية في المملكة"
       },
       "deadlines": [
         {
@@ -502,7 +502,7 @@
       ],
       "summary": {
         "en": "Notify SDAIA within 72 hours of becoming aware when the breach may harm the data or the people, supply missing details as soon as possible with reasons for the delay, and tell the people affected without undue delay.",
-        "ar": "أبلغ سدايا خلال 72 ساعة من علمك بالخرق إذا كان قد يضر بالبيانات أو بأصحابها، واستكمل المعلومات الناقصة في أقرب وقت مع أسباب التأخير، وأبلغ المتأثرين دون تأخير غير مبرر."
+        "ar": "أبلغ سدايا خلال 72 ساعة من علمك بالخرق إذا كان قد يضر بالبيانات أو بأصحابها، وأرسل ما نقص من المعلومات في أقرب وقت مع بيان سبب التأخير، وأبلغ المتأثرين دون تأخير غير مبرر."
       },
       "source": {
         "title": {
@@ -547,7 +547,7 @@
       ],
       "summary": {
         "en": "Inform SAMA immediately of medium and high incidents, obtain its no objection before any media contact, and submit a formal report after operations resume.",
-        "ar": "أبلغ البنك المركزي فورا بالحوادث المتوسطة والعالية، واحصل على عدم ممانعته قبل أي تواصل مع الإعلام، ثم ارفع إليه تقريرا رسميا بعد استئناف العمليات."
+        "ar": "أبلغ البنك المركزي فورا عن الحوادث المتوسطة والعالية، ولا تتواصل مع الإعلام قبل أن تحصل على عدم ممانعته، ثم أرسل إليه تقريرا رسميا بعد استئناف العمل."
       },
       "source": {
         "title": {
@@ -589,7 +589,7 @@
       ],
       "summary": {
         "en": "Inform SAMA immediately of medium or higher incidents that affect customers and submit a detailed report within five days.",
-        "ar": "أبلغ البنك المركزي فورا بكل حادثة متوسطة فأعلى تمس العملاء، ثم ارفع إليه تقريرا مفصلا خلال خمسة أيام."
+        "ar": "أبلغ البنك المركزي فورا عن كل حادثة متوسطة أو أعلى تمس العملاء، ثم أرسل إليه تقريرا مفصلا خلال خمسة أيام."
       },
       "source": {
         "title": {
@@ -625,7 +625,7 @@
       ],
       "summary": {
         "en": "Notify SAMA immediately when a medium or higher cyber incident is identified.",
-        "ar": "أبلغ البنك المركزي فور اكتشاف حادثة سيبرانية متوسطة فأعلى."
+        "ar": "أبلغ البنك المركزي فورا عند اكتشاف حادثة سيبرانية متوسطة أو أعلى."
       },
       "source": {
         "title": {
@@ -661,7 +661,7 @@
       ],
       "summary": {
         "en": "Report cybersecurity incidents to NCA, and share incident notifications, threat intelligence, indicators and incident reports with it. The controls set no fixed period.",
-        "ar": "أبلغ الهيئة بحوادث الأمن السيبراني، وشاركها إشعارات الحوادث واستخبارات التهديدات ومؤشرات الاختراق وتقارير الحوادث، ولا تحدد الضوابط مهلة بعينها."
+        "ar": "أبلغ الهيئة عن حوادث الأمن السيبراني، وشاركها التنبيهات والمعلومات الاستباقية عن التهديدات ومؤشرات الاختراق وتقارير الحوادث، ولا تحدد الضوابط مهلة بعينها."
       },
       "source": {
         "title": {
@@ -696,7 +696,7 @@
       ],
       "summary": {
         "en": "Tell NCA immediately and directly of any cybersecurity risk, threat or breach, actual or potential, through the Haseen portal or another channel NCA sets. Since October 2026 failing to do so is a medium violation fined from SAR 10 thousand for a micro enterprise to SAR 500 thousand for a large one, and not acting on NCA alerts and incident response decisions within the periods it sets is a high violation fined up to SAR 5 million.",
-        "ar": "أبلغ الهيئة فورا ومباشرة بكل خطر أو تهديد أو اختراق للأمن السيبراني، واقع أو محتمل، على البوابة الوطنية لخدمات الأمن السيبراني (حصين) أو بأي وسيلة أخرى تحددها الهيئة، ومنذ أكتوبر 2026 صار ترك الإبلاغ مخالفة متوسطة الجسامة غرامتها من 10 آلاف ريال للمنشأة متناهية الصغر إلى 500 ألف ريال للمنشأة الكبيرة، أما ترك تنفيذ تنبيهات الهيئة وقراراتها في الاستجابة للحوادث خلال المدد التي تحددها فمخالفة عالية الجسامة تصل غرامتها إلى 5 ملايين ريال."
+        "ar": "أبلغ الهيئة فورا ومباشرة عن كل خطر أو تهديد أو اختراق للأمن السيبراني، وقع أو يحتمل أن يقع، عبر البوابة الوطنية لخدمات الأمن السيبراني (حصين) أو أي وسيلة أخرى تحددها الهيئة، ومنذ أكتوبر 2026 صار ترك الإبلاغ مخالفة متوسطة الجسامة غرامتها من 10 آلاف ريال للمنشأة متناهية الصغر إلى 500 ألف ريال للمنشأة الكبيرة، أما ترك تنفيذ تنبيهات الهيئة وقراراتها في الاستجابة للحوادث خلال المدد التي تحددها فمخالفة عالية الجسامة تصل غرامتها إلى 5 ملايين ريال."
       },
       "source": {
         "title": {
@@ -724,7 +724,7 @@
       ],
       "applies_to": {
         "en": "Controllers under the federal law, outside the financial free zones",
-        "ar": "جهات التحكم الخاضعة للقانون الاتحادي، خارج المناطق الحرة المالية"
+        "ar": "الجهات التي تتحكم في بيانات شخصية ويسري عليها القانون الاتحادي، خارج المناطق الحرة المالية"
       },
       "deadlines": [
         {
@@ -734,7 +734,7 @@
       ],
       "summary": {
         "en": "Notify the UAE Data Office upon becoming aware of a breach that prejudices privacy, confidentiality or security. The law leaves the period to Executive Regulations, whose status is unsettled in public sources.",
-        "ar": "أبلغ مكتب الإمارات للبيانات عند علمك بخرق يمس الخصوصية أو السرية أو الأمن، أما المهلة فتركها القانون للائحة التنفيذية، ولم يحسم وضع هذه اللائحة في المصادر العامة."
+        "ar": "أبلغ مكتب الإمارات للبيانات عند علمك بخرق يمس الخصوصية أو السرية أو الأمن، أما المهلة فتركها القانون للائحة التنفيذية، والمصادر المنشورة لا تحسم وضع هذه اللائحة."
       },
       "source": {
         "title": {
@@ -788,7 +788,7 @@
       ],
       "summary": {
         "en": "Notify the Central Bank within 4 hours of an event that significantly affects or may affect critical operations, send a summary report within 24 hours, report the return to normal operations, and notify any high-risk incident within 72 hours.",
-        "ar": "أبلغ المصرف المركزي خلال 4 ساعات من أي حدث يؤثر أو قد يؤثر تأثيرا كبيرا في العمليات الحرجة، ثم أرسل تقريرا موجزا خلال 24 ساعة، وأبلغه حين تعود العمليات إلى طبيعتها، وأبلغه بكل حادثة عالية الخطورة خلال 72 ساعة."
+        "ar": "أبلغ المصرف المركزي خلال 4 ساعات من أي حدث يؤثر أو قد يؤثر تأثيرا كبيرا في العمليات الحرجة، ثم أرسل تقريرا موجزا خلال 24 ساعة، وأخبره حين يعود العمل إلى طبيعته، وأبلغه عن كل حادثة عالية الخطورة خلال 72 ساعة."
       },
       "source": {
         "title": {
@@ -818,7 +818,7 @@
       ],
       "applies_to": {
         "en": "Controllers incorporated or processing in the DIFC",
-        "ar": "جهات التحكم المسجلة في مركز دبي المالي العالمي أو التي تعالج البيانات فيه"
+        "ar": "الجهات التي تتحكم في بيانات شخصية وهي مسجلة في مركز دبي المالي العالمي أو تعالج البيانات فيه"
       },
       "deadlines": [
         {
@@ -833,7 +833,7 @@
       ],
       "summary": {
         "en": "Notify the DIFC Commissioner of Data Protection as soon as practicable when a breach compromises confidentiality, security or privacy, and tell the people affected as soon as practicable when the risk to them is high.",
-        "ar": "أبلغ مفوض حماية البيانات في المركز في أقرب وقت ممكن عمليا إذا مس الخرق السرية أو الأمن أو الخصوصية، وأبلغ المتأثرين في أقرب وقت ممكن عمليا إذا كان الخطر عليهم كبيرا."
+        "ar": "أبلغ مفوض حماية البيانات في المركز في أقرب وقت ممكن إذا مس الخرق سرية البيانات أو أمنها أو خصوصيتها، وأبلغ المتأثرين في أقرب وقت ممكن أيضا إذا كان الخطر عليهم كبيرا."
       },
       "source": {
         "title": {
@@ -862,7 +862,7 @@
       ],
       "applies_to": {
         "en": "Controllers registered in ADGM",
-        "ar": "جهات التحكم المسجلة في سوق أبوظبي العالمي"
+        "ar": "الجهات المسجلة في سوق أبوظبي العالمي التي تتحكم في بيانات شخصية"
       },
       "deadlines": [
         {
@@ -879,7 +879,7 @@
       ],
       "summary": {
         "en": "Notify the ADGM Office of Data Protection without undue delay and where feasible within 72 hours of becoming aware unless the breach is unlikely to put people at risk, give reasons for any delay, and tell the people affected without undue delay when the risk is high.",
-        "ar": "أبلغ مكتب حماية البيانات في السوق دون تأخير غير مبرر وخلال 72 ساعة من علمك متى أمكن، إلا إذا كان مستبعدا أن يعرض الخرق الناس للخطر، واذكر أسباب أي تأخير، ثم أبلغ المتأثرين دون تأخير غير مبرر إذا كان الخطر كبيرا."
+        "ar": "أبلغ مكتب حماية البيانات في السوق دون تأخير غير مبرر، وخلال 72 ساعة من علمك بالخرق إن أمكن، إلا إذا كان من المستبعد أن يعرض الخرق الناس للخطر، واذكر سبب أي تأخير، ثم أبلغ المتأثرين دون تأخير غير مبرر إذا كان الخطر كبيرا."
       },
       "source": {
         "title": {
@@ -916,7 +916,7 @@
       ],
       "summary": {
         "en": "Report every critical incident to NCSA within two hours of identifying it.",
-        "ar": "أبلغ الوكالة بكل حادثة حرجة خلال ساعتين من تحديدها."
+        "ar": "أبلغ الوكالة عن كل حادثة حرجة خلال ساعتين من التعرف عليها."
       },
       "source": {
         "title": {
@@ -941,7 +941,7 @@
       ],
       "applies_to": {
         "en": "Controllers under Law No. 13 of 2016",
-        "ar": "جهات التحكم الخاضعة للقانون رقم 13 لسنة 2016"
+        "ar": "الجهات التي تتحكم في بيانات شخصية ويسري عليها القانون رقم 13 لسنة 2016"
       },
       "deadlines": [
         {
@@ -996,7 +996,7 @@
       ],
       "summary": {
         "en": "Treat every data breach as an incident, report it under the QCB incident reporting guidelines, and report it to the National Cyber Security Agency and the Ministry of Interior as well.",
-        "ar": "عامل كل خرق للبيانات معاملة الحادثة، وأبلغ به المصرف وفق إرشاداته للإبلاغ عن الحوادث، وأبلغ به أيضا الوكالة الوطنية للأمن السيبراني ووزارة الداخلية."
+        "ar": "كل خرق للبيانات حادثة عليك إبلاغ المصرف عنها وفق إرشاداته للإبلاغ عن الحوادث، وعليك أيضا إبلاغ الوكالة الوطنية للأمن السيبراني ووزارة الداخلية."
       },
       "source": {
         "title": {
@@ -1022,7 +1022,7 @@
       ],
       "applies_to": {
         "en": "QFC licensed firms acting as controllers",
-        "ar": "الشركات المرخصة في مركز قطر للمال بصفتها جهات تحكم"
+        "ar": "الشركات المرخصة في مركز قطر للمال التي تتحكم في بيانات شخصية"
       },
       "deadlines": [
         {
@@ -1034,7 +1034,7 @@
       ],
       "summary": {
         "en": "Notify the QFC Data Protection Office within 72 hours of becoming aware of a breach unless it is unlikely to put people at risk, and the Office can order the people affected to be told.",
-        "ar": "أبلغ مكتب حماية البيانات في المركز خلال 72 ساعة من علمك بالخرق، إلا إذا كان مستبعدا أن يعرض الناس للخطر، وللمكتب أن يأمر بإبلاغ المتأثرين."
+        "ar": "أبلغ مكتب حماية البيانات في المركز خلال 72 ساعة من علمك بالخرق، إلا إذا كان من المستبعد أن يعرض الناس للخطر، وللمكتب أن يأمرك بإبلاغ المتأثرين."
       },
       "source": {
         "title": {
@@ -1059,7 +1059,7 @@
       ],
       "applies_to": {
         "en": "Data managers under Law No. 30 of 2018",
-        "ar": "كل مدير بيانات يخضع للقانون رقم 30 لسنة 2018"
+        "ar": "كل جهة تتحكم في بيانات شخصية، ويسميها القانون رقم 30 لسنة 2018 مدير البيانات"
       },
       "deadlines": [
         {
@@ -1071,7 +1071,7 @@
       ],
       "summary": {
         "en": "Notify the Authority within 72 hours of discovering the breach unless it is unlikely to affect the rights of the people concerned, and justify any delay.",
-        "ar": "أبلغ الهيئة خلال 72 ساعة من اكتشاف الخرق، إلا إذا كان مساسه بحقوق أصحاب البيانات مستبعدا، واذكر مبرر أي تأخير."
+        "ar": "أبلغ الهيئة خلال 72 ساعة من اكتشاف الخرق، إلا إذا كان من المستبعد أن تتضرر حقوق أصحاب البيانات، واذكر سبب أي تأخير."
       },
       "source": {
         "title": {
@@ -1120,7 +1120,7 @@
       ],
       "summary": {
         "en": "Call the CBB immediately, within one hour, when an incident compromises customer information or disrupts critical services, send Section A of the incident report within two hours and Section B with the full root cause analysis within 10 calendar days.",
-        "ar": "اتصل بالمصرف فورا وخلال ساعة إذا طالت الحادثة معلومات العملاء أو عطلت خدمات حرجة، ثم أرسل القسم الأول من تقرير الحادثة خلال ساعتين، والقسم الثاني مع التحليل الكامل للسبب الجذري خلال 10 أيام تقويمية."
+        "ar": "اتصل بالمصرف فورا، وخلال ساعة على الأكثر، إذا وصل الاختراق إلى معلومات العملاء أو تعطلت خدمات حرجة، ثم أرسل القسم الأول من تقرير الحادثة خلال ساعتين، والقسم الثاني مع تحليل كامل لسببها خلال 10 أيام تقويمية."
       },
       "source": {
         "title": {
@@ -1156,7 +1156,7 @@
       ],
       "summary": {
         "en": "The national incident response plan puts reporting on the affected entity. Report the incident to the NCSC, give it access to the data it needs for analysis, and fix the causes once the incident is closed. The plan sets no fixed period.",
-        "ar": "تجعل الخطة الوطنية للاستجابة للحوادث الإبلاغ على الجهة المتأثرة، فأبلغ المركز بالحادثة ومكنه من البيانات اللازمة لتحليلها، ثم عالج أسبابها بعد إغلاقها، ولا تحدد الخطة مهلة بعينها."
+        "ar": "تلزمك الخطة الوطنية للاستجابة للحوادث بالإبلاغ إذا وقعت الحادثة عندك، فأبلغ المركز ومكنه من البيانات التي يحتاج إليها لتحليلها، ثم عالج أسبابها بعد إغلاقها، ولا تحدد الخطة مهلة بعينها."
       },
       "source": {
         "title": {
@@ -1181,7 +1181,7 @@
       ],
       "applies_to": {
         "en": "Controllers under Royal Decree 6/2022",
-        "ar": "جهات التحكم الخاضعة للمرسوم السلطاني 6/2022"
+        "ar": "الجهات التي تتحكم في بيانات شخصية ويسري عليها المرسوم السلطاني 6/2022"
       },
       "deadlines": [
         {
@@ -1239,7 +1239,7 @@
       ],
       "summary": {
         "en": "The National Cyber Security Index (NCSI) records an obligation to notify the Cyber Defense Centre of cyber incidents, based on Royal Decree 64/2020 that established the Centre and on the Centre's own guidance. No period is published.",
-        "ar": "يذكر المؤشر الوطني للأمن السيبراني (NCSI) التزاما بإبلاغ مركز الدفاع الإلكتروني بالحوادث السيبرانية، ويستند إلى المرسوم السلطاني 64/2020 الذي أنشأ المركز وإلى إرشادات المركز نفسه، ولم تنشر مهلة لذلك."
+        "ar": "يذكر المؤشر الوطني للأمن السيبراني (NCSI) أن على هذه الجهات إبلاغ مركز الدفاع الإلكتروني عن الحوادث السيبرانية، ويستند في ذلك إلى المرسوم السلطاني 64/2020 الذي أنشأ المركز وإلى إرشادات المركز نفسه، ولم تنشر مهلة لذلك."
       },
       "source": {
         "title": {

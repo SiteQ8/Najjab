@@ -91,7 +91,7 @@ const handlers = {
     const out = { name: tr({ en: bundle.project.name_en, ar: bundle.project.name_ar }, lang), about: tr(bundle.project.about, lang), updated: bundle.project.updated, duties: bundle.obligations.length, authorities: Object.keys(bundle.authorities).length, countries, zones, verification: levels, pending, incident_types: TYPES.map((t) => ({ id: t, name: tr(bundle.incident_types[t], lang) })), disclaimer: core.ui(bundle, 'disclaimer', lang) };
     const md = [
       `# ${out.name}`, '', out.about, '',
-      say(lang, `Duties: ${out.duties}. Authorities: ${out.authorities}.`, `عدد الواجبات ${out.duties} وعدد الجهات ${out.authorities}.`), core.ui(bundle, 'updated', lang, { date: out.updated }), '',
+      say(lang, `${core.span(out.duties, 'rule', lang)} on reporting from ${core.span(out.authorities, 'authority', lang)}.`, `فيه ${core.span(out.duties, 'rule', lang)} للإبلاغ من ${core.span(out.authorities, 'authority', lang)}.`), core.ui(bundle, 'updated', lang, { date: out.updated }), '',
       say(lang, '## Countries', '## الدول'), ...countries.map((c) => `- ${c.code} ${c.name}: ${c.duties}`), '',
       say(lang, '## Financial free zones', '## المناطق الحرة المالية'), ...zones.map((z) => `- ${z.id} ${z.name} (${z.country}): ${z.duties}`), '',
       say(lang, '## Verification', '## التحقق'), ...levels.map((l) => `- ${l.name} (${l.duties}): ${l.meaning}`), '',
@@ -108,7 +108,7 @@ const handlers = {
     if (args.trigger) list = list.filter((o) => o.trigger === args.trigger);
     if (args.sector && args.sector !== 'general') list = list.filter((o) => o.sectors.includes('all') || o.sectors.includes(args.sector));
     const page = paged(list.map((o) => dutyRow(o, lang)), args);
-    const md = [`# ${say(lang, 'Notification duties', 'واجبات الإبلاغ')} (${page.total})`, '', ...page.items.map((d) => `- **${d.id}** ${d.country} ${d.authority}: ${d.summary} ${core.ui(bundle, 'reg_source', lang)}: ${d.source}. ${badge(d.verification, lang)}.`)].join('\n');
+    const md = [`# ${say(lang, 'Notification duties', 'قواعد الإبلاغ')} (${page.total})`, '', ...page.items.map((d) => `- **${d.id}** ${d.country} ${d.authority}: ${d.summary} ${core.ui(bundle, 'reg_source', lang)}: ${d.source}. ${badge(d.verification, lang)}.`)].join('\n');
     return result(page, md, args);
   },
   najjab_get_obligation(args) {
@@ -140,10 +140,10 @@ const handlers = {
     });
     const out = { discovered_at: a.discovered.toISOString(), countries: a.countries, zones: a.zones, sector: a.sector, severity: a.severity, personal_data: a.personal, duties };
     const md = [
-      `# ${core.ui(bundle, 'clock', lang)} (${duties.filter((d) => d.triggered).length})`, '',
+      `# ${core.ui(bundle, 'clock', lang)}`, '', ...(a.duties.some((d) => d.lead) ? [core.toNotify(bundle, a, lang), ''] : []),
       ...duties.map((d) => [
         `## ${d.authority} (${d.country})`,
-        ...d.items.map((i) => `- ${i.stage}: ${i.text}${i.due ? ` (${lang === 'ar' ? 'الموعد' : 'due'} ${i.due})` : ''}`),
+        ...d.items.map((i) => `- ${i.stage}: ${i.text}${i.due ? ` (${lang === 'ar' ? 'آخر موعد' : 'due'} ${i.due})` : ''}`),
         ...(d.note ? [`- ${d.note}`] : []),
         `- ${core.ui(bundle, 'reg_source', lang)}: ${d.source}. ${badge(d.verification, lang)}.`,
       ].join('\n')),
